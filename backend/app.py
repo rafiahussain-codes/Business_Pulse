@@ -9,16 +9,17 @@ from __future__ import annotations
 import logging
 import shutil
 import threading
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Response, UploadFile
 from pydantic import BaseModel, Field
 
 from backend import answers, decisions, what_if
 from backend.analysis import analyse_file, load_rows
 from backend.file_check import describe_file
+from backend.pdf_report import build_pdf
 from backend.report import build_report
 from backend.storage import InvalidWorkspace, Workspace
 from business_agent import calculate_kpis
@@ -216,6 +217,15 @@ def save_decision(new: NewDecision, workspace: WorkspaceDep, record: CurrentDep)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
     return list_decisions(workspace, record)
+
+
+@app.get("/api/report/pdf")
+def download_report(workspace: WorkspaceDep, record: CurrentDep) -> Response:
+    return Response(
+        build_pdf(record, list_decisions(workspace, record), date.today()),
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="BusinessPulse report.pdf"'},
+    )
 
 
 class Question(BaseModel):
