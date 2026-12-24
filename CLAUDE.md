@@ -28,6 +28,15 @@ python -m pytest tests -q --ignore=tests/test_gemini_connection.py --ignore=test
 
 The two ignored test files call the live Gemini API.
 
+Website and dashboard need both servers, each in its own terminal:
+
+```powershell
+python -m uvicorn backend.app:app --port 8000
+npm run dev --prefix frontend
+```
+
+Frontend, run in `frontend/`: `npm run dev`, `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`.
+
 ## Architecture
 
 - `data_agent/` (Agent 1) cleans and validates, and returns a report with `analysis_readiness`: `ready`, `partial` or `blocked`.
@@ -35,6 +44,9 @@ The two ignored test files call the live Gemini API.
 - `app.py` holds page setup and navigation. `ui/state.py` runs the agents on an upload, `ui/components.py` has shared display helpers, and `ui/screens/` has one file per screen. The UI displays results; put calculations in the agents.
 - `business_agent/agent.py::analyze_dataset` is the shared step used by both the app and `run_business_agent`. Change the pipeline there, not in the UI.
 - `performance_detector.py` and `root_cause_investigator.py` coordinate; their logic is in `detection/` and `investigation/`. Use `safe_math.py` for divisions and percentages.
+- `backend/` (FastAPI) runs the agents through `backend/analysis.py` and joins the results into one report in `backend/report.py`. All sentences for owners are written here, in `problem_text.py`, `action_text.py`, `reasons.py` and `plain_text.py`.
+- `backend/storage.py` keeps each browser's files and decisions in `reports/workspaces/<id>/`. The id is a random UUID sent as `X-Workspace-Id`, until login exists.
+- `frontend/` is the Next.js website and dashboard. The dashboard (`src/app/dashboard/`, `src/components/dashboard/`) only displays the backend's report; do not calculate figures there. `/api` is passed to `BUSINESSPULSE_API_URL`, by default `http://127.0.0.1:8000`. Read `frontend/AGENTS.md` before changing it. Text is in `src/content/`, shared UI in `src/components/ui/`, colours in `src/app/globals.css`. Figures in `src/data/` come from `scripts/export_sample_data.py`; never type them by hand.
 - `config.py` holds shared columns, order statuses, limits and detection settings.
 
 ## Rules
@@ -52,12 +64,15 @@ The two ignored test files call the live Gemini API.
 ## Tests
 
 - Add a test for each bug fix. File format cases go in `tests/test_customer_files.py`; advice and causes in `tests/test_insights.py`.
+- Backend routes are tested in `tests/test_backend_api.py` and its wording in `tests/test_backend_text.py`.
 - `tests/conftest.py` makes older tests that return a result tuple really fail. Keep it.
 - Tests write to a temporary folder set through `BUSINESSPULSE_REPORTS_DIR` in `conftest.py`, never to `reports/`. Separate pytest runs can go in parallel.
-- `reports/` is generated and ignored by git, but `reports/decisions_ledger.json` holds the owner's saved decisions. Do not delete it.
+- `reports/` is generated and ignored by git, but `reports/decisions_ledger.json` holds the owner's saved decisions, and `reports/workspaces/` holds dashboard files and decisions. Do not delete them.
 
 ## Working with the user
 
 - Reply in simple Roman Urdu. Code, comments and documentation are in English.
 - The user approves designs before they are built.
-- Next: finish the website design, then a FastAPI backend and Next.js frontend. Streamlit is retired later.
+- Branches: `streamlit-frontend` (finished Streamlit app), `nextjs-frontend`, `fastapi-backend`.
+- Website, login and dashboard designs are approved. The website, dashboard and FastAPI backend are built. Next: login and a database. Streamlit is retired later.
+- One account has one store for now. In the new frontend, What if uses the last three months so its figures agree with Problems; the Streamlit app still uses the whole file.

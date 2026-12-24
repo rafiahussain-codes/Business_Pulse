@@ -65,6 +65,16 @@ Business_Pulse_Analytic/
 │   ├── decision_tracker.py
 │   ├── ai_explainer.py        # Plain-language summary and questions
 │   └── safe_math.py           # Division and percentage helpers
+├── backend/                   # FastAPI: the agents' results in plain words for the dashboard
+│   ├── app.py                 # The API routes
+│   ├── analysis.py            # Runs both agents on one file
+│   ├── report.py              # Joins the parts below into one report
+│   ├── overview.py, breakdown.py, problems.py, good_news.py, file_check.py
+│   ├── what_if.py, decisions.py, answers.py
+│   ├── problem_text.py, action_text.py, reasons.py, plain_text.py  # Wording for owners
+│   └── storage.py             # One folder per browser until login exists
+├── frontend/                  # Next.js website and dashboard, see frontend/README.md
+├── scripts/                   # export_sample_data.py writes the website's sample figures
 ├── integrations/              # Gemini connection
 ├── tests/
 ├── test_datasets/             # Sample CSV files
@@ -107,6 +117,30 @@ For AI explanations (optional), create a `.env` file with `GEMINI_API_KEY`. `GEM
 ```powershell
 streamlit run app.py
 ```
+
+### Run the website and dashboard
+
+Requires Node.js. Install once:
+
+```powershell
+npm install --prefix frontend
+```
+
+Start the results service in one terminal, and keep it open:
+
+```powershell
+python -m uvicorn backend.app:app --port 8000
+```
+
+Start the website in a second terminal:
+
+```powershell
+npm run dev --prefix frontend
+```
+
+Open http://localhost:3000, choose a CSV file and press **See my results**. The dashboard is at http://localhost:3000/dashboard.
+
+There is no login yet. Each browser gets its own random workspace id, and its files, results and decisions are kept in `reports/workspaces/<id>/`. Clearing the browser's data gives it a new, empty workspace.
 
 ### Run the agents from the command line
 

@@ -1,0 +1,152 @@
+{
+  "months": [
+    {
+      "month": "2024-12",
+      "sales": 455957,
+      "profit": 203197,
+      "marginPct": 44.6
+    },
+    {
+      "month": "2025-01",
+      "sales": 345128,
+      "profit": 135228,
+      "marginPct": 39.2
+    },
+    {
+      "month": "2025-02",
+      "sales": 358377,
+      "profit": 147567,
+      "marginPct": 41.2
+    },
+    {
+      "month": "2025-03",
+      "sales": 541847,
+      "profit": 235127,
+      "marginPct": 43.4
+    },
+    {
+      "month": "2025-04",
+      "sales": 378330,
+      "profit": 160500,
+      "marginPct": 42.4
+    },
+    {
+      "month": "2025-05",
+      "sales": 554796,
+      "profit": 238596,
+      "marginPct": 43.0
+    },
+    {
+      "month": "2025-06",
+      "sales": 368347,
+      "profit": 153767,
+      "marginPct": 41.8
+    },
+    {
+      "month": "2025-07",
+      "sales": 298164,
+      "profit": 128584,
+      "marginPct": 43.1
+    },
+    {
+      "month": "2025-08",
+      "sales": 270614,
+      "profit": 119084,
+      "marginPct": 44.0
+    },
+    {
+      "month": "2025-09",
+      "sales": 245919,
+      "profit": 108229,
+      "marginPct": 44.0
+    },
+    {
+      "month": "2025-10",
+      "sales": 330577,
+      "profit": 130867,
+      "marginPct": 39.6
+    },
+    {
+      "month": "2025-11",
+      "sales": 473215,
+      "profit": 189345,
+      "marginPct": 40.0
+    },
+    {
+      "month": "2025-12",
+      "sales": 504272,
+      "profit": 206932,
+      "marginPct": 41.0
+    },
+    {
+      "month": "2026-01",
+      "sales": 404668,
+      "profit": 165798,
+      "marginPct": 41.0
+    },
+    {
+      "month": "2026-02",
+      "sales": 343562,
+      "profit": 151742,
+      "marginPct": 44.2
+    },
+    {
+      "month": "2026-03",
+      "sales": 725545,
+      "profit": 327545,
+      "marginPct": 45.1
+    },
+    {
+      "month": "2026-04",
+      "sales": 484349,
+      "profit": 224479,
+      "marginPct": 46.4
+    },
+    {
+      "month": "2026-05",
+      "sales": 519015,
+      "profit": 208245,
+      "marginPct": 40.1
+    },
+    {
+      "month": "2026-06",
+      "sales": 341000,
+      "profit": 105840,
+      "marginPct": 31.0
+    },
+    {
+      "month": "2026-07",
+      "sales": 281802,
+      "profit": 92112,
+      "marginPct": 32.7
+    },
+    {
+      "month": "2026-08",
+      "sales": 275999,
+      "profit": 95249,
+      "marginPct": 34.5
+    },
+    {
+      "month": "2026-09",
+      "sales": 244582,
+      "profit": 82222,
+      "marginPct": 33.6
+    },
+    {
+      "month": "2026-10",
+      "sales": 266456,
+      "profit": 86606,
+      "marginPct": 32.5
+    },
+    {
+      "month": "2026-11",
+      "sales": 435314,
+      "profit": 117194,
+      "marginPct": 26.9
+    }
+  ],
+  "recentMonth": {
+    "sales": 315451,
+    "productCost": 220110
+  }
+}
