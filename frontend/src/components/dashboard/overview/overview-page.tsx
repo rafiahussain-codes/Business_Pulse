@@ -4,6 +4,7 @@ import Link from "next/link";
 import { buttonClass } from "@/components/ui/button";
 import type { Report } from "@/lib/report";
 import { PageHeader, WithReport } from "../page-parts";
+import { DownloadReport } from "./download-report";
 import { EarningsTable } from "./earnings-table";
 import { KeyFigures } from "./key-figures";
 import { MarginReasons } from "./margin-reasons";
@@ -19,7 +20,11 @@ function OverviewContent({ report }: { report: Report }) {
 
   return (
     <>
-      <PageHeader title={overview.headline} text={overview.period} />
+      <PageHeader
+        title={overview.headline}
+        text={overview.period}
+        action={<DownloadReport fileName={report.file.name} />}
+      />
       <div className="flex flex-col gap-3">
         <KeyFigures figures={overview.figures} />
         <p className="text-muted">{overview.totals}</p>

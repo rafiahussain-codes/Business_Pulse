@@ -71,6 +71,7 @@ Business_Pulse_Analytic/
 │   ├── report.py              # Joins the parts below into one report
 │   ├── overview.py, breakdown.py, problems.py, good_news.py, file_check.py
 │   ├── what_if.py, decisions.py, answers.py
+│   ├── pdf_report.py          # The report as a PDF to download
 │   ├── problem_text.py, action_text.py, reasons.py, plain_text.py  # Wording for owners
 │   └── storage.py             # One folder per browser until login exists
 ├── frontend/                  # Next.js website and dashboard, see frontend/README.md
@@ -138,7 +139,7 @@ Start the website in a second terminal:
 npm run dev --prefix frontend
 ```
 
-Open http://localhost:3000, choose a CSV file and press **See my results**. The dashboard is at http://localhost:3000/dashboard.
+Open http://localhost:3000, choose a CSV file and press **See my results**. The dashboard is at http://localhost:3000/dashboard. **Download report** on the Overview page saves the results as a PDF.
 
 There is no login yet. Each browser gets its own random workspace id, and its files, results and decisions are kept in `reports/workspaces/<id>/`. Clearing the browser's data gives it a new, empty workspace.
 

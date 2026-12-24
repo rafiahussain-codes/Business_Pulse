@@ -41,7 +41,8 @@ function errorMessage(body: unknown): string {
   return typeof detail === "string" ? detail : "Something went wrong. Please try again.";
 }
 
-export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+/** Sends a request. An answer of any other type than expected means the API is not there. */
+async function request(path: string, init: RequestInit, type: string): Promise<Response> {
   let response: Response;
   try {
     response = await fetch(`/api/${path}`, {
@@ -52,12 +53,22 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
     throw new OfflineError();
   }
-  const isJson = response.headers.get("content-type")?.includes("application/json");
   // When the API is down, Next.js itself answers with a plain 500 page.
-  if (!isJson) throw new OfflineError();
-  const body: unknown = await response.json();
-  if (!response.ok) throw new ApiError(errorMessage(body), response.status);
-  return body as T;
+  const expected = response.ok ? type : "application/json";
+  if (!response.headers.get("content-type")?.includes(expected)) throw new OfflineError();
+  if (!response.ok) throw new ApiError(errorMessage(await response.json()), response.status);
+  return response;
+}
+
+export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const response = await request(path, init, "application/json");
+  return (await response.json()) as T;
+}
+
+/** The report of the current sales file as a PDF. */
+export async function fetchReportPdf(): Promise<Blob> {
+  const response = await request("report/pdf", {}, "application/pdf");
+  return response.blob();
 }
 
 export function sendJson<T>(path: string, body: unknown, init: RequestInit = {}): Promise<T> {

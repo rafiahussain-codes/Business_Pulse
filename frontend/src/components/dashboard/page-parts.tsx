@@ -6,11 +6,16 @@ import { Button, buttonClass } from "@/components/ui/button";
 import type { Report } from "@/lib/report";
 import { useReportState } from "./report-provider";
 
-export function PageHeader({ title, text }: { title: string; text?: string }) {
+type PageHeaderProps = { title: string; text?: string; action?: ReactNode };
+
+export function PageHeader({ title, text, action }: PageHeaderProps) {
   return (
-    <header className="flex flex-col gap-2.5">
-      <h1 className="max-w-[820px] text-[clamp(28px,3vw,40px)] leading-[1.12] tracking-[-0.03em]">{title}</h1>
-      {text && <p className="text-muted">{text}</p>}
+    <header className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
+      <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-2.5">
+        <h1 className="max-w-[820px] text-[clamp(28px,3vw,40px)] leading-[1.12] tracking-[-0.03em]">{title}</h1>
+        {text && <p className="text-muted">{text}</p>}
+      </div>
+      {action}
     </header>
   );
 }
