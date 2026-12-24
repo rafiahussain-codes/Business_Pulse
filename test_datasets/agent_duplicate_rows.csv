@@ -1,0 +1,11 @@
+order_id,order_date,product_id,product_name,category,quantity,unit_price,unit_cost,discount,order_status
+ORD-101,2025-06-05,P-101,Wireless Mouse,Electronics,2,29.99,14.50,0,completed
+ORD-101,2025-06-05,P-101,Wireless Mouse,Electronics,2,29.99,14.50,0,completed
+ORD-102,2025-07-10,P-102,Keyboard,Electronics,1,79.99,38.00,10,delivered
+ORD-103,2025-08-18,P-201,Hoodie,Apparel,2,49.00,21.00,5,shipped
+ORD-104,2025-09-25,P-301,Blender,Home & Kitchen,1,99.00,48.00,0,completed
+ORD-105,2025-10-30,P-103,USB-C Hub,Electronics,3,39.99,16.00,0,completed
+ORD-106,2025-11-12,P-202,Cap,Apparel,4,18.00,6.00,0,delivered
+ORD-107,2025-12-19,P-302,Pan Set,Home & Kitchen,1,120.00,58.00,15,completed
+ORD-107,2025-12-19,P-302,Pan Set,Home & Kitchen,1,120.00,58.00,15,completed
+ORD-108,2026-01-22,P-401,Dumbbell Set,Sports,1,65.00,30.00,0,completed

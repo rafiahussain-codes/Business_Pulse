@@ -1,0 +1,6 @@
+order_id,order_date,product_id,product_name,category,quantity,unit_price,discount,order_status
+ORD-2001,2026-01-06,PROD-101,Wireless Mouse,Electronics,2,29.99,0,completed
+ORD-2002,2026-01-09,PROD-102,Mechanical Keyboard,Electronics,1,89.99,10,delivered
+ORD-2003,2026-01-15,PROD-201,Cotton Crewneck Tee,Apparel,3,24.50,5,shipped
+ORD-2004,2026-01-20,PROD-305,Stainless Water Bottle,Home & Kitchen,4,19.95,0,completed
+ORD-2005,2026-02-04,PROD-104,USB-C Hub 7-in-1,Electronics,1,49.00,15,delivered

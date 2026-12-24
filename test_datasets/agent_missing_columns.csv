@@ -1,0 +1,6 @@
+order_id,product_id,product_name,category,unit_cost,discount,order_status
+ORD-301,P-101,Wireless Mouse,Electronics,14.50,0,completed
+ORD-302,P-102,Keyboard,Electronics,45.00,10,delivered
+ORD-303,P-201,T-Shirt,Apparel,9.25,5,shipped
+ORD-304,P-301,Coffee Mug,Home & Kitchen,4.75,0,completed
+ORD-305,P-401,Yoga Mat,Sports,14.00,0,completed

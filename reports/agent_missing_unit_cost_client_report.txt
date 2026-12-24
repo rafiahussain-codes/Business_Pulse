@@ -1,0 +1,45 @@
+==============================================================================
+BusinessPulse Analytics - Dataset Validation & Readiness Report
+==============================================================================
+File Name            : agent_missing_unit_cost.csv
+Analysis Readiness   : PARTIAL
+Original Rows        : 5
+Cleaned Rows         : 0
+Row Limit Status     : within_limit
+Duplicates Detected  : 0
+Duplicates Removed   : 0
+Date History Status  : valid
+Date Range           : 2025-06-01 to 2026-02-01 (8.0 months)
+
+Column Check:
+  Required Found (9/10) : order_id, order_date, product_id, product_name, category, quantity, unit_price, discount, order_status
+  Missing Columns      : unit_cost
+  Duplicate Columns    : None
+  Extra Columns        : None
+  Discount Unit        : percentage (from 'discount')
+
+Column Alias Mapping Report:
+  - 'order_id' -> norm='order_id' -> std='order_id' [unchanged]
+  - 'order_date' -> norm='order_date' -> std='order_date' [unchanged]
+  - 'product_id' -> norm='product_id' -> std='product_id' [unchanged]
+  - 'product_name' -> norm='product_name' -> std='product_name' [unchanged]
+  - 'category' -> norm='category' -> std='category' [unchanged]
+  - 'quantity' -> norm='quantity' -> std='quantity' [unchanged]
+  - 'unit_price' -> norm='unit_price' -> std='unit_price' [unchanged]
+  - 'discount' -> norm='discount' -> std='discount' [unchanged]
+  - 'order_status' -> norm='order_status' -> std='order_status' [unchanged]
+
+Analysis Availability:
+  Allowed Analyses     : revenue_analysis, monthly_performance_analysis, category_analysis, product_performance_analysis, order_fulfillment_analysis
+  Blocked Analyses     : profit_analysis
+
+Warnings:
+  ! Found 1 'shipped' row(s); normalized to 'Pending' (kept separate from 'Delivered').
+
+Client Correction Instructions:
+  1. Add the missing required column(s): unit_cost.
+  2. After correcting the issues above, please upload the updated CSV file for re-validation.
+
+Cleaning Log:
+  * Mapped 1 'shipped' row(s) to 'Pending' (kept separate from 'Delivered').
+==============================================================================

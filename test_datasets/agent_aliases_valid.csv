@@ -1,0 +1,6 @@
+  Order No ,Sale-Date,SKU,Item  Name,Product Category,Qty,Selling Price,Cost Price,Discount Amount,Fulfillment Status,Customer City,Sales Channel
+ORD-5001,2025-06-01,SKU-101,Embroidered Kurti,Women,2,2790,1250,150,completed,Karachi,Website
+ORD-5002,2025-07-15,SKU-102,Polo Shirt,Men,1,2290,1150,0,delivered,Lahore,Marketplace
+ORD-5003,2025-09-20,SKU-103,Linen Trousers,Women,3,2190,1150,200,shipped,Islamabad,Website
+ORD-5004,2025-11-10,SKU-104,Winter Jacket,Winter,1,6990,4800,500,completed,Multan,Instagram
+ORD-5005,2026-01-25,SKU-105,Fleece Hoodie,Winter,2,3290,1600,0,delivered,Faisalabad,Website

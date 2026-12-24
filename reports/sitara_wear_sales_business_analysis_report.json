@@ -1,0 +1,2365 @@
+{
+  "status": "success",
+  "errors": [],
+  "file_name": "sitara_wear_sales.csv",
+  "module_01_kpis": {
+    "status": "success",
+    "errors": [],
+    "warnings": [],
+    "metadata": {
+      "file_name": "sitara_wear_sales.csv",
+      "discount_unit": "percentage",
+      "discount_source_column": "discount_pct",
+      "cost_available": true,
+      "net_revenue_source": "revenue_column",
+      "reporting_period": {
+        "start_date": "2026-05-01",
+        "end_date": "2026-11-30",
+        "months_covered": 7
+      },
+      "row_summary": {
+        "total_rows": 2845,
+        "included_rows": 2500,
+        "excluded_rows": 143,
+        "separately_tracked_rows": 202,
+        "included_statuses": [
+          "Delivered"
+        ],
+        "excluded_statuses": [
+          "Pending",
+          "Cancelled",
+          "Unknown"
+        ],
+        "separately_tracked_statuses": [
+          "shipped",
+          "returned",
+          "refunded"
+        ],
+        "excluded_counts_by_status": {
+          "pending": 0,
+          "processing": 0,
+          "cancelled": 143,
+          "unknown": 0
+        }
+      }
+    },
+    "overall_kpis": {
+      "gross_sales": 9358380.0,
+      "total_discounts": 773378.5,
+      "net_revenue": 8585033.0,
+      "total_cost": 5029710.0,
+      "gross_profit": 3555323.0,
+      "profit_margin_pct": 41.41,
+      "total_orders": 2045,
+      "total_units_sold": 3232,
+      "average_order_value": 4198.06,
+      "average_selling_price_per_unit": 2656.26
+    },
+    "product_kpis": {
+      "by_product": [
+        {
+          "product_id": "SP05",
+          "product_name": "Two-Piece Suit",
+          "category": "Women",
+          "gross_sales": 1849770.0,
+          "total_discounts": 153765.0,
+          "net_revenue": 1696006.0,
+          "total_cost": 967200.0,
+          "gross_profit": 728806.0,
+          "profit_margin_pct": 42.97,
+          "units_sold": 403,
+          "total_orders": 310,
+          "average_selling_price_per_unit": 4208.45
+        },
+        {
+          "product_id": "SP10",
+          "product_name": "Puffer Jacket",
+          "category": "Winter",
+          "gross_sales": 1220120.0,
+          "total_discounts": 97999.0,
+          "net_revenue": 1122118.0,
+          "total_cost": 864800.0,
+          "gross_profit": 257318.0,
+          "profit_margin_pct": 22.93,
+          "units_sold": 188,
+          "total_orders": 146,
+          "average_selling_price_per_unit": 5968.71
+        },
+        {
+          "product_id": "SP04",
+          "product_name": "Printed Kurti",
+          "category": "Women",
+          "gross_sales": 1182750.0,
+          "total_discounts": 100596.0,
+          "net_revenue": 1082158.0,
+          "total_cost": 546250.0,
+          "gross_profit": 535908.0,
+          "profit_margin_pct": 49.52,
+          "units_sold": 475,
+          "total_orders": 374,
+          "average_selling_price_per_unit": 2278.23
+        },
+        {
+          "product_id": "SP02",
+          "product_name": "Cargo Pants",
+          "category": "Men",
+          "gross_sales": 1099350.0,
+          "total_discounts": 90914.5,
+          "net_revenue": 1008439.0,
+          "total_cost": 582750.0,
+          "gross_profit": 425689.0,
+          "profit_margin_pct": 42.21,
+          "units_sold": 315,
+          "total_orders": 239,
+          "average_selling_price_per_unit": 3201.39
+        },
+        {
+          "product_id": "SP09",
+          "product_name": "Sweatshirt",
+          "category": "Winter",
+          "gross_sales": 1011500.0,
+          "total_discounts": 87856.0,
+          "net_revenue": 923647.0,
+          "total_cost": 507500.0,
+          "gross_profit": 416147.0,
+          "profit_margin_pct": 45.05,
+          "units_sold": 350,
+          "total_orders": 263,
+          "average_selling_price_per_unit": 2638.99
+        },
+        {
+          "product_id": "SP03",
+          "product_name": "Casual Shirt",
+          "category": "Men",
+          "gross_sales": 922670.0,
+          "total_discounts": 69402.0,
+          "net_revenue": 853280.0,
+          "total_cost": 445900.0,
+          "gross_profit": 407380.0,
+          "profit_margin_pct": 47.74,
+          "units_sold": 343,
+          "total_orders": 261,
+          "average_selling_price_per_unit": 2487.7
+        },
+        {
+          "product_id": "SP01",
+          "product_name": "Basic Tee",
+          "category": "Men",
+          "gross_sales": 635970.0,
+          "total_discounts": 47665.5,
+          "net_revenue": 588308.0,
+          "total_cost": 305660.0,
+          "gross_profit": 282648.0,
+          "profit_margin_pct": 48.04,
+          "units_sold": 493,
+          "total_orders": 393,
+          "average_selling_price_per_unit": 1193.32
+        },
+        {
+          "product_id": "SP06",
+          "product_name": "Wide Leg Trousers",
+          "category": "Women",
+          "gross_sales": 618300.0,
+          "total_discounts": 55189.0,
+          "net_revenue": 563123.0,
+          "total_cost": 324000.0,
+          "gross_profit": 239123.0,
+          "profit_margin_pct": 42.46,
+          "units_sold": 270,
+          "total_orders": 215,
+          "average_selling_price_per_unit": 2085.64
+        },
+        {
+          "product_id": "SP08",
+          "product_name": "Kids Co-ord Set",
+          "category": "Kids",
+          "gross_sales": 521220.0,
+          "total_discounts": 43909.5,
+          "net_revenue": 477303.0,
+          "total_cost": 273700.0,
+          "gross_profit": 203603.0,
+          "profit_margin_pct": 42.66,
+          "units_sold": 238,
+          "total_orders": 184,
+          "average_selling_price_per_unit": 2005.47
+        },
+        {
+          "product_id": "SP07",
+          "product_name": "Cotton Shawl",
+          "category": "Women",
+          "gross_sales": 296730.0,
+          "total_discounts": 26082.0,
+          "net_revenue": 270651.0,
+          "total_cost": 211950.0,
+          "gross_profit": 58701.0,
+          "profit_margin_pct": 21.69,
+          "units_sold": 157,
+          "total_orders": 115,
+          "average_selling_price_per_unit": 1723.89
+        }
+      ],
+      "best_performing_products": [
+        {
+          "product_id": "SP05",
+          "product_name": "Two-Piece Suit",
+          "category": "Women",
+          "gross_sales": 1849770.0,
+          "total_discounts": 153765.0,
+          "net_revenue": 1696006.0,
+          "total_cost": 967200.0,
+          "gross_profit": 728806.0,
+          "profit_margin_pct": 42.97,
+          "units_sold": 403,
+          "total_orders": 310,
+          "average_selling_price_per_unit": 4208.45
+        },
+        {
+          "product_id": "SP10",
+          "product_name": "Puffer Jacket",
+          "category": "Winter",
+          "gross_sales": 1220120.0,
+          "total_discounts": 97999.0,
+          "net_revenue": 1122118.0,
+          "total_cost": 864800.0,
+          "gross_profit": 257318.0,
+          "profit_margin_pct": 22.93,
+          "units_sold": 188,
+          "total_orders": 146,
+          "average_selling_price_per_unit": 5968.71
+        },
+        {
+          "product_id": "SP04",
+          "product_name": "Printed Kurti",
+          "category": "Women",
+          "gross_sales": 1182750.0,
+          "total_discounts": 100596.0,
+          "net_revenue": 1082158.0,
+          "total_cost": 546250.0,
+          "gross_profit": 535908.0,
+          "profit_margin_pct": 49.52,
+          "units_sold": 475,
+          "total_orders": 374,
+          "average_selling_price_per_unit": 2278.23
+        },
+        {
+          "product_id": "SP02",
+          "product_name": "Cargo Pants",
+          "category": "Men",
+          "gross_sales": 1099350.0,
+          "total_discounts": 90914.5,
+          "net_revenue": 1008439.0,
+          "total_cost": 582750.0,
+          "gross_profit": 425689.0,
+          "profit_margin_pct": 42.21,
+          "units_sold": 315,
+          "total_orders": 239,
+          "average_selling_price_per_unit": 3201.39
+        },
+        {
+          "product_id": "SP09",
+          "product_name": "Sweatshirt",
+          "category": "Winter",
+          "gross_sales": 1011500.0,
+          "total_discounts": 87856.0,
+          "net_revenue": 923647.0,
+          "total_cost": 507500.0,
+          "gross_profit": 416147.0,
+          "profit_margin_pct": 45.05,
+          "units_sold": 350,
+          "total_orders": 263,
+          "average_selling_price_per_unit": 2638.99
+        }
+      ],
+      "lowest_performing_products": [
+        {
+          "product_id": "SP07",
+          "product_name": "Cotton Shawl",
+          "category": "Women",
+          "gross_sales": 296730.0,
+          "total_discounts": 26082.0,
+          "net_revenue": 270651.0,
+          "total_cost": 211950.0,
+          "gross_profit": 58701.0,
+          "profit_margin_pct": 21.69,
+          "units_sold": 157,
+          "total_orders": 115,
+          "average_selling_price_per_unit": 1723.89
+        },
+        {
+          "product_id": "SP08",
+          "product_name": "Kids Co-ord Set",
+          "category": "Kids",
+          "gross_sales": 521220.0,
+          "total_discounts": 43909.5,
+          "net_revenue": 477303.0,
+          "total_cost": 273700.0,
+          "gross_profit": 203603.0,
+          "profit_margin_pct": 42.66,
+          "units_sold": 238,
+          "total_orders": 184,
+          "average_selling_price_per_unit": 2005.47
+        },
+        {
+          "product_id": "SP06",
+          "product_name": "Wide Leg Trousers",
+          "category": "Women",
+          "gross_sales": 618300.0,
+          "total_discounts": 55189.0,
+          "net_revenue": 563123.0,
+          "total_cost": 324000.0,
+          "gross_profit": 239123.0,
+          "profit_margin_pct": 42.46,
+          "units_sold": 270,
+          "total_orders": 215,
+          "average_selling_price_per_unit": 2085.64
+        },
+        {
+          "product_id": "SP01",
+          "product_name": "Basic Tee",
+          "category": "Men",
+          "gross_sales": 635970.0,
+          "total_discounts": 47665.5,
+          "net_revenue": 588308.0,
+          "total_cost": 305660.0,
+          "gross_profit": 282648.0,
+          "profit_margin_pct": 48.04,
+          "units_sold": 493,
+          "total_orders": 393,
+          "average_selling_price_per_unit": 1193.32
+        },
+        {
+          "product_id": "SP03",
+          "product_name": "Casual Shirt",
+          "category": "Men",
+          "gross_sales": 922670.0,
+          "total_discounts": 69402.0,
+          "net_revenue": 853280.0,
+          "total_cost": 445900.0,
+          "gross_profit": 407380.0,
+          "profit_margin_pct": 47.74,
+          "units_sold": 343,
+          "total_orders": 261,
+          "average_selling_price_per_unit": 2487.7
+        }
+      ]
+    },
+    "category_kpis": [
+      {
+        "category": "Women",
+        "gross_sales": 3947550.0,
+        "total_discounts": 335632.0,
+        "net_revenue": 3611938.0,
+        "total_cost": 2049400.0,
+        "gross_profit": 1562538.0,
+        "profit_margin_pct": 43.26,
+        "units_sold": 1305,
+        "total_orders": 950
+      },
+      {
+        "category": "Men",
+        "gross_sales": 2657990.0,
+        "total_discounts": 207982.0,
+        "net_revenue": 2450027.0,
+        "total_cost": 1334310.0,
+        "gross_profit": 1115717.0,
+        "profit_margin_pct": 45.54,
+        "units_sold": 1151,
+        "total_orders": 842
+      },
+      {
+        "category": "Winter",
+        "gross_sales": 2231620.0,
+        "total_discounts": 185855.0,
+        "net_revenue": 2045765.0,
+        "total_cost": 1372300.0,
+        "gross_profit": 673465.0,
+        "profit_margin_pct": 32.92,
+        "units_sold": 538,
+        "total_orders": 402
+      },
+      {
+        "category": "Kids",
+        "gross_sales": 521220.0,
+        "total_discounts": 43909.5,
+        "net_revenue": 477303.0,
+        "total_cost": 273700.0,
+        "gross_profit": 203603.0,
+        "profit_margin_pct": 42.66,
+        "units_sold": 238,
+        "total_orders": 184
+      }
+    ],
+    "channel_kpis": [
+      {
+        "channel": "Website",
+        "delivered_orders": 1067,
+        "total_orders": 1177,
+        "returned_orders": 49,
+        "units_sold": 1661,
+        "net_revenue": 4458051.0,
+        "total_cost": 2553170.0,
+        "gross_profit": 1904881.0,
+        "profit_margin_pct": 42.73,
+        "return_rate_pct": 4.16
+      },
+      {
+        "channel": "Instagram",
+        "delivered_orders": 545,
+        "total_orders": 600,
+        "returned_orders": 24,
+        "units_sold": 884,
+        "net_revenue": 2404729.0,
+        "total_cost": 1362100.0,
+        "gross_profit": 1042629.0,
+        "profit_margin_pct": 43.36,
+        "return_rate_pct": 4.0
+      },
+      {
+        "channel": "Marketplace",
+        "delivered_orders": 433,
+        "total_orders": 551,
+        "returned_orders": 88,
+        "units_sold": 687,
+        "net_revenue": 1722253.0,
+        "total_cost": 1114440.0,
+        "gross_profit": 607813.0,
+        "profit_margin_pct": 35.29,
+        "return_rate_pct": 15.97
+      }
+    ],
+    "monthly_kpis": [
+      {
+        "month": "2026-05",
+        "gross_sales": 1293120.0,
+        "discount_amount": 90989.0,
+        "net_revenue": 1202148.0,
+        "total_cost": 690790.0,
+        "gross_profit": 511358.0,
+        "profit_margin_pct": 42.54,
+        "orders": 295,
+        "units_sold": 468,
+        "average_order_value": 4075.08
+      },
+      {
+        "month": "2026-06",
+        "gross_sales": 1204200.0,
+        "discount_amount": 78528.0,
+        "net_revenue": 1125675.0,
+        "total_cost": 633390.0,
+        "gross_profit": 492285.0,
+        "profit_margin_pct": 43.73,
+        "orders": 274,
+        "units_sold": 450,
+        "average_order_value": 4108.3
+      },
+      {
+        "month": "2026-07",
+        "gross_sales": 1169260.0,
+        "discount_amount": 87441.5,
+        "net_revenue": 1081823.0,
+        "total_cost": 619010.0,
+        "gross_profit": 462813.0,
+        "profit_margin_pct": 42.78,
+        "orders": 271,
+        "units_sold": 414,
+        "average_order_value": 3991.97
+      },
+      {
+        "month": "2026-08",
+        "gross_sales": 1161670.0,
+        "discount_amount": 92371.0,
+        "net_revenue": 1069302.0,
+        "total_cost": 617420.0,
+        "gross_profit": 451882.0,
+        "profit_margin_pct": 42.26,
+        "orders": 260,
+        "units_sold": 423,
+        "average_order_value": 4112.7
+      },
+      {
+        "month": "2026-09",
+        "gross_sales": 1153180.0,
+        "discount_amount": 110012.5,
+        "net_revenue": 1043165.0,
+        "total_cost": 606930.0,
+        "gross_profit": 436235.0,
+        "profit_margin_pct": 41.82,
+        "orders": 265,
+        "units_sold": 412,
+        "average_order_value": 3936.47
+      },
+      {
+        "month": "2026-10",
+        "gross_sales": 1509940.0,
+        "discount_amount": 125333.5,
+        "net_revenue": 1384616.0,
+        "total_cost": 819980.0,
+        "gross_profit": 564636.0,
+        "profit_margin_pct": 40.78,
+        "orders": 324,
+        "units_sold": 496,
+        "average_order_value": 4273.51
+      },
+      {
+        "month": "2026-11",
+        "gross_sales": 1867010.0,
+        "discount_amount": 188703.0,
+        "net_revenue": 1678304.0,
+        "total_cost": 1042190.0,
+        "gross_profit": 636114.0,
+        "profit_margin_pct": 37.9,
+        "orders": 356,
+        "units_sold": 569,
+        "average_order_value": 4714.34
+      }
+    ],
+    "status_breakdown": [
+      {
+        "status": "Delivered",
+        "orders": 2045,
+        "rows": 2500,
+        "units": 3232,
+        "value": 8585033.0,
+        "share_of_rows_pct": 87.87
+      },
+      {
+        "status": "Returned",
+        "orders": 161,
+        "rows": 202,
+        "units": 251,
+        "value": 698690.0,
+        "share_of_rows_pct": 7.1
+      },
+      {
+        "status": "Cancelled",
+        "orders": 122,
+        "rows": 143,
+        "units": 179,
+        "value": 489407.0,
+        "share_of_rows_pct": 5.03
+      }
+    ],
+    "separate_status_summary": {
+      "shipped": {
+        "row_count": 0,
+        "unique_orders": 0,
+        "units": 0,
+        "gross_sales": 0.0,
+        "discount_amount": 0.0,
+        "net_revenue": 0.0,
+        "total_cost": 0.0
+      },
+      "returned": {
+        "row_count": 202,
+        "unique_orders": 161,
+        "units": 251,
+        "gross_sales": 786290.0,
+        "discount_amount": 87602.0,
+        "net_revenue": 698690.0,
+        "total_cost": 436250.0
+      },
+      "refunded": {
+        "row_count": 0,
+        "unique_orders": 0,
+        "units": 0,
+        "gross_sales": 0.0,
+        "discount_amount": 0.0,
+        "net_revenue": 0.0,
+        "total_cost": 0.0
+      }
+    }
+  },
+  "module_02_detection": {
+    "status": "success",
+    "errors": [],
+    "warnings": [],
+    "metadata": {
+      "file_name": "sitara_wear_sales.csv",
+      "reporting_period": {
+        "start_date": "2026-05-01",
+        "end_date": "2026-11-30",
+        "months_covered": 7
+      },
+      "months_analyzed": 7,
+      "total_months_in_file": 7,
+      "cost_available": true,
+      "order_status_available": true,
+      "currency": "PKR",
+      "thresholds_used": {
+        "min_months_for_trend": 2,
+        "min_months_for_slow_trend": 3,
+        "min_months_for_anomaly": 4,
+        "incomplete_month_max_day": 24,
+        "min_prior_month_max_day": 25,
+        "min_orders_for_product_check": 5,
+        "min_orders_for_channel_check": 5,
+        "min_orders_for_monthly_check": 3,
+        "revenue_decline_warning_pct": 10.0,
+        "revenue_decline_critical_pct": 20.0,
+        "profit_decline_warning_pct": 10.0,
+        "profit_decline_critical_pct": 20.0,
+        "margin_decline_warning_pts": 3.0,
+        "margin_decline_critical_pts": 7.0,
+        "margin_slow_decline_pts": 3.0,
+        "margin_slow_slope_pts_per_month": 0.75,
+        "aov_decline_warning_pct": 10.0,
+        "aov_decline_critical_pct": 20.0,
+        "volume_decline_warning_pct": 15.0,
+        "volume_decline_critical_pct": 30.0,
+        "channel_margin_below_store_warning_pts": 5.0,
+        "channel_margin_below_store_critical_pts": 12.0,
+        "channel_discount_above_store_warning_pts": 3.0,
+        "channel_discount_above_store_critical_pts": 8.0,
+        "channel_return_above_store_warning_pts": 4.0,
+        "channel_return_above_store_critical_pts": 10.0,
+        "product_margin_below_store_warning_pts": 8.0,
+        "product_margin_below_store_critical_pts": 15.0,
+        "product_discount_above_store_warning_pts": 5.0,
+        "product_discount_above_store_critical_pts": 12.0,
+        "product_return_above_store_warning_pts": 5.0,
+        "product_return_above_store_critical_pts": 12.0,
+        "low_overall_margin_pct": 10.0,
+        "high_overall_discount_rate_pct": 18.0,
+        "discount_rate_jump_warning_pts": 3.0,
+        "discount_rate_jump_critical_pts": 6.0,
+        "anomaly_zscore_threshold": 2.5,
+        "low_aov_absolute": null,
+        "product_critical_min_revenue_share_pct": 5.0,
+        "very_small_item_revenue_share_pct": 2.0,
+        "critical_risk_share_of_revenue_pct": 2.0,
+        "critical_risk_share_of_profit_pct": 5.0,
+        "warning_risk_share_of_revenue_pct": 0.35,
+        "warning_risk_share_of_profit_pct": 1.0,
+        "very_low_sales_revenue_share_pct": 2.0,
+        "min_products_for_low_sales_check": 3,
+        "top_category_share_pct": 30.0,
+        "min_material_amount": 50.0
+      },
+      "skipped_checks": []
+    },
+    "skipped_checks": [],
+    "store_averages": {
+      "store_margin_pct": 41.41,
+      "store_discount_rate_pct": 8.26,
+      "store_return_rate_pct": 6.92
+    },
+    "total_issues_detected": 9,
+    "issues": [
+      {
+        "issue_id": "PERF-002",
+        "issue_name": "Low Product Profit Margin",
+        "business_area": "product",
+        "affected_entity": "SP10 (Puffer Jacket)",
+        "current_value": 22.93,
+        "previous_value": 41.41,
+        "percentage_change": -18.48,
+        "money_impact": 207367.41,
+        "money_impact_pct_of_revenue": 2.42,
+        "money_impact_pct_of_profit": 5.83,
+        "currency": "PKR",
+        "detection_rule": "Product margin is 8+ points below store average",
+        "severity": "Critical",
+        "explanation": "SP10 (Puffer Jacket) has a 22.93% profit margin, which is 18.48 points below the store average of 41.41% (profit gap: 207,367.41 PKR)."
+      },
+      {
+        "issue_id": "PERF-009",
+        "issue_name": "High Channel Return Rate",
+        "business_area": "channel",
+        "affected_entity": "Marketplace",
+        "current_value": 15.97,
+        "previous_value": 6.92,
+        "percentage_change": 9.05,
+        "money_impact": 392822.0,
+        "money_impact_pct_of_revenue": 4.58,
+        "money_impact_pct_of_profit": 11.05,
+        "currency": "PKR",
+        "detection_rule": "Channel return rate is 4+ points above store average",
+        "severity": "Warning",
+        "explanation": "Channel 'Marketplace' has a 15.97% return rate (88 returned of 551 orders), which is 9.05 points above the store average of 6.92% (returned value: 392,822.00 PKR)."
+      },
+      {
+        "issue_id": "PERF-006",
+        "issue_name": "Weak Category Profit Margin",
+        "business_area": "category",
+        "affected_entity": "Winter",
+        "current_value": 32.92,
+        "previous_value": 41.41,
+        "percentage_change": -8.49,
+        "money_impact": 173685.45,
+        "money_impact_pct_of_revenue": 2.02,
+        "money_impact_pct_of_profit": 4.89,
+        "currency": "PKR",
+        "detection_rule": "Category margin is 8+ points below store average",
+        "severity": "Warning",
+        "explanation": "Category 'Winter' has a 32.92% margin, which is 8.49 points below the store average of 41.41% (profit gap: 173,685.45 PKR)."
+      },
+      {
+        "issue_id": "PERF-008",
+        "issue_name": "High Channel Discounts",
+        "business_area": "channel",
+        "affected_entity": "Marketplace",
+        "current_value": 16.13,
+        "previous_value": 8.26,
+        "percentage_change": 7.87,
+        "money_impact": 161612.81,
+        "money_impact_pct_of_revenue": 1.88,
+        "money_impact_pct_of_profit": 4.55,
+        "currency": "PKR",
+        "detection_rule": "Channel discount rate (% of gross sales) is 3+ points above store average",
+        "severity": "Warning",
+        "explanation": "Channel 'Marketplace' gave 16.13% of gross sales in discounts, 7.87 points above the store average of 8.26% (extra discount cost: 161,612.81 PKR)."
+      },
+      {
+        "issue_id": "PERF-007",
+        "issue_name": "Low Channel Profit Margin",
+        "business_area": "channel",
+        "affected_entity": "Marketplace",
+        "current_value": 35.29,
+        "previous_value": 41.41,
+        "percentage_change": -6.12,
+        "money_impact": 105401.88,
+        "money_impact_pct_of_revenue": 1.23,
+        "money_impact_pct_of_profit": 2.96,
+        "currency": "PKR",
+        "detection_rule": "Channel margin is 5+ points below store average",
+        "severity": "Warning",
+        "explanation": "Channel 'Marketplace' has a 35.29% margin, which is 6.12 points below the store average of 41.41% (profit gap: 105,401.88 PKR)."
+      },
+      {
+        "issue_id": "PERF-001",
+        "issue_name": "Profit Margin Declining vs Earlier Periods",
+        "business_area": "overall",
+        "affected_entity": "2026-05..2026-10 vs 2026-11",
+        "current_value": 37.9,
+        "previous_value": 42.27,
+        "percentage_change": -4.37,
+        "money_impact": 73341.88,
+        "money_impact_pct_of_revenue": 0.85,
+        "money_impact_pct_of_profit": 2.06,
+        "currency": "PKR",
+        "detection_rule": "Latest complete period margin fell more than 3.0 points below store's earlier average",
+        "severity": "Warning",
+        "explanation": "Latest complete month (2026-11) margin of 37.90% is 4.37 percentage points below the store's earlier average of 42.27% (profit at risk: 73,341.88 PKR)."
+      },
+      {
+        "issue_id": "PERF-003",
+        "issue_name": "Low Product Profit Margin",
+        "business_area": "product",
+        "affected_entity": "SP07 (Cotton Shawl)",
+        "current_value": 21.69,
+        "previous_value": 41.41,
+        "percentage_change": -19.72,
+        "money_impact": 53372.38,
+        "money_impact_pct_of_revenue": 0.62,
+        "money_impact_pct_of_profit": 1.5,
+        "currency": "PKR",
+        "detection_rule": "Product margin is 8+ points below store average",
+        "severity": "Warning",
+        "explanation": "SP07 (Cotton Shawl) has a 21.69% profit margin, which is 19.72 points below the store average of 41.41% (profit gap: 53,372.38 PKR). (Not marked Critical because this item is 3.15% (< 5%) of store sales.)"
+      },
+      {
+        "issue_id": "PERF-004",
+        "issue_name": "Product Revenue Declining",
+        "business_area": "product",
+        "affected_entity": "SP07 (Cotton Shawl) (2026-10 -> 2026-11)",
+        "current_value": 25137.0,
+        "previous_value": 50084.0,
+        "percentage_change": -49.81,
+        "money_impact": 24947.0,
+        "money_impact_pct_of_revenue": 0.29,
+        "money_impact_pct_of_profit": 0.7,
+        "currency": "PKR",
+        "detection_rule": "Product revenue fell more than 10%",
+        "severity": "Informational",
+        "explanation": "Product SP07 (Cotton Shawl) revenue dropped 49.81% from 50,084.00 PKR to 25,137.00 PKR. (Marked Informational because money at risk (0.29% of revenue) is very small.)"
+      },
+      {
+        "issue_id": "PERF-005",
+        "issue_name": "Product Profit Declining",
+        "business_area": "product",
+        "affected_entity": "SP07 (Cotton Shawl) (2026-10 -> 2026-11)",
+        "current_value": 4887.0,
+        "previous_value": 10934.0,
+        "percentage_change": -55.3,
+        "money_impact": 6047.0,
+        "money_impact_pct_of_revenue": 0.07,
+        "money_impact_pct_of_profit": 0.17,
+        "currency": "PKR",
+        "detection_rule": "Product profit fell more than 10%",
+        "severity": "Informational",
+        "explanation": "Product SP07 (Cotton Shawl) profit dropped 55.30% from 10,934.00 PKR to 4,887.00 PKR. (Marked Informational because money at risk (0.07% of revenue) is very small.)"
+      }
+    ],
+    "issues_by_severity": {
+      "Critical": [
+        {
+          "issue_id": "PERF-002",
+          "issue_name": "Low Product Profit Margin",
+          "business_area": "product",
+          "affected_entity": "SP10 (Puffer Jacket)",
+          "current_value": 22.93,
+          "previous_value": 41.41,
+          "percentage_change": -18.48,
+          "money_impact": 207367.41,
+          "money_impact_pct_of_revenue": 2.42,
+          "money_impact_pct_of_profit": 5.83,
+          "currency": "PKR",
+          "detection_rule": "Product margin is 8+ points below store average",
+          "severity": "Critical",
+          "explanation": "SP10 (Puffer Jacket) has a 22.93% profit margin, which is 18.48 points below the store average of 41.41% (profit gap: 207,367.41 PKR)."
+        }
+      ],
+      "Warning": [
+        {
+          "issue_id": "PERF-009",
+          "issue_name": "High Channel Return Rate",
+          "business_area": "channel",
+          "affected_entity": "Marketplace",
+          "current_value": 15.97,
+          "previous_value": 6.92,
+          "percentage_change": 9.05,
+          "money_impact": 392822.0,
+          "money_impact_pct_of_revenue": 4.58,
+          "money_impact_pct_of_profit": 11.05,
+          "currency": "PKR",
+          "detection_rule": "Channel return rate is 4+ points above store average",
+          "severity": "Warning",
+          "explanation": "Channel 'Marketplace' has a 15.97% return rate (88 returned of 551 orders), which is 9.05 points above the store average of 6.92% (returned value: 392,822.00 PKR)."
+        },
+        {
+          "issue_id": "PERF-006",
+          "issue_name": "Weak Category Profit Margin",
+          "business_area": "category",
+          "affected_entity": "Winter",
+          "current_value": 32.92,
+          "previous_value": 41.41,
+          "percentage_change": -8.49,
+          "money_impact": 173685.45,
+          "money_impact_pct_of_revenue": 2.02,
+          "money_impact_pct_of_profit": 4.89,
+          "currency": "PKR",
+          "detection_rule": "Category margin is 8+ points below store average",
+          "severity": "Warning",
+          "explanation": "Category 'Winter' has a 32.92% margin, which is 8.49 points below the store average of 41.41% (profit gap: 173,685.45 PKR)."
+        },
+        {
+          "issue_id": "PERF-008",
+          "issue_name": "High Channel Discounts",
+          "business_area": "channel",
+          "affected_entity": "Marketplace",
+          "current_value": 16.13,
+          "previous_value": 8.26,
+          "percentage_change": 7.87,
+          "money_impact": 161612.81,
+          "money_impact_pct_of_revenue": 1.88,
+          "money_impact_pct_of_profit": 4.55,
+          "currency": "PKR",
+          "detection_rule": "Channel discount rate (% of gross sales) is 3+ points above store average",
+          "severity": "Warning",
+          "explanation": "Channel 'Marketplace' gave 16.13% of gross sales in discounts, 7.87 points above the store average of 8.26% (extra discount cost: 161,612.81 PKR)."
+        },
+        {
+          "issue_id": "PERF-007",
+          "issue_name": "Low Channel Profit Margin",
+          "business_area": "channel",
+          "affected_entity": "Marketplace",
+          "current_value": 35.29,
+          "previous_value": 41.41,
+          "percentage_change": -6.12,
+          "money_impact": 105401.88,
+          "money_impact_pct_of_revenue": 1.23,
+          "money_impact_pct_of_profit": 2.96,
+          "currency": "PKR",
+          "detection_rule": "Channel margin is 5+ points below store average",
+          "severity": "Warning",
+          "explanation": "Channel 'Marketplace' has a 35.29% margin, which is 6.12 points below the store average of 41.41% (profit gap: 105,401.88 PKR)."
+        },
+        {
+          "issue_id": "PERF-001",
+          "issue_name": "Profit Margin Declining vs Earlier Periods",
+          "business_area": "overall",
+          "affected_entity": "2026-05..2026-10 vs 2026-11",
+          "current_value": 37.9,
+          "previous_value": 42.27,
+          "percentage_change": -4.37,
+          "money_impact": 73341.88,
+          "money_impact_pct_of_revenue": 0.85,
+          "money_impact_pct_of_profit": 2.06,
+          "currency": "PKR",
+          "detection_rule": "Latest complete period margin fell more than 3.0 points below store's earlier average",
+          "severity": "Warning",
+          "explanation": "Latest complete month (2026-11) margin of 37.90% is 4.37 percentage points below the store's earlier average of 42.27% (profit at risk: 73,341.88 PKR)."
+        },
+        {
+          "issue_id": "PERF-003",
+          "issue_name": "Low Product Profit Margin",
+          "business_area": "product",
+          "affected_entity": "SP07 (Cotton Shawl)",
+          "current_value": 21.69,
+          "previous_value": 41.41,
+          "percentage_change": -19.72,
+          "money_impact": 53372.38,
+          "money_impact_pct_of_revenue": 0.62,
+          "money_impact_pct_of_profit": 1.5,
+          "currency": "PKR",
+          "detection_rule": "Product margin is 8+ points below store average",
+          "severity": "Warning",
+          "explanation": "SP07 (Cotton Shawl) has a 21.69% profit margin, which is 19.72 points below the store average of 41.41% (profit gap: 53,372.38 PKR). (Not marked Critical because this item is 3.15% (< 5%) of store sales.)"
+        }
+      ],
+      "Informational": [
+        {
+          "issue_id": "PERF-004",
+          "issue_name": "Product Revenue Declining",
+          "business_area": "product",
+          "affected_entity": "SP07 (Cotton Shawl) (2026-10 -> 2026-11)",
+          "current_value": 25137.0,
+          "previous_value": 50084.0,
+          "percentage_change": -49.81,
+          "money_impact": 24947.0,
+          "money_impact_pct_of_revenue": 0.29,
+          "money_impact_pct_of_profit": 0.7,
+          "currency": "PKR",
+          "detection_rule": "Product revenue fell more than 10%",
+          "severity": "Informational",
+          "explanation": "Product SP07 (Cotton Shawl) revenue dropped 49.81% from 50,084.00 PKR to 25,137.00 PKR. (Marked Informational because money at risk (0.29% of revenue) is very small.)"
+        },
+        {
+          "issue_id": "PERF-005",
+          "issue_name": "Product Profit Declining",
+          "business_area": "product",
+          "affected_entity": "SP07 (Cotton Shawl) (2026-10 -> 2026-11)",
+          "current_value": 4887.0,
+          "previous_value": 10934.0,
+          "percentage_change": -55.3,
+          "money_impact": 6047.0,
+          "money_impact_pct_of_revenue": 0.07,
+          "money_impact_pct_of_profit": 0.17,
+          "currency": "PKR",
+          "detection_rule": "Product profit fell more than 10%",
+          "severity": "Informational",
+          "explanation": "Product SP07 (Cotton Shawl) profit dropped 55.30% from 10,934.00 PKR to 4,887.00 PKR. (Marked Informational because money at risk (0.07% of revenue) is very small.)"
+        }
+      ]
+    },
+    "good_news": [
+      {
+        "business_area": "product",
+        "indicator": "No Loss-Making Products",
+        "value": 0,
+        "detail": "All 10 active product(s) with 5+ orders made a positive profit."
+      },
+      {
+        "business_area": "product",
+        "indicator": "Strong Top Product Performance",
+        "value": 1696006.0,
+        "detail": "SP05 (Two-Piece Suit) led sales with 1,696,006.00 PKR (19.8% of store sales) and 42.97% margin."
+      },
+      {
+        "business_area": "category",
+        "indicator": "Leading Category Contribution",
+        "value": 42.07,
+        "detail": "Category 'Women' leads store revenue with 3,611,938.00 PKR (42.1% of sales, 44.0% of profit) at 43.26% margin."
+      },
+      {
+        "business_area": "channel",
+        "indicator": "Healthy Channel Performance (Website)",
+        "value": 42.73,
+        "detail": "Channel 'Website' delivered 4,458,051.00 PKR in revenue across 1067 orders at 42.73% margin with a 4.16% return rate."
+      },
+      {
+        "business_area": "channel",
+        "indicator": "Healthy Channel Performance (Instagram)",
+        "value": 43.36,
+        "detail": "Channel 'Instagram' delivered 2,404,729.00 PKR in revenue across 545 orders at 43.36% margin with a 4.00% return rate."
+      },
+      {
+        "business_area": "monthly",
+        "indicator": "Consistent Monthly Revenue Trajectory",
+        "value": 7,
+        "detail": "No monthly revenue drops over 10% across 7 complete month(s)."
+      }
+    ],
+    "healthy_indicators": [
+      {
+        "business_area": "product",
+        "indicator": "No Loss-Making Products",
+        "value": 0,
+        "detail": "All 10 active product(s) with 5+ orders made a positive profit."
+      },
+      {
+        "business_area": "product",
+        "indicator": "Strong Top Product Performance",
+        "value": 1696006.0,
+        "detail": "SP05 (Two-Piece Suit) led sales with 1,696,006.00 PKR (19.8% of store sales) and 42.97% margin."
+      },
+      {
+        "business_area": "category",
+        "indicator": "Leading Category Contribution",
+        "value": 42.07,
+        "detail": "Category 'Women' leads store revenue with 3,611,938.00 PKR (42.1% of sales, 44.0% of profit) at 43.26% margin."
+      },
+      {
+        "business_area": "channel",
+        "indicator": "Healthy Channel Performance (Website)",
+        "value": 42.73,
+        "detail": "Channel 'Website' delivered 4,458,051.00 PKR in revenue across 1067 orders at 42.73% margin with a 4.16% return rate."
+      },
+      {
+        "business_area": "channel",
+        "indicator": "Healthy Channel Performance (Instagram)",
+        "value": 43.36,
+        "detail": "Channel 'Instagram' delivered 2,404,729.00 PKR in revenue across 545 orders at 43.36% margin with a 4.00% return rate."
+      },
+      {
+        "business_area": "monthly",
+        "indicator": "Consistent Monthly Revenue Trajectory",
+        "value": 7,
+        "detail": "No monthly revenue drops over 10% across 7 complete month(s)."
+      }
+    ],
+    "overall_performance_summary": {
+      "health_status": "Critical",
+      "critical_count": 1,
+      "warning_count": 6,
+      "informational_count": 2,
+      "good_news_count": 6,
+      "summary": "Found 1 critical issue(s), 6 warning(s), and 2 small informational note(s) (6 good news item(s))."
+    },
+    "charts": {}
+  },
+  "module_03_root_cause": {
+    "status": "success",
+    "errors": [],
+    "warnings": [],
+    "metadata": {
+      "file_name": "sitara_wear_sales.csv",
+      "discount_unit": "percentage",
+      "reporting_period": {
+        "start_date": "2026-05-01",
+        "end_date": "2026-11-30",
+        "months_covered": 7
+      },
+      "issues_received": 9,
+      "issues_investigated": 7
+    },
+    "investigations": [
+      {
+        "issue_id": "PERF-002",
+        "original_detected_problem": "Low Product Profit Margin",
+        "affected_metric": "profit_margin_pct",
+        "current_period": "2026-11",
+        "previous_period": "2026-10",
+        "actual_change": {
+          "previous": 23.79,
+          "current": 20.99,
+          "delta": -2.8,
+          "percentage_change": -2.8
+        },
+        "main_contributing_products": [
+          {
+            "units": 188.0,
+            "gross_sales": 1220120.0,
+            "discount_amount": 97999.0,
+            "discount_rate_pct": 8.03,
+            "net_revenue": 1122118.0,
+            "total_cost": 864800.0,
+            "gross_profit": 257318.0,
+            "profit_margin_pct": 22.93,
+            "cost_to_price_ratio_pct": 70.88,
+            "product_id": "SP10",
+            "product_name": "Puffer Jacket",
+            "category": "Winter"
+          }
+        ],
+        "main_contributing_categories": [],
+        "relevant_quantity_changes": {
+          "previous": 35.0,
+          "current": 70.0,
+          "delta": 35.0,
+          "percentage_change": 100.0
+        },
+        "relevant_price_changes": {
+          "previous": 6490.0,
+          "current": 6490.0,
+          "delta": 0.0,
+          "percentage_change": 0.0
+        },
+        "relevant_cost_changes": {
+          "previous": 4600.0,
+          "current": 4600.0,
+          "delta": 0.0,
+          "percentage_change": 0.0
+        },
+        "relevant_discount_changes": {
+          "amount": {
+            "previous": 15900.5,
+            "current": 46728.0,
+            "delta": 30827.5,
+            "percentage_change": 193.88
+          },
+          "rate_pct": {
+            "previous": 7.0,
+            "current": 10.29,
+            "delta": 3.29,
+            "percentage_change": 3.29
+          }
+        },
+        "evidence": [
+          "Sales quantity increased by +100.00% (35.0 -> 70.0 units).",
+          "Discount rate increased by +3.29 percentage points (7.0% -> 10.29%)."
+        ],
+        "possible_contributing_factors": [
+          "Increased discounting (+3.29 pts) reduced net revenue realization and profit margin."
+        ],
+        "confidence_level": "High",
+        "missing_information_or_limitations": [
+          "Transactional sales data only: external factors (competitor pricing, marketing campaigns, stockouts, or seasonal demand shifts) are not observable in this dataset."
+        ]
+      },
+      {
+        "issue_id": "PERF-009",
+        "original_detected_problem": "High Channel Return Rate",
+        "affected_metric": "net_revenue",
+        "current_period": "2026-11",
+        "previous_period": "2026-10",
+        "actual_change": {
+          "previous": 1384616.0,
+          "current": 1678304.0,
+          "delta": 293688.0,
+          "percentage_change": 21.21
+        },
+        "main_contributing_products": [
+          {
+            "previous_value": 211251.0,
+            "current_value": 407567.0,
+            "delta": 196316.0,
+            "percentage_change": 92.93,
+            "contribution_share_pct": 66.85,
+            "previous_units": 35.0,
+            "current_units": 70.0,
+            "product_id": "SP10",
+            "product_name": "Puffer Jacket",
+            "category": "Winter"
+          },
+          {
+            "previous_value": 184959.0,
+            "current_value": 261979.0,
+            "delta": 77020.0,
+            "percentage_change": 41.64,
+            "contribution_share_pct": 26.23,
+            "previous_units": 71.0,
+            "current_units": 102.0,
+            "product_id": "SP09",
+            "product_name": "Sweatshirt",
+            "category": "Winter"
+          },
+          {
+            "previous_value": 271499.0,
+            "current_value": 303857.0,
+            "delta": 32358.0,
+            "percentage_change": 11.92,
+            "contribution_share_pct": 11.02,
+            "previous_units": 64.0,
+            "current_units": 74.0,
+            "product_id": "SP05",
+            "product_name": "Two-Piece Suit",
+            "category": "Women"
+          },
+          {
+            "previous_value": 42158.0,
+            "current_value": 62742.0,
+            "delta": 20584.0,
+            "percentage_change": 48.83,
+            "contribution_share_pct": 7.01,
+            "previous_units": 21.0,
+            "current_units": 32.0,
+            "product_id": "SP08",
+            "product_name": "Kids Co-ord Set",
+            "category": "Kids"
+          },
+          {
+            "previous_value": 82555.0,
+            "current_value": 95151.0,
+            "delta": 12596.0,
+            "percentage_change": 15.26,
+            "contribution_share_pct": 4.29,
+            "previous_units": 39.0,
+            "current_units": 46.0,
+            "product_id": "SP06",
+            "product_name": "Wide Leg Trousers",
+            "category": "Women"
+          }
+        ],
+        "main_contributing_categories": [
+          {
+            "previous_value": 396210.0,
+            "current_value": 669546.0,
+            "delta": 273336.0,
+            "percentage_change": 68.99,
+            "contribution_share_pct": 93.07,
+            "previous_units": 106.0,
+            "current_units": 172.0,
+            "category": "Winter"
+          },
+          {
+            "previous_value": 42158.0,
+            "current_value": 62742.0,
+            "delta": 20584.0,
+            "percentage_change": 48.83,
+            "contribution_share_pct": 7.01,
+            "previous_units": 21.0,
+            "current_units": 32.0,
+            "category": "Kids"
+          },
+          {
+            "previous_value": 570222.0,
+            "current_value": 578646.0,
+            "delta": 8424.0,
+            "percentage_change": 1.48,
+            "contribution_share_pct": 2.87,
+            "previous_units": 205.0,
+            "current_units": 204.0,
+            "category": "Women"
+          },
+          {
+            "previous_value": 376026.0,
+            "current_value": 367370.0,
+            "delta": -8656.0,
+            "percentage_change": -2.3,
+            "contribution_share_pct": -2.95,
+            "previous_units": 164.0,
+            "current_units": 161.0,
+            "category": "Men"
+          }
+        ],
+        "relevant_quantity_changes": {
+          "previous": 496.0,
+          "current": 569.0,
+          "delta": 73.0,
+          "percentage_change": 14.72
+        },
+        "relevant_price_changes": {
+          "previous": 3044.23,
+          "current": 3281.21,
+          "delta": 236.98,
+          "percentage_change": 7.78
+        },
+        "relevant_cost_changes": {
+          "previous": 1653.19,
+          "current": 1831.62,
+          "delta": 178.43,
+          "percentage_change": 10.79
+        },
+        "relevant_discount_changes": {
+          "amount": {
+            "previous": 125333.5,
+            "current": 188703.0,
+            "delta": 63369.5,
+            "percentage_change": 50.56
+          },
+          "rate_pct": {
+            "previous": 8.3,
+            "current": 10.11,
+            "delta": 1.81,
+            "percentage_change": 1.81
+          }
+        },
+        "evidence": [
+          "Sales quantity increased by +14.72% (496.0 -> 569.0 units).",
+          "Average unit selling price increased by +7.78% (3044.23 -> 3281.21).",
+          "Average unit cost increased by +10.79% (1653.19 -> 1831.62)."
+        ],
+        "possible_contributing_factors": [
+          "Insufficient data to determine."
+        ],
+        "confidence_level": "Insufficient",
+        "missing_information_or_limitations": [
+          "Transactional sales data only: external factors (competitor pricing, marketing campaigns, stockouts, or seasonal demand shifts) are not observable in this dataset.",
+          "No single internal transactional driver (quantity, price, cost, or discount) met materiality thresholds or sufficient historical depth to explain this issue."
+        ]
+      },
+      {
+        "issue_id": "PERF-006",
+        "original_detected_problem": "Weak Category Profit Margin",
+        "affected_metric": "profit_margin_pct",
+        "current_period": "2026-11",
+        "previous_period": "2026-10",
+        "actual_change": {
+          "previous": 33.38,
+          "current": 29.82,
+          "delta": -3.56,
+          "percentage_change": -3.56
+        },
+        "main_contributing_products": [
+          {
+            "previous_value": 50251.0,
+            "current_value": 85567.0,
+            "delta": 35316.0,
+            "percentage_change": 70.28,
+            "contribution_share_pct": 52.41,
+            "previous_units": 35.0,
+            "current_units": 70.0,
+            "product_id": "SP10",
+            "product_name": "Puffer Jacket",
+            "category": "Winter"
+          },
+          {
+            "previous_value": 82009.0,
+            "current_value": 114079.0,
+            "delta": 32070.0,
+            "percentage_change": 39.11,
+            "contribution_share_pct": 47.59,
+            "previous_units": 71.0,
+            "current_units": 102.0,
+            "product_id": "SP09",
+            "product_name": "Sweatshirt",
+            "category": "Winter"
+          }
+        ],
+        "main_contributing_categories": [],
+        "relevant_quantity_changes": {
+          "previous": 106.0,
+          "current": 172.0,
+          "delta": 66.0,
+          "percentage_change": 62.26
+        },
+        "relevant_price_changes": {
+          "previous": 4078.68,
+          "current": 4355.12,
+          "delta": 276.44,
+          "percentage_change": 6.78
+        },
+        "relevant_cost_changes": {
+          "previous": 2490.09,
+          "current": 2731.98,
+          "delta": 241.89,
+          "percentage_change": 9.71
+        },
+        "relevant_discount_changes": {
+          "amount": {
+            "previous": 36130.5,
+            "current": 79529.5,
+            "delta": 43399.0,
+            "percentage_change": 120.12
+          },
+          "rate_pct": {
+            "previous": 8.36,
+            "current": 10.62,
+            "delta": 2.26,
+            "percentage_change": 2.26
+          }
+        },
+        "evidence": [
+          "Sales quantity increased by +62.26% (106.0 -> 172.0 units).",
+          "Average unit selling price increased by +6.78% (4078.68 -> 4355.12).",
+          "Average unit cost increased by +9.71% (2490.09 -> 2731.98).",
+          "Discount rate increased by +2.26 percentage points (8.36% -> 10.62%)."
+        ],
+        "possible_contributing_factors": [
+          "Higher unit costs (+9.71%) directly reduced profitability.",
+          "Increased discounting (+2.26 pts) reduced net revenue realization and profit margin."
+        ],
+        "confidence_level": "Medium",
+        "missing_information_or_limitations": [
+          "Transactional sales data only: external factors (competitor pricing, marketing campaigns, stockouts, or seasonal demand shifts) are not observable in this dataset."
+        ]
+      },
+      {
+        "issue_id": "PERF-008",
+        "original_detected_problem": "High Channel Discounts",
+        "affected_metric": "discount_amount",
+        "current_period": "2026-11",
+        "previous_period": "2026-10",
+        "actual_change": {
+          "previous": 125333.5,
+          "current": 188703.0,
+          "delta": 63369.5,
+          "percentage_change": 50.56
+        },
+        "main_contributing_products": [
+          {
+            "previous_value": 211251.0,
+            "current_value": 407567.0,
+            "delta": 196316.0,
+            "percentage_change": 92.93,
+            "contribution_share_pct": 66.85,
+            "previous_units": 35.0,
+            "current_units": 70.0,
+            "product_id": "SP10",
+            "product_name": "Puffer Jacket",
+            "category": "Winter"
+          },
+          {
+            "previous_value": 184959.0,
+            "current_value": 261979.0,
+            "delta": 77020.0,
+            "percentage_change": 41.64,
+            "contribution_share_pct": 26.23,
+            "previous_units": 71.0,
+            "current_units": 102.0,
+            "product_id": "SP09",
+            "product_name": "Sweatshirt",
+            "category": "Winter"
+          },
+          {
+            "previous_value": 271499.0,
+            "current_value": 303857.0,
+            "delta": 32358.0,
+            "percentage_change": 11.92,
+            "contribution_share_pct": 11.02,
+            "previous_units": 64.0,
+            "current_units": 74.0,
+            "product_id": "SP05",
+            "product_name": "Two-Piece Suit",
+            "category": "Women"
+          },
+          {
+            "previous_value": 42158.0,
+            "current_value": 62742.0,
+            "delta": 20584.0,
+            "percentage_change": 48.83,
+            "contribution_share_pct": 7.01,
+            "previous_units": 21.0,
+            "current_units": 32.0,
+            "product_id": "SP08",
+            "product_name": "Kids Co-ord Set",
+            "category": "Kids"
+          },
+          {
+            "previous_value": 82555.0,
+            "current_value": 95151.0,
+            "delta": 12596.0,
+            "percentage_change": 15.26,
+            "contribution_share_pct": 4.29,
+            "previous_units": 39.0,
+            "current_units": 46.0,
+            "product_id": "SP06",
+            "product_name": "Wide Leg Trousers",
+            "category": "Women"
+          }
+        ],
+        "main_contributing_categories": [
+          {
+            "previous_value": 396210.0,
+            "current_value": 669546.0,
+            "delta": 273336.0,
+            "percentage_change": 68.99,
+            "contribution_share_pct": 93.07,
+            "previous_units": 106.0,
+            "current_units": 172.0,
+            "category": "Winter"
+          },
+          {
+            "previous_value": 42158.0,
+            "current_value": 62742.0,
+            "delta": 20584.0,
+            "percentage_change": 48.83,
+            "contribution_share_pct": 7.01,
+            "previous_units": 21.0,
+            "current_units": 32.0,
+            "category": "Kids"
+          },
+          {
+            "previous_value": 570222.0,
+            "current_value": 578646.0,
+            "delta": 8424.0,
+            "percentage_change": 1.48,
+            "contribution_share_pct": 2.87,
+            "previous_units": 205.0,
+            "current_units": 204.0,
+            "category": "Women"
+          },
+          {
+            "previous_value": 376026.0,
+            "current_value": 367370.0,
+            "delta": -8656.0,
+            "percentage_change": -2.3,
+            "contribution_share_pct": -2.95,
+            "previous_units": 164.0,
+            "current_units": 161.0,
+            "category": "Men"
+          }
+        ],
+        "relevant_quantity_changes": {
+          "previous": 496.0,
+          "current": 569.0,
+          "delta": 73.0,
+          "percentage_change": 14.72
+        },
+        "relevant_price_changes": {
+          "previous": 3044.23,
+          "current": 3281.21,
+          "delta": 236.98,
+          "percentage_change": 7.78
+        },
+        "relevant_cost_changes": {
+          "previous": 1653.19,
+          "current": 1831.62,
+          "delta": 178.43,
+          "percentage_change": 10.79
+        },
+        "relevant_discount_changes": {
+          "amount": {
+            "previous": 125333.5,
+            "current": 188703.0,
+            "delta": 63369.5,
+            "percentage_change": 50.56
+          },
+          "rate_pct": {
+            "previous": 8.3,
+            "current": 10.11,
+            "delta": 1.81,
+            "percentage_change": 1.81
+          }
+        },
+        "evidence": [
+          "Sales quantity increased by +14.72% (496.0 -> 569.0 units).",
+          "Average unit selling price increased by +7.78% (3044.23 -> 3281.21).",
+          "Average unit cost increased by +10.79% (1653.19 -> 1831.62).",
+          "Total discount deductions rose +50.56% (125333.5 -> 188703.0)."
+        ],
+        "possible_contributing_factors": [
+          "Higher discount deductions (+50.56%) increased promotional spend."
+        ],
+        "confidence_level": "High",
+        "missing_information_or_limitations": [
+          "Transactional sales data only: external factors (competitor pricing, marketing campaigns, stockouts, or seasonal demand shifts) are not observable in this dataset."
+        ]
+      },
+      {
+        "issue_id": "PERF-007",
+        "original_detected_problem": "Low Channel Profit Margin",
+        "affected_metric": "profit_margin_pct",
+        "current_period": "2026-11",
+        "previous_period": "2026-10",
+        "actual_change": {
+          "previous": 40.78,
+          "current": 37.9,
+          "delta": -2.88,
+          "percentage_change": -2.88
+        },
+        "main_contributing_products": [
+          {
+            "previous_value": 50251.0,
+            "current_value": 85567.0,
+            "delta": 35316.0,
+            "percentage_change": 70.28,
+            "contribution_share_pct": 49.41,
+            "previous_units": 35.0,
+            "current_units": 70.0,
+            "product_id": "SP10",
+            "product_name": "Puffer Jacket",
+            "category": "Winter"
+          },
+          {
+            "previous_value": 82009.0,
+            "current_value": 114079.0,
+            "delta": 32070.0,
+            "percentage_change": 39.11,
+            "contribution_share_pct": 44.87,
+            "previous_units": 71.0,
+            "current_units": 102.0,
+            "product_id": "SP09",
+            "product_name": "Sweatshirt",
+            "category": "Winter"
+          },
+          {
+            "previous_value": 117899.0,
+            "current_value": 126257.0,
+            "delta": 8358.0,
+            "percentage_change": 7.09,
+            "contribution_share_pct": 11.69,
+            "previous_units": 64.0,
+            "current_units": 74.0,
+            "product_id": "SP05",
+            "product_name": "Two-Piece Suit",
+            "category": "Women"
+          },
+          {
+            "previous_value": 18008.0,
+            "current_value": 25942.0,
+            "delta": 7934.0,
+            "percentage_change": 44.06,
+            "contribution_share_pct": 11.1,
+            "previous_units": 21.0,
+            "current_units": 32.0,
+            "product_id": "SP08",
+            "product_name": "Kids Co-ord Set",
+            "category": "Kids"
+          },
+          {
+            "previous_value": 35755.0,
+            "current_value": 39951.0,
+            "delta": 4196.0,
+            "percentage_change": 11.74,
+            "contribution_share_pct": 5.87,
+            "previous_units": 39.0,
+            "current_units": 46.0,
+            "product_id": "SP06",
+            "product_name": "Wide Leg Trousers",
+            "category": "Women"
+          }
+        ],
+        "main_contributing_categories": [
+          {
+            "previous_value": 132260.0,
+            "current_value": 199646.0,
+            "delta": 67386.0,
+            "percentage_change": 50.95,
+            "contribution_share_pct": 94.28,
+            "previous_units": 106.0,
+            "current_units": 172.0,
+            "category": "Winter"
+          },
+          {
+            "previous_value": 18008.0,
+            "current_value": 25942.0,
+            "delta": 7934.0,
+            "percentage_change": 44.06,
+            "contribution_share_pct": 11.1,
+            "previous_units": 21.0,
+            "current_units": 32.0,
+            "category": "Kids"
+          },
+          {
+            "previous_value": 246722.0,
+            "current_value": 246246.0,
+            "delta": -476.0,
+            "percentage_change": -0.19,
+            "contribution_share_pct": -0.67,
+            "previous_units": 205.0,
+            "current_units": 204.0,
+            "category": "Women"
+          },
+          {
+            "previous_value": 167646.0,
+            "current_value": 164280.0,
+            "delta": -3366.0,
+            "percentage_change": -2.01,
+            "contribution_share_pct": -4.71,
+            "previous_units": 164.0,
+            "current_units": 161.0,
+            "category": "Men"
+          }
+        ],
+        "relevant_quantity_changes": {
+          "previous": 496.0,
+          "current": 569.0,
+          "delta": 73.0,
+          "percentage_change": 14.72
+        },
+        "relevant_price_changes": {
+          "previous": 3044.23,
+          "current": 3281.21,
+          "delta": 236.98,
+          "percentage_change": 7.78
+        },
+        "relevant_cost_changes": {
+          "previous": 1653.19,
+          "current": 1831.62,
+          "delta": 178.43,
+          "percentage_change": 10.79
+        },
+        "relevant_discount_changes": {
+          "amount": {
+            "previous": 125333.5,
+            "current": 188703.0,
+            "delta": 63369.5,
+            "percentage_change": 50.56
+          },
+          "rate_pct": {
+            "previous": 8.3,
+            "current": 10.11,
+            "delta": 1.81,
+            "percentage_change": 1.81
+          }
+        },
+        "evidence": [
+          "Sales quantity increased by +14.72% (496.0 -> 569.0 units).",
+          "Average unit selling price increased by +7.78% (3044.23 -> 3281.21).",
+          "Average unit cost increased by +10.79% (1653.19 -> 1831.62).",
+          "Category 'Winter' contributed 94.28% of the total change (delta: +67,386.00)."
+        ],
+        "possible_contributing_factors": [
+          "Higher unit costs (+10.79%) directly reduced profitability."
+        ],
+        "confidence_level": "High",
+        "missing_information_or_limitations": [
+          "Transactional sales data only: external factors (competitor pricing, marketing campaigns, stockouts, or seasonal demand shifts) are not observable in this dataset."
+        ]
+      },
+      {
+        "issue_id": "PERF-001",
+        "original_detected_problem": "Profit Margin Declining vs Earlier Periods",
+        "affected_metric": "profit_margin_pct",
+        "current_period": "2026-11",
+        "previous_period": "2026-10",
+        "actual_change": {
+          "previous": 40.78,
+          "current": 37.9,
+          "delta": -2.88,
+          "percentage_change": -2.88
+        },
+        "main_contributing_products": [
+          {
+            "previous_value": 50251.0,
+            "current_value": 85567.0,
+            "delta": 35316.0,
+            "percentage_change": 70.28,
+            "contribution_share_pct": 49.41,
+            "previous_units": 35.0,
+            "current_units": 70.0,
+            "product_id": "SP10",
+            "product_name": "Puffer Jacket",
+            "category": "Winter"
+          },
+          {
+            "previous_value": 82009.0,
+            "current_value": 114079.0,
+            "delta": 32070.0,
+            "percentage_change": 39.11,
+            "contribution_share_pct": 44.87,
+            "previous_units": 71.0,
+            "current_units": 102.0,
+            "product_id": "SP09",
+            "product_name": "Sweatshirt",
+            "category": "Winter"
+          },
+          {
+            "previous_value": 117899.0,
+            "current_value": 126257.0,
+            "delta": 8358.0,
+            "percentage_change": 7.09,
+            "contribution_share_pct": 11.69,
+            "previous_units": 64.0,
+            "current_units": 74.0,
+            "product_id": "SP05",
+            "product_name": "Two-Piece Suit",
+            "category": "Women"
+          },
+          {
+            "previous_value": 18008.0,
+            "current_value": 25942.0,
+            "delta": 7934.0,
+            "percentage_change": 44.06,
+            "contribution_share_pct": 11.1,
+            "previous_units": 21.0,
+            "current_units": 32.0,
+            "product_id": "SP08",
+            "product_name": "Kids Co-ord Set",
+            "category": "Kids"
+          },
+          {
+            "previous_value": 35755.0,
+            "current_value": 39951.0,
+            "delta": 4196.0,
+            "percentage_change": 11.74,
+            "contribution_share_pct": 5.87,
+            "previous_units": 39.0,
+            "current_units": 46.0,
+            "product_id": "SP06",
+            "product_name": "Wide Leg Trousers",
+            "category": "Women"
+          }
+        ],
+        "main_contributing_categories": [
+          {
+            "previous_value": 132260.0,
+            "current_value": 199646.0,
+            "delta": 67386.0,
+            "percentage_change": 50.95,
+            "contribution_share_pct": 94.28,
+            "previous_units": 106.0,
+            "current_units": 172.0,
+            "category": "Winter"
+          },
+          {
+            "previous_value": 18008.0,
+            "current_value": 25942.0,
+            "delta": 7934.0,
+            "percentage_change": 44.06,
+            "contribution_share_pct": 11.1,
+            "previous_units": 21.0,
+            "current_units": 32.0,
+            "category": "Kids"
+          },
+          {
+            "previous_value": 246722.0,
+            "current_value": 246246.0,
+            "delta": -476.0,
+            "percentage_change": -0.19,
+            "contribution_share_pct": -0.67,
+            "previous_units": 205.0,
+            "current_units": 204.0,
+            "category": "Women"
+          },
+          {
+            "previous_value": 167646.0,
+            "current_value": 164280.0,
+            "delta": -3366.0,
+            "percentage_change": -2.01,
+            "contribution_share_pct": -4.71,
+            "previous_units": 164.0,
+            "current_units": 161.0,
+            "category": "Men"
+          }
+        ],
+        "relevant_quantity_changes": {
+          "previous": 496.0,
+          "current": 569.0,
+          "delta": 73.0,
+          "percentage_change": 14.72
+        },
+        "relevant_price_changes": {
+          "previous": 3044.23,
+          "current": 3281.21,
+          "delta": 236.98,
+          "percentage_change": 7.78
+        },
+        "relevant_cost_changes": {
+          "previous": 1653.19,
+          "current": 1831.62,
+          "delta": 178.43,
+          "percentage_change": 10.79
+        },
+        "relevant_discount_changes": {
+          "amount": {
+            "previous": 125333.5,
+            "current": 188703.0,
+            "delta": 63369.5,
+            "percentage_change": 50.56
+          },
+          "rate_pct": {
+            "previous": 8.3,
+            "current": 10.11,
+            "delta": 1.81,
+            "percentage_change": 1.81
+          }
+        },
+        "evidence": [
+          "Sales quantity increased by +14.72% (496.0 -> 569.0 units).",
+          "Average unit selling price increased by +7.78% (3044.23 -> 3281.21).",
+          "Average unit cost increased by +10.79% (1653.19 -> 1831.62).",
+          "Category 'Winter' contributed 94.28% of the total change (delta: +67,386.00)."
+        ],
+        "possible_contributing_factors": [
+          "Higher unit costs (+10.79%) directly reduced profitability."
+        ],
+        "confidence_level": "High",
+        "missing_information_or_limitations": [
+          "Transactional sales data only: external factors (competitor pricing, marketing campaigns, stockouts, or seasonal demand shifts) are not observable in this dataset."
+        ]
+      },
+      {
+        "issue_id": "PERF-003",
+        "original_detected_problem": "Low Product Profit Margin",
+        "affected_metric": "profit_margin_pct",
+        "current_period": "2026-11",
+        "previous_period": "2026-10",
+        "actual_change": {
+          "previous": 21.83,
+          "current": 19.44,
+          "delta": -2.39,
+          "percentage_change": -2.39
+        },
+        "main_contributing_products": [
+          {
+            "units": 157.0,
+            "gross_sales": 296730.0,
+            "discount_amount": 26082.0,
+            "discount_rate_pct": 8.79,
+            "net_revenue": 270651.0,
+            "total_cost": 211950.0,
+            "gross_profit": 58701.0,
+            "profit_margin_pct": 21.69,
+            "cost_to_price_ratio_pct": 71.43,
+            "product_id": "SP07",
+            "product_name": "Cotton Shawl",
+            "category": "Women"
+          }
+        ],
+        "main_contributing_categories": [],
+        "relevant_quantity_changes": {
+          "previous": 29.0,
+          "current": 15.0,
+          "delta": -14.0,
+          "percentage_change": -48.28
+        },
+        "relevant_price_changes": {
+          "previous": 1890.0,
+          "current": 1890.0,
+          "delta": 0.0,
+          "percentage_change": 0.0
+        },
+        "relevant_cost_changes": {
+          "previous": 1350.0,
+          "current": 1350.0,
+          "delta": 0.0,
+          "percentage_change": 0.0
+        },
+        "relevant_discount_changes": {
+          "amount": {
+            "previous": 4725.0,
+            "current": 3213.0,
+            "delta": -1512.0,
+            "percentage_change": -32.0
+          },
+          "rate_pct": {
+            "previous": 8.62,
+            "current": 11.33,
+            "delta": 2.71,
+            "percentage_change": 2.71
+          }
+        },
+        "evidence": [
+          "Sales quantity decreased by -48.28% (29.0 -> 15.0 units).",
+          "Discount rate increased by +2.71 percentage points (8.62% -> 11.33%)."
+        ],
+        "possible_contributing_factors": [
+          "Increased discounting (+2.71 pts) reduced net revenue realization and profit margin."
+        ],
+        "confidence_level": "High",
+        "missing_information_or_limitations": [
+          "Transactional sales data only: external factors (competitor pricing, marketing campaigns, stockouts, or seasonal demand shifts) are not observable in this dataset."
+        ]
+      }
+    ],
+    "overall_investigation_summary": {
+      "total_investigated": 7,
+      "by_confidence": {
+        "High": 5,
+        "Medium": 1,
+        "Low": 0,
+        "Insufficient": 1
+      },
+      "summary": "Investigated 7 detected problem(s): 5 High confidence, 1 Medium, 0 Low, 1 Insufficient data."
+    },
+    "charts": {}
+  },
+  "module_04_simulations": [
+    {
+      "status": "success",
+      "errors": [],
+      "result_type": "calculated_what_if_simulation_not_prediction",
+      "scenario_name": "Increase Selling Price by 5%",
+      "scope": {
+        "target": "entire_business",
+        "product_id": null,
+        "product_name": null,
+        "rows_affected": 2500,
+        "total_included_rows": 2500
+      },
+      "assumptions": {
+        "price_change_pct": 5.0,
+        "discount_change_pct": 0.0,
+        "discount_mode": "relative",
+        "quantity_change_pct": 0.0,
+        "unit_cost_change_pct": 0.0,
+        "discount_unit": "percentage",
+        "included_statuses": [
+          "Delivered"
+        ],
+        "explicit_assumptions": [
+          "Sales quantity is held constant (zero price elasticity assumed) while selling price changes."
+        ]
+      },
+      "original_results": {
+        "gross_sales": 9358380.0,
+        "total_discounts": 773378.5,
+        "revenue": 8585033.0,
+        "total_cost": 5029710.0,
+        "gross_profit": 3555323.0,
+        "profit_margin_pct": 41.41,
+        "total_units": 3232.0
+      },
+      "simulated_results": {
+        "gross_sales": 9826299.0,
+        "total_discounts": 812047.43,
+        "revenue": 9014251.57,
+        "total_cost": 5029710.0,
+        "gross_profit": 3984541.57,
+        "profit_margin_pct": 44.2,
+        "total_units": 3232.0
+      },
+      "financial_differences": {
+        "revenue_difference": 429218.57,
+        "revenue_pct_change": 5.0,
+        "cost_difference": 0.0,
+        "gross_profit_difference": 429218.57,
+        "gross_profit_pct_change": 12.07,
+        "profit_margin_pts_change": 2.79
+      },
+      "business_wide_impact": null,
+      "warnings_and_limitations": [
+        "These figures are deterministic arithmetic what-if calculations based on historical records, NOT predictions or guarantees of future performance.",
+        "Price change assumption: this simulation assumes sales quantity remains unchanged after a price change. Actual customer demand may rise or fall."
+      ]
+    },
+    {
+      "status": "success",
+      "errors": [],
+      "result_type": "calculated_what_if_simulation_not_prediction",
+      "scenario_name": "Increase Sales Quantity by 10%",
+      "scope": {
+        "target": "entire_business",
+        "product_id": null,
+        "product_name": null,
+        "rows_affected": 2500,
+        "total_included_rows": 2500
+      },
+      "assumptions": {
+        "price_change_pct": 0.0,
+        "discount_change_pct": 0.0,
+        "discount_mode": "relative",
+        "quantity_change_pct": 10.0,
+        "unit_cost_change_pct": 0.0,
+        "discount_unit": "percentage",
+        "included_statuses": [
+          "Delivered"
+        ],
+        "explicit_assumptions": [
+          "Sales quantity is scaled uniformly by +10.00% across targeted line items with unit prices and unit costs unchanged unless also specified."
+        ]
+      },
+      "original_results": {
+        "gross_sales": 9358380.0,
+        "total_discounts": 773378.5,
+        "revenue": 8585033.0,
+        "total_cost": 5029710.0,
+        "gross_profit": 3555323.0,
+        "profit_margin_pct": 41.41,
+        "total_units": 3232.0
+      },
+      "simulated_results": {
+        "gross_sales": 10294218.0,
+        "total_discounts": 850716.35,
+        "revenue": 9443501.65,
+        "total_cost": 5532681.0,
+        "gross_profit": 3910820.65,
+        "profit_margin_pct": 41.41,
+        "total_units": 3555.2
+      },
+      "financial_differences": {
+        "revenue_difference": 858468.65,
+        "revenue_pct_change": 10.0,
+        "cost_difference": 502971.0,
+        "gross_profit_difference": 355497.65,
+        "gross_profit_pct_change": 10.0,
+        "profit_margin_pts_change": 0.0
+      },
+      "business_wide_impact": null,
+      "warnings_and_limitations": [
+        "These figures are deterministic arithmetic what-if calculations based on historical records, NOT predictions or guarantees of future performance."
+      ]
+    }
+  ],
+  "module_05_recommendations": {
+    "status": "success",
+    "errors": [],
+    "total_recommendations": 7,
+    "recommendations": [
+      {
+        "source_issue_id": "PERF-002",
+        "problem_name": "Low Product Profit Margin",
+        "business_area": "product",
+        "affected_entity": "SP10 (Puffer Jacket)",
+        "action_type": "improve_margin",
+        "title": "Improve Profit Margin for SP10 (Puffer Jacket)",
+        "recommended_actions": [
+          "Evaluate a 5% price adjustment on SP10 (Puffer Jacket) where demand permits.",
+          "Negotiate supplier unit cost reductions on high-cost items."
+        ],
+        "severity": "Critical",
+        "confidence_level": "High",
+        "target_kpi": "profit_margin_pct",
+        "target_metric_goal": "Increase profit margin by at least +2.0 percentage points",
+        "estimated_revenue_impact": 56109.05,
+        "estimated_profit_impact": 56109.05,
+        "simulation_estimate": {
+          "scenario_name": "Price +5% on SP10 (Puffer Jacket)",
+          "estimated_revenue_change": 56109.05,
+          "estimated_profit_change": 56109.05,
+          "estimated_profit_pct_change": 21.81,
+          "assumptions": [
+            "Sales quantity is held constant (zero price elasticity assumed) while selling price changes."
+          ]
+        },
+        "supporting_evidence": [
+          "SP10 (Puffer Jacket) has a 22.93% profit margin, which is 18.48 points below the store average of 41.41% (profit gap: 207,367.41 PKR).",
+          "Sales quantity increased by +100.00% (35.0 -> 70.0 units).",
+          "Discount rate increased by +3.29 percentage points (7.0% -> 10.29%)."
+        ],
+        "explanation": "Flagged 'Low Product Profit Margin' (Critical) affecting SP10 (Puffer Jacket). Key observation: Increased discounting (+3.29 pts) reduced net revenue realization and profit margin. Estimated what-if profit impact: +56,109.05 (revenue impact: +56,109.05; arithmetic estimate, not a guarantee).",
+        "explanation_source": "deterministic_rules",
+        "priority_score": 6.158,
+        "recommendation_id": "REC-001",
+        "priority_rank": 1,
+        "priority_tier": "High"
+      },
+      {
+        "source_issue_id": "PERF-001",
+        "problem_name": "Profit Margin Declining vs Earlier Periods",
+        "business_area": "overall",
+        "affected_entity": "2026-05..2026-10 vs 2026-11",
+        "action_type": "improve_margin",
+        "title": "Improve Profit Margin for 2026-05..2026-10 vs 2026-11",
+        "recommended_actions": [
+          "Evaluate a 5% price adjustment on 2026-05..2026-10 vs 2026-11 where demand permits.",
+          "Negotiate supplier unit cost reductions on high-cost items."
+        ],
+        "severity": "Warning",
+        "confidence_level": "High",
+        "target_kpi": "profit_margin_pct",
+        "target_metric_goal": "Increase profit margin by at least +2.0 percentage points",
+        "estimated_revenue_impact": 429218.57,
+        "estimated_profit_impact": 429218.57,
+        "simulation_estimate": {
+          "scenario_name": "Price +5% on 2026-05..2026-10 vs 2026-11",
+          "estimated_revenue_change": 429218.57,
+          "estimated_profit_change": 429218.57,
+          "estimated_profit_pct_change": 12.07,
+          "assumptions": [
+            "Sales quantity is held constant (zero price elasticity assumed) while selling price changes."
+          ]
+        },
+        "supporting_evidence": [
+          "Latest complete month (2026-11) margin of 37.90% is 4.37 percentage points below the store's earlier average of 42.27% (profit at risk: 73,341.88 PKR).",
+          "Sales quantity increased by +14.72% (496.0 -> 569.0 units).",
+          "Average unit selling price increased by +7.78% (3044.23 -> 3281.21).",
+          "Average unit cost increased by +10.79% (1653.19 -> 1831.62).",
+          "Category 'Winter' contributed 94.28% of the total change (delta: +67,386.00)."
+        ],
+        "explanation": "Flagged 'Profit Margin Declining vs Earlier Periods' (Warning) affecting 2026-05..2026-10 vs 2026-11. Key observation: Higher unit costs (+10.79%) directly reduced profitability. Estimated what-if profit impact: +429,218.57 (revenue impact: +429,218.57; arithmetic estimate, not a guarantee).",
+        "explanation_source": "deterministic_rules",
+        "priority_score": 5.207,
+        "recommendation_id": "REC-002",
+        "priority_rank": 2,
+        "priority_tier": "High"
+      },
+      {
+        "source_issue_id": "PERF-007",
+        "problem_name": "Low Channel Profit Margin",
+        "business_area": "channel",
+        "affected_entity": "Marketplace",
+        "action_type": "improve_margin",
+        "title": "Improve Profit Margin for Marketplace",
+        "recommended_actions": [
+          "Evaluate a 5% price adjustment on Marketplace where demand permits.",
+          "Negotiate supplier unit cost reductions on high-cost items."
+        ],
+        "severity": "Warning",
+        "confidence_level": "High",
+        "target_kpi": "profit_margin_pct",
+        "target_metric_goal": "Increase profit margin by at least +2.0 percentage points",
+        "estimated_revenue_impact": 429218.57,
+        "estimated_profit_impact": 429218.57,
+        "simulation_estimate": {
+          "scenario_name": "Price +5% on Marketplace",
+          "estimated_revenue_change": 429218.57,
+          "estimated_profit_change": 429218.57,
+          "estimated_profit_pct_change": 12.07,
+          "assumptions": [
+            "Sales quantity is held constant (zero price elasticity assumed) while selling price changes."
+          ]
+        },
+        "supporting_evidence": [
+          "Channel 'Marketplace' has a 35.29% margin, which is 6.12 points below the store average of 41.41% (profit gap: 105,401.88 PKR).",
+          "Sales quantity increased by +14.72% (496.0 -> 569.0 units).",
+          "Average unit selling price increased by +7.78% (3044.23 -> 3281.21).",
+          "Average unit cost increased by +10.79% (1653.19 -> 1831.62).",
+          "Category 'Winter' contributed 94.28% of the total change (delta: +67,386.00)."
+        ],
+        "explanation": "Flagged 'Low Channel Profit Margin' (Warning) affecting Marketplace. Key observation: Higher unit costs (+10.79%) directly reduced profitability. Estimated what-if profit impact: +429,218.57 (revenue impact: +429,218.57; arithmetic estimate, not a guarantee).",
+        "explanation_source": "deterministic_rules",
+        "priority_score": 5.207,
+        "recommendation_id": "REC-003",
+        "priority_rank": 3,
+        "priority_tier": "High"
+      },
+      {
+        "source_issue_id": "PERF-008",
+        "problem_name": "High Channel Discounts",
+        "business_area": "channel",
+        "affected_entity": "Marketplace",
+        "action_type": "reduce_discounts",
+        "title": "Tighten Discount Controls on Marketplace",
+        "recommended_actions": [
+          "Reduce discount depth by up to 50% on Marketplace.",
+          "Replace blanket discounts with margin-protected minimum-spend promotions."
+        ],
+        "severity": "Warning",
+        "confidence_level": "High",
+        "target_kpi": "gross_profit",
+        "target_metric_goal": "Increase gross profit and protect profit margin",
+        "estimated_revenue_impact": 386657.75,
+        "estimated_profit_impact": 386657.75,
+        "simulation_estimate": {
+          "scenario_name": "Reduce discounts by 50% (Marketplace)",
+          "estimated_revenue_change": 386657.75,
+          "estimated_profit_change": 386657.75,
+          "estimated_profit_pct_change": 10.88,
+          "assumptions": [
+            "Sales quantity is held constant while discount levels change."
+          ]
+        },
+        "supporting_evidence": [
+          "Channel 'Marketplace' gave 16.13% of gross sales in discounts, 7.87 points above the store average of 8.26% (extra discount cost: 161,612.81 PKR).",
+          "Sales quantity increased by +14.72% (496.0 -> 569.0 units).",
+          "Average unit selling price increased by +7.78% (3044.23 -> 3281.21).",
+          "Average unit cost increased by +10.79% (1653.19 -> 1831.62).",
+          "Total discount deductions rose +50.56% (125333.5 -> 188703.0)."
+        ],
+        "explanation": "Flagged 'High Channel Discounts' (Warning) affecting Marketplace. Key observation: Higher discount deductions (+50.56%) increased promotional spend. Estimated what-if profit impact: +386,657.75 (revenue impact: +386,657.75; arithmetic estimate, not a guarantee).",
+        "explanation_source": "deterministic_rules",
+        "priority_score": 5.088,
+        "recommendation_id": "REC-004",
+        "priority_rank": 4,
+        "priority_tier": "High"
+      },
+      {
+        "source_issue_id": "PERF-006",
+        "problem_name": "Weak Category Profit Margin",
+        "business_area": "category",
+        "affected_entity": "Winter",
+        "action_type": "improve_margin",
+        "title": "Improve Profit Margin for Winter",
+        "recommended_actions": [
+          "Evaluate a 5% price adjustment on Winter where demand permits.",
+          "Negotiate supplier unit cost reductions on high-cost items."
+        ],
+        "severity": "Warning",
+        "confidence_level": "Medium",
+        "target_kpi": "profit_margin_pct",
+        "target_metric_goal": "Increase profit margin by at least +2.0 percentage points",
+        "estimated_revenue_impact": 429218.57,
+        "estimated_profit_impact": 429218.57,
+        "simulation_estimate": {
+          "scenario_name": "Price +5% on Winter",
+          "estimated_revenue_change": 429218.57,
+          "estimated_profit_change": 429218.57,
+          "estimated_profit_pct_change": 12.07,
+          "assumptions": [
+            "Sales quantity is held constant (zero price elasticity assumed) while selling price changes."
+          ]
+        },
+        "supporting_evidence": [
+          "Category 'Winter' has a 32.92% margin, which is 8.49 points below the store average of 41.41% (profit gap: 173,685.45 PKR).",
+          "Sales quantity increased by +62.26% (106.0 -> 172.0 units).",
+          "Average unit selling price increased by +6.78% (4078.68 -> 4355.12).",
+          "Average unit cost increased by +9.71% (2490.09 -> 2731.98).",
+          "Discount rate increased by +2.26 percentage points (8.36% -> 10.62%)."
+        ],
+        "explanation": "Flagged 'Weak Category Profit Margin' (Warning) affecting Winter. Key observation: Higher unit costs (+9.71%) directly reduced profitability. Estimated what-if profit impact: +429,218.57 (revenue impact: +429,218.57; arithmetic estimate, not a guarantee).",
+        "explanation_source": "deterministic_rules",
+        "priority_score": 4.426,
+        "recommendation_id": "REC-005",
+        "priority_rank": 5,
+        "priority_tier": "Medium"
+      },
+      {
+        "source_issue_id": "PERF-003",
+        "problem_name": "Low Product Profit Margin",
+        "business_area": "product",
+        "affected_entity": "SP07 (Cotton Shawl)",
+        "action_type": "improve_margin",
+        "title": "Improve Profit Margin for SP07 (Cotton Shawl)",
+        "recommended_actions": [
+          "Evaluate a 5% price adjustment on SP07 (Cotton Shawl) where demand permits.",
+          "Negotiate supplier unit cost reductions on high-cost items."
+        ],
+        "severity": "Warning",
+        "confidence_level": "High",
+        "target_kpi": "profit_margin_pct",
+        "target_metric_goal": "Increase profit margin by at least +2.0 percentage points",
+        "estimated_revenue_impact": 13529.4,
+        "estimated_profit_impact": 13529.4,
+        "simulation_estimate": {
+          "scenario_name": "Price +5% on SP07 (Cotton Shawl)",
+          "estimated_revenue_change": 13529.4,
+          "estimated_profit_change": 13529.4,
+          "estimated_profit_pct_change": 23.05,
+          "assumptions": [
+            "Sales quantity is held constant (zero price elasticity assumed) while selling price changes."
+          ]
+        },
+        "supporting_evidence": [
+          "SP07 (Cotton Shawl) has a 21.69% profit margin, which is 19.72 points below the store average of 41.41% (profit gap: 53,372.38 PKR). (Not marked Critical because this item is 3.15% (< 5%) of store sales.)",
+          "Sales quantity decreased by -48.28% (29.0 -> 15.0 units).",
+          "Discount rate increased by +2.71 percentage points (8.62% -> 11.33%)."
+        ],
+        "explanation": "Flagged 'Low Product Profit Margin' (Warning) affecting SP07 (Cotton Shawl). Key observation: Increased discounting (+2.71 pts) reduced net revenue realization and profit margin. Estimated what-if profit impact: +13,529.40 (revenue impact: +13,529.40; arithmetic estimate, not a guarantee).",
+        "explanation_source": "deterministic_rules",
+        "priority_score": 4.038,
+        "recommendation_id": "REC-006",
+        "priority_rank": 6,
+        "priority_tier": "Medium"
+      },
+      {
+        "source_issue_id": "PERF-009",
+        "problem_name": "High Channel Return Rate",
+        "business_area": "channel",
+        "affected_entity": "Marketplace",
+        "action_type": "diagnostic_review",
+        "title": "Review High Channel Return Rate",
+        "recommended_actions": [
+          "Review supporting evidence for 'High Channel Return Rate' (Marketplace) and monitor next month's KPIs."
+        ],
+        "severity": "Warning",
+        "confidence_level": "Insufficient",
+        "target_kpi": "gross_profit",
+        "target_metric_goal": "Improve profitability",
+        "estimated_revenue_impact": null,
+        "estimated_profit_impact": null,
+        "simulation_estimate": null,
+        "supporting_evidence": [
+          "Channel 'Marketplace' has a 15.97% return rate (88 returned of 551 orders), which is 9.05 points above the store average of 6.92% (returned value: 392,822.00 PKR).",
+          "Sales quantity increased by +14.72% (496.0 -> 569.0 units).",
+          "Average unit selling price increased by +7.78% (3044.23 -> 3281.21).",
+          "Average unit cost increased by +10.79% (1653.19 -> 1831.62)."
+        ],
+        "explanation": "Flagged 'High Channel Return Rate' (Warning) affecting Marketplace. Key observation: Insufficient data to determine. No financial simulation was estimated due to insufficient causal data.",
+        "explanation_source": "deterministic_rules",
+        "priority_score": 2.0,
+        "recommendation_id": "REC-007",
+        "priority_rank": 7,
+        "priority_tier": "Low"
+      }
+    ],
+    "summary": "Generated 7 prioritized recommendation(s) (4 High priority) based on Module 1\u20134 evidence."
+  },
+  "module_06_decision_tracking": {
+    "status": "success",
+    "total_decisions": 0,
+    "outcomes": {
+      "succeeded": 0,
+      "failed": 0,
+      "needs_more_time": 0
+    },
+    "evaluations": [],
+    "summary": "No saved decisions found in the decision ledger."
+  },
+  "module_07_explanation": {
+    "status": "success",
+    "errors": [],
+    "decision_center": {
+      "what_happened": {
+        "answer": "From 2026-05-01 to 2026-11-30, the business generated 8,585,033.00 in net revenue and 3,555,323.00 in gross profit (profit margin: 41.41%) across 2045 orders and 3232 units sold. The top-selling product was Two-Piece Suit (SP05) with 1,696,006.00 in net revenue. Key issues flagged: Low Product Profit Margin [SP10 (Puffer Jacket)] (Critical), High Channel Return Rate [Marketplace] (Warning), Weak Category Profit Margin [Winter] (Warning).",
+        "source": "deterministic"
+      },
+      "why_might_it_have_happened": {
+        "answer": "Based on transactional evidence (note: observed factors show association, not proven external causation): Low Product Profit Margin (High confidence): Increased discounting (+3.29 pts) reduced net revenue realization and profit margin. High Channel Return Rate (Insufficient confidence): Insufficient data to determine. Weak Category Profit Margin (Medium confidence): Higher unit costs (+9.71%) directly reduced profitability. High Channel Discounts (High confidence): Higher discount deductions (+50.56%) increased promotional spend.",
+        "source": "deterministic"
+      },
+      "what_should_i_do": {
+        "answer": "Priority 1 [High]: Improve Profit Margin for SP10 (Puffer Jacket) (estimated what-if profit impact: +56,109.05; arithmetic estimate, not a guarantee). Priority 2 [High]: Improve Profit Margin for 2026-05..2026-10 vs 2026-11 (estimated what-if profit impact: +429,218.57; arithmetic estimate, not a guarantee). Priority 3 [High]: Improve Profit Margin for Marketplace (estimated what-if profit impact: +429,218.57; arithmetic estimate, not a guarantee).",
+        "source": "deterministic"
+      },
+      "did_it_work": {
+        "answer": "Insufficient decision history: no prior approved decisions are available to evaluate yet. Approve and save a decision in Module 06 to track future outcomes.",
+        "source": "deterministic"
+      }
+    },
+    "executive_summary": "From 2026-05-01 to 2026-11-30, the business generated 8,585,033.00 in net revenue and 3,555,323.00 in gross profit (profit margin: 41.41%) across 2045 orders and 3232 units sold. The top-selling product was Two-Piece Suit (SP05) with 1,696,006.00 in net revenue. Key issues flagged: Low Product Profit Margin [SP10 (Puffer Jacket)] (Critical), High Channel Return Rate [Marketplace] (Warning), Weak Category Profit Margin [Winter] (Warning). Priority 1 [High]: Improve Profit Margin for SP10 (Puffer Jacket) (estimated what-if profit impact: +56,109.05; arithmetic estimate, not a guarantee). Priority 2 [High]: Improve Profit Margin for 2026-05..2026-10 vs 2026-11 (estimated what-if profit impact: +429,218.57; arithmetic estimate, not a guarantee). Priority 3 [High]: Improve Profit Margin for Marketplace (estimated what-if profit impact: +429,218.57; arithmetic estimate, not a guarantee)."
+  }
+}

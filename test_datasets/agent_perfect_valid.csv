@@ -1,0 +1,11 @@
+Order ID,Order Date ,product_id,Product Name,category,quantity, Unit Price ,unit_cost,discount,order_status,region,payment_method
+ORD-001,2025/06/01,P-101, Wireless Mouse ,Electronics,2,29.99,14.50,0,Completed,North America,card
+ORD-001,2025-06-01,P-102,USB-C Cable,Electronics,3,12.50,4.00,0,Completed,North America,card
+ORD-002,15-Jul-2025,P-201,Cotton T-Shirt,Apparel,4,24.00,9.50,10,Delivered,Europe,paypal
+ORD-003,2025-08-20,P-301,Ceramic Mug,Home & Kitchen,2,15.00,5.20,0,Shipped,North America,card
+ORD-004,2025-09-12,P-103,Mechanical Keyboard,Electronics,1,89.99,45.00,15,Completed,Asia Pacific,card
+ORD-005,2025-10-05,P-202,Denim Jacket,Apparel,1,79.99,36.00,5,Delivered,Europe,paypal
+ORD-006,2025-11-18,P-302,Water Bottle,Home & Kitchen,5,19.95,7.80,0,Completed,North America,card
+ORD-007,2025-12-22,P-401,Yoga Mat,Sports,2,35.00,14.00,10,Processing,Europe,card
+ORD-008,2026-01-14,P-104,Laptop Stand,Electronics,1,45.00,19.00,0,Shipped,Asia Pacific,bank_transfer
+ORD-009,2026-02-15,P-402,Running Socks,Sports,3,16.00,5.50,0,Completed,North America,card

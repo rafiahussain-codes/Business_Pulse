@@ -1,0 +1,140 @@
+{
+  "file_name": "agent_over_three_years.csv",
+  "original_rows": 5,
+  "cleaned_rows": 0,
+  "required_columns_found": [
+    "order_id",
+    "order_date",
+    "product_id",
+    "product_name",
+    "category",
+    "quantity",
+    "unit_price",
+    "unit_cost",
+    "discount",
+    "order_status"
+  ],
+  "missing_columns": [],
+  "duplicate_columns": [],
+  "duplicate_rows_detected": 0,
+  "duplicate_rows_removed": 0,
+  "empty_values": [],
+  "invalid_values": [],
+  "earliest_date": "2022-12-01",
+  "latest_date": "2026-01-15",
+  "history_months": 37.45,
+  "row_limit_status": "within_limit",
+  "date_history_status": "exceeds_maximum",
+  "analysis_readiness": "blocked",
+  "blocked_analyses": [
+    "revenue_analysis",
+    "profit_analysis",
+    "monthly_performance_analysis",
+    "category_analysis",
+    "product_performance_analysis",
+    "order_fulfillment_analysis"
+  ],
+  "correction_instructions": [
+    "Limit order_date history to at most 36 calendar months / 3 years (current span: 37.45 months from 2022-12-01 to 2026-01-15).",
+    "After correcting the issues above, please upload the updated CSV file for re-validation."
+  ],
+  "extra_columns": [],
+  "warnings": [
+    "Found 1 'shipped' row(s); normalized to 'Pending' (kept separate from 'Delivered')."
+  ],
+  "assumed_order_status": false,
+  "unknown_status_values": [],
+  "mapping_report": [
+    {
+      "original_column": "order_id",
+      "normalized_column": "order_id",
+      "standard_column": "order_id",
+      "mapping_status": "unchanged",
+      "notes": "Matches standard column name."
+    },
+    {
+      "original_column": "order_date",
+      "normalized_column": "order_date",
+      "standard_column": "order_date",
+      "mapping_status": "unchanged",
+      "notes": "Matches standard column name."
+    },
+    {
+      "original_column": "product_id",
+      "normalized_column": "product_id",
+      "standard_column": "product_id",
+      "mapping_status": "unchanged",
+      "notes": "Matches standard column name."
+    },
+    {
+      "original_column": "product_name",
+      "normalized_column": "product_name",
+      "standard_column": "product_name",
+      "mapping_status": "unchanged",
+      "notes": "Matches standard column name."
+    },
+    {
+      "original_column": "category",
+      "normalized_column": "category",
+      "standard_column": "category",
+      "mapping_status": "unchanged",
+      "notes": "Matches standard column name."
+    },
+    {
+      "original_column": "quantity",
+      "normalized_column": "quantity",
+      "standard_column": "quantity",
+      "mapping_status": "unchanged",
+      "notes": "Matches standard column name."
+    },
+    {
+      "original_column": "unit_price",
+      "normalized_column": "unit_price",
+      "standard_column": "unit_price",
+      "mapping_status": "unchanged",
+      "notes": "Matches standard column name."
+    },
+    {
+      "original_column": "unit_cost",
+      "normalized_column": "unit_cost",
+      "standard_column": "unit_cost",
+      "mapping_status": "unchanged",
+      "notes": "Matches standard column name."
+    },
+    {
+      "original_column": "discount",
+      "normalized_column": "discount",
+      "standard_column": "discount",
+      "mapping_status": "unchanged",
+      "notes": "Matches standard column name.",
+      "discount_unit": "percentage"
+    },
+    {
+      "original_column": "order_status",
+      "normalized_column": "order_status",
+      "standard_column": "order_status",
+      "mapping_status": "unchanged",
+      "notes": "Matches standard column name."
+    }
+  ],
+  "column_conflicts": [],
+  "ambiguous_columns": [],
+  "discount_metadata": {
+    "source_column": "discount",
+    "normalized_column": "discount",
+    "unit": "percentage"
+  },
+  "allowed_analyses": [],
+  "failed_requirements": [
+    "Date history check failed with status 'exceeds_maximum' (history_months=37.45)."
+  ],
+  "cleaning_log": [
+    "Mapped 1 'shipped' row(s) to 'Pending' (kept separate from 'Delivered')."
+  ],
+  "final_quality_check_passed": false,
+  "artifacts": {
+    "json_report": "D:\\Edversity\\Business_Pulse_Analytic\\reports\\agent_over_three_years_validation_report.json",
+    "client_report": "D:\\Edversity\\Business_Pulse_Analytic\\reports\\agent_over_three_years_client_report.txt",
+    "cleaned_csv": null
+  }
+}

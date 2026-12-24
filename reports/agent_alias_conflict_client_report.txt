@@ -1,0 +1,51 @@
+==============================================================================
+BusinessPulse Analytics - Dataset Validation & Readiness Report
+==============================================================================
+File Name            : agent_alias_conflict.csv
+Analysis Readiness   : BLOCKED
+Original Rows        : 5
+Cleaned Rows         : 0
+Row Limit Status     : within_limit
+Duplicates Detected  : 0
+Duplicates Removed   : 0
+Date History Status  : valid
+Date Range           : 2025-06-01 to 2026-02-01 (8.0 months)
+
+Column Check:
+  Required Found (9/10) : order_id, order_date, product_id, product_name, category, quantity, unit_price, unit_cost, discount
+  Missing Columns      : order_status
+  Duplicate Columns    : unit_price
+  Extra Columns        : selling_price, payment_status
+  Discount Unit        : percentage (from 'discount_pct')
+
+Column Alias Mapping Report:
+  - 'order_id' -> norm='order_id' -> std='order_id' [unchanged]
+  - 'order_date' -> norm='order_date' -> std='order_date' [unchanged]
+  - 'product_id' -> norm='product_id' -> std='product_id' [unchanged]
+  - 'product_name' -> norm='product_name' -> std='product_name' [unchanged]
+  - 'category' -> norm='category' -> std='category' [unchanged]
+  - 'quantity' -> norm='quantity' -> std='quantity' [unchanged]
+  - 'unit_price' -> norm='unit_price' -> std='unit_price' [conflict]
+  - 'Selling Price' -> norm='selling_price' -> std='unit_price' [conflict]
+  - 'unit_cost' -> norm='unit_cost' -> std='unit_cost' [unchanged]
+  - 'discount_pct' -> norm='discount_pct' -> std='discount' [automatic]
+  - 'payment_status' -> norm='payment_status' -> std='-' [ambiguous]
+
+Analysis Availability:
+  Allowed Analyses     : None
+  Blocked Analyses     : revenue_analysis, profit_analysis, monthly_performance_analysis, category_analysis, product_performance_analysis, order_fulfillment_analysis
+
+Warnings:
+  ! No 'order_status' column found; treating all rows as 'Delivered' (completed) by default.
+
+Client Correction Instructions:
+  1. Resolve column mapping conflict for 'unit_price': source columns ['unit_price', 'Selling Price'] both map to 'unit_price'. Keep only one unambiguous column.
+  2. After correcting the issues above, please upload the updated CSV file for re-validation.
+
+Cleaning Log:
+  * Normalized headers to lowercase snake_case: ['order_id', 'order_date', 'product_id', 'product_name', 'category', 'quantity', 'unit_price', 'Selling Price', 'unit_cost', 'discount_pct', 'payment_status'] -> ['order_id', 'order_date', 'product_id', 'product_name', 'category', 'quantity', 'unit_price', 'selling_price', 'unit_cost', 'discount_pct', 'payment_status']
+  * Automatically mapped column 'discount_pct' (normalized: 'discount_pct') -> 'discount' (discount unit: percentage).
+  * Preserved ambiguous column 'payment_status' without auto-mapping: Ambiguous column (possible candidate: 'order_status'). Payment status does not automatically confirm order fulfillment status.
+  * Column mapping conflict: Multiple source columns ['unit_price', 'Selling Price'] map to standard column 'unit_price'. Cannot arbitrarily choose one.
+  * Warning: 'order_status' column not found; treating all rows as 'Delivered' (completed).
+==============================================================================

@@ -1,0 +1,43 @@
+==============================================================================
+BusinessPulse Analytics - Dataset Validation & Readiness Report
+==============================================================================
+File Name            : agent_over_5000_rows.csv
+Analysis Readiness   : BLOCKED
+Original Rows        : 5005
+Cleaned Rows         : 0
+Row Limit Status     : exceeded
+Duplicates Detected  : 7
+Duplicates Removed   : 0
+Date History Status  : valid
+Date Range           : 2025-06-01 to 2026-02-15 (8.5 months)
+
+Column Check:
+  Required Found (10/10) : order_id, order_date, product_id, product_name, category, quantity, unit_price, unit_cost, discount, order_status
+  Missing Columns      : None
+  Duplicate Columns    : None
+  Extra Columns        : None
+  Discount Unit        : percentage (from 'discount')
+
+Column Alias Mapping Report:
+  - 'order_id' -> norm='order_id' -> std='order_id' [unchanged]
+  - 'order_date' -> norm='order_date' -> std='order_date' [unchanged]
+  - 'product_id' -> norm='product_id' -> std='product_id' [unchanged]
+  - 'product_name' -> norm='product_name' -> std='product_name' [unchanged]
+  - 'category' -> norm='category' -> std='category' [unchanged]
+  - 'quantity' -> norm='quantity' -> std='quantity' [unchanged]
+  - 'unit_price' -> norm='unit_price' -> std='unit_price' [unchanged]
+  - 'unit_cost' -> norm='unit_cost' -> std='unit_cost' [unchanged]
+  - 'discount' -> norm='discount' -> std='discount' [unchanged]
+  - 'order_status' -> norm='order_status' -> std='order_status' [unchanged]
+
+Analysis Availability:
+  Allowed Analyses     : None
+  Blocked Analyses     : revenue_analysis, profit_analysis, monthly_performance_analysis, category_analysis, product_performance_analysis, order_fulfillment_analysis
+
+Client Correction Instructions:
+  1. Reduce the dataset to at most 5,000 original rows (current file has 5,005 rows) and re-upload.
+  2. After correcting the issues above, please upload the updated CSV file for re-validation.
+
+Cleaning Log:
+  * Detected 7 exact duplicate row(s) at CSV row(s): [5000, 5001, 5002, 5003, 5004, 5005, 5006].
+==============================================================================

@@ -1,0 +1,58 @@
+==============================================================================
+BusinessPulse Analytics - Dataset Validation & Readiness Report
+==============================================================================
+File Name            : agent_invalid_missing_dates.csv
+Analysis Readiness   : BLOCKED
+Original Rows        : 6
+Cleaned Rows         : 0
+Row Limit Status     : within_limit
+Duplicates Detected  : 0
+Duplicates Removed   : 0
+Date History Status  : invalid_dates
+Date Range           : 2025-06-01 to 2026-02-15 (8.5 months)
+
+Column Check:
+  Required Found (10/10) : order_id, order_date, product_id, product_name, category, quantity, unit_price, unit_cost, discount, order_status
+  Missing Columns      : None
+  Duplicate Columns    : None
+  Extra Columns        : None
+  Discount Unit        : percentage (from 'discount')
+
+Column Alias Mapping Report:
+  - 'order_id' -> norm='order_id' -> std='order_id' [unchanged]
+  - 'order_date' -> norm='order_date' -> std='order_date' [unchanged]
+  - 'product_id' -> norm='product_id' -> std='product_id' [unchanged]
+  - 'product_name' -> norm='product_name' -> std='product_name' [unchanged]
+  - 'category' -> norm='category' -> std='category' [unchanged]
+  - 'quantity' -> norm='quantity' -> std='quantity' [unchanged]
+  - 'unit_price' -> norm='unit_price' -> std='unit_price' [unchanged]
+  - 'unit_cost' -> norm='unit_cost' -> std='unit_cost' [unchanged]
+  - 'discount' -> norm='discount' -> std='discount' [unchanged]
+  - 'order_status' -> norm='order_status' -> std='order_status' [unchanged]
+
+Analysis Availability:
+  Allowed Analyses     : None
+  Blocked Analyses     : revenue_analysis, profit_analysis, monthly_performance_analysis, category_analysis, product_performance_analysis, order_fulfillment_analysis
+
+Missing / Empty Values:
+  - order_date: 1 empty value(s) at row(s) 3
+
+Invalid Records:
+  - Row 4 | order_date = '2026-02-30' -> Invalid date '2026-02-30'. Expected YYYY-MM-DD.
+  - Row 6 | order_date = 'not-a-date' -> Invalid date 'not-a-date'. Expected YYYY-MM-DD.
+  - Row 5 | order_date = '03/04/2026' -> Ambiguous date format '03/04/2026'. Use unambiguous YYYY-MM-DD format.
+
+Warnings:
+  ! Found 1 'shipped' row(s); normalized to 'Pending' (kept separate from 'Delivered').
+
+Client Correction Instructions:
+  1. Fix all missing, invalid, or ambiguous order_date entries using unambiguous YYYY-MM-DD format.
+  2. Fill 1 empty value(s) in 'order_date' at CSV row(s): 3.
+  3. Fix invalid value in 'order_date' at CSV row 4 ('2026-02-30'): Invalid date '2026-02-30'. Expected YYYY-MM-DD.
+  4. Fix invalid value in 'order_date' at CSV row 6 ('not-a-date'): Invalid date 'not-a-date'. Expected YYYY-MM-DD.
+  5. Fix invalid value in 'order_date' at CSV row 5 ('03/04/2026'): Ambiguous date format '03/04/2026'. Use unambiguous YYYY-MM-DD format.
+  6. After correcting the issues above, please upload the updated CSV file for re-validation.
+
+Cleaning Log:
+  * Mapped 1 'shipped' row(s) to 'Pending' (kept separate from 'Delivered').
+==============================================================================

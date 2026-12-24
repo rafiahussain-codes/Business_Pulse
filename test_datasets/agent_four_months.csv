@@ -1,0 +1,6 @@
+order_id,order_date,product_id,product_name,category,quantity,unit_price,unit_cost,discount,order_status
+ORD-501,2026-01-01,P-101,Wireless Mouse,Electronics,2,29.99,14.50,0,completed
+ORD-502,2026-02-05,P-102,Keyboard,Electronics,1,89.99,45.00,10,delivered
+ORD-503,2026-03-10,P-201,T-Shirt,Apparel,3,24.50,9.25,5,shipped
+ORD-504,2026-04-15,P-301,Coffee Mug,Home & Kitchen,2,14.00,4.75,0,completed
+ORD-505,2026-05-01,P-401,Yoga Mat,Sports,1,35.00,14.00,0,completed
