@@ -310,24 +310,23 @@ def test_12_comparison_report_structure_and_noor_integration() -> tuple[str, boo
     # Also test real integration with noor_threads_sales.csv if available
     noor_ok = True
     report_path = DEFAULT_REPORTS_DIR / "noor_threads_sales_validation_report.json"
-    if report_path.exists():
-        df, meta = load_validated_inputs(report_path)
-        batch = run_multiple_scenarios(
-            df,
-            meta,
-            [
-                {"scenario_name": "Noor Price +5%", "price_change_pct": 5.0},
-                {"scenario_name": "Noor P06 Discount -50%", "discount_change_pct": -50.0, "product_id": "P06"},
-            ],
-        )
-        for item in batch:
-            json.dumps(item)
-            if item["status"] != "success":
-                noor_ok = False
-        if batch[0]["financial_differences"]["gross_profit_difference"] <= 0:
+    df, meta = load_validated_inputs(report_path)
+    batch = run_multiple_scenarios(
+        df,
+        meta,
+        [
+            {"scenario_name": "Noor Price +5%", "price_change_pct": 5.0},
+            {"scenario_name": "Noor P06 Discount -50%", "discount_change_pct": -50.0, "product_id": "P06"},
+        ],
+    )
+    for item in batch:
+        json.dumps(item)
+        if item["status"] != "success":
             noor_ok = False
-        if batch[1]["scope"]["product_id"] != "P06":
-            noor_ok = False
+    if batch[0]["financial_differences"]["gross_profit_difference"] <= 0:
+        noor_ok = False
+    if batch[1]["scope"]["product_id"] != "P06":
+        noor_ok = False
 
     return (
         "12. Comparison report structure, disclaimers & noor_threads integration",

@@ -24,11 +24,12 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from business_agent.kpi_calculator import calculate_kpis, load_validated_inputs
-from business_agent.performance_detector import (
+from business_agent.performance_detector import detect_performance_issues
+from config import (
+    DEFAULT_REPORTS_DIR,
     DEFAULT_VISUALIZATIONS_DIR,
-    detect_performance_issues,
+    PERFORMANCE_DETECTION_SETTINGS,
 )
-from config import DEFAULT_REPORTS_DIR, PERFORMANCE_DETECTION_SETTINGS
 
 REQUIRED_ISSUE_KEYS = {
     "issue_id",
@@ -422,8 +423,6 @@ def test_10_settings_editable_and_single_month_and_zero_safe() -> tuple[str, boo
 
 def test_11_charts_and_real_datasets_integration() -> tuple[str, bool]:
     report_path = DEFAULT_REPORTS_DIR / "noor_threads_sales_validation_report.json"
-    if not report_path.exists():
-        return ("11. Charts & real dataset integration (skipped: no report)", True)
 
     df, meta = load_validated_inputs(report_path)
     kpi = calculate_kpis(df, meta)

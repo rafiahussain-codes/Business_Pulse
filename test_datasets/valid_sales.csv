@@ -1,9 +1,0 @@
-order_id,order_date,product_id,product_name,category,quantity,unit_price,unit_cost,discount,order_status
-ORD-1001,2026-01-05,PROD-101,Wireless Mouse,Electronics,2,29.99,14.50,0,completed
-ORD-1002,2026-01-08,PROD-102,Mechanical Keyboard,Electronics,1,89.99,45.00,10,delivered
-ORD-1003,2026-01-12,PROD-201,Cotton Crewneck Tee,Apparel,3,24.50,9.25,5,shipped
-ORD-1004,2026-01-18,PROD-305,Stainless Water Bottle,Home & Kitchen,4,19.95,7.80,0,completed
-ORD-1005,2026-02-02,PROD-104,USB-C Hub 7-in-1,Electronics,1,49.00,22.00,15,delivered
-ORD-1006,2026-02-10,PROD-402,Running Socks 3-Pack,Sports,2,16.00,5.50,0,processing
-ORD-1007,2026-02-14,PROD-208,Denim Jacket,Apparel,1,79.99,36.00,20,completed
-ORD-1008,2026-02-21,PROD-310,Ceramic Coffee Mug,Home & Kitchen,2,14.00,4.75,0,pending

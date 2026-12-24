@@ -15,12 +15,9 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from business_agent.kpi_calculator import calculate_kpis, load_validated_inputs
-from business_agent.performance_detector import (
-    DEFAULT_VISUALIZATIONS_DIR,
-    detect_performance_issues,
-)
+from business_agent.performance_detector import detect_performance_issues
 from business_agent.root_cause_investigator import investigate_root_causes
-from config import DEFAULT_REPORTS_DIR
+from config import DEFAULT_REPORTS_DIR, DEFAULT_VISUALIZATIONS_DIR
 
 REQUIRED_INVESTIGATION_KEYS = {
     "issue_id",
@@ -282,8 +279,6 @@ def test_10_cannot_establish_cause() -> tuple[str, bool]:
 
 def test_11_charts_and_noor_threads_integration() -> tuple[str, bool]:
     report_path = DEFAULT_REPORTS_DIR / "noor_threads_sales_validation_report.json"
-    if not report_path.exists():
-        return ("11. Charts & noor_threads_sales.csv integration (skipped)", True)
 
     df, meta = load_validated_inputs(report_path)
     kpi = calculate_kpis(df, meta)

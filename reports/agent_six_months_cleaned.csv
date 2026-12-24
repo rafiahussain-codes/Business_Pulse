@@ -1,7 +1,0 @@
-order_id,order_date,product_id,product_name,category,quantity,unit_price,unit_cost,discount,order_status
-ORD-601,2026-01-01,P-101,Wireless Mouse,Electronics,2,29.99,14.5,0.0,Delivered
-ORD-602,2026-02-14,P-102,Keyboard,Electronics,1,89.99,45.0,10.0,Delivered
-ORD-603,2026-03-20,P-201,T-Shirt,Apparel,3,24.5,9.25,5.0,Pending
-ORD-604,2026-04-22,P-301,Coffee Mug,Home & Kitchen,2,14.0,4.75,0.0,Delivered
-ORD-605,2026-05-28,P-401,Yoga Mat,Sports,1,35.0,14.0,0.0,Delivered
-ORD-606,2026-07-01,P-103,USB-C Hub,Electronics,2,49.0,22.0,5.0,Delivered

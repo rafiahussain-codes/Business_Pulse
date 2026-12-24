@@ -1,8 +1,10 @@
-"""Make tests that return a (name, ok, ...) result actually fail under pytest."""
+"""Shared test setup: isolated reports folder, and tests that return a result tuple really fail."""
 
 from __future__ import annotations
 
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -10,6 +12,10 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+
+# Keep test output out of the project. Must be set before config is imported.
+_REPORTS_DIR = tempfile.TemporaryDirectory(prefix="businesspulse_tests_", ignore_cleanup_errors=True)
+os.environ["BUSINESSPULSE_REPORTS_DIR"] = _REPORTS_DIR.name
 
 
 @pytest.hookimpl(tryfirst=True)
@@ -22,3 +28,13 @@ def pytest_pyfunc_call(pyfuncitem: pytest.Function) -> bool:
     elif isinstance(result, bool):
         assert result
     return True
+
+
+@pytest.fixture(scope="session", autouse=True)
+def agent1_reports() -> None:
+    """Create the Agent 1 reports that integration tests read from the reports folder."""
+    from config import TEST_DATASETS_DIR
+    from data_agent.agent import run_data_agent
+
+    for name in ("noor_threads_sales", "agent_perfect_valid", "agent_aliases_valid"):
+        run_data_agent(TEST_DATASETS_DIR / f"{name}.csv")

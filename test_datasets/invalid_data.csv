@@ -1,6 +1,0 @@
-order_id,order_date,product_id,product_name,category,quantity,unit_price,unit_cost,discount,order_status
-ORD-4001,not-a-date,PROD-101,Wireless Mouse,Electronics,2,29.99,14.50,0,completed
-ORD-4002,2026-01-10,PROD-102,Mechanical Keyboard,Electronics,-3,89.99,45.00,10,delivered
-ORD-4003,2026-01-15,PROD-201,,Apparel,1,24.50,9.25,5,shipped
-ORD-4004,2026-01-20,PROD-305,Stainless Water Bottle,Home & Kitchen,4,invalid_price,7.80,0,completed
-ORD-4005,2026-02-30,PROD-104,,Electronics,-1,-19.99,22.00,15,delivered

@@ -136,8 +136,6 @@ def test_4_invalid_inputs_rejected() -> tuple[str, bool]:
 
 def test_5_noor_threads_integration() -> tuple[str, bool]:
     report_path = DEFAULT_REPORTS_DIR / "noor_threads_sales_validation_report.json"
-    if not report_path.exists():
-        return ("5. noor_threads_sales.csv integration (skipped)", True)
     df, meta = load_validated_inputs(report_path)
     kpi = calculate_kpis(df, meta)
     det = detect_performance_issues(kpi, validated_df=df)

@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
 BASE_DIR: Path = Path(__file__).resolve().parent
-DEFAULT_REPORTS_DIR: Path = BASE_DIR / "reports"
+DEFAULT_REPORTS_DIR: Path = Path(os.environ.get("BUSINESSPULSE_REPORTS_DIR") or BASE_DIR / "reports")
+DEFAULT_VISUALIZATIONS_DIR: Path = DEFAULT_REPORTS_DIR / "visualizations"
 TEST_DATASETS_DIR: Path = BASE_DIR / "test_datasets"
 
 STANDARD_COLUMNS: tuple[str, ...] = (

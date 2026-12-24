@@ -16,6 +16,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from business_agent.safe_math import safe_divide
 from config import (
     CANONICAL_ORDER_STATUSES,
     STANDARD_COLUMNS,
@@ -35,11 +36,6 @@ CHANNEL_COLUMN_CANDIDATES: tuple[str, ...] = ("sales_channel", "channel", "platf
 REVENUE_TOLERANCE = 0.01
 
 
-def _safe_divide(numerator: float, denominator: float) -> float | None:
-    """Safely divide two numbers, returning None if denominator is zero or non-finite."""
-    if denominator == 0 or not np.isfinite(denominator) or not np.isfinite(numerator):
-        return None
-    return float(numerator / denominator)
 
 
 def _round_optional(value: float | None, digits: int = 2) -> float | None:
@@ -366,7 +362,7 @@ def calculate_overall_kpis(
     if cost_available:
         total_cost: float | None = round(float(np.sum(included_df["line_cost"].to_numpy(dtype=np.float64))), 2)
         gross_profit: float | None = round(net_revenue - total_cost, 2)
-        profit_margin_pct = _round_optional(_safe_divide(gross_profit * 100.0, net_revenue), 2)
+        profit_margin_pct = _round_optional(safe_divide(gross_profit * 100.0, net_revenue), 2)
     else:
         total_cost = None
         gross_profit = None
@@ -375,8 +371,8 @@ def calculate_overall_kpis(
     total_orders = int(included_df["order_id"].nunique())
     total_units_sold = int(np.sum(pd.to_numeric(included_df["quantity"]).to_numpy(dtype=np.int64)))
 
-    aov = _safe_divide(net_revenue, float(total_orders))
-    asp = _safe_divide(net_revenue, float(total_units_sold))
+    aov = safe_divide(net_revenue, float(total_orders))
+    asp = safe_divide(net_revenue, float(total_units_sold))
 
     return {
         "gross_sales": round(gross_sales, 2),
@@ -426,11 +422,11 @@ def calculate_product_kpis(
     for row in grouped.itertuples(index=False):
         net_rev = float(row.net_revenue)
         units = int(row.units_sold)
-        asp = _safe_divide(net_rev, float(units))
+        asp = safe_divide(net_rev, float(units))
         if cost_available:
             cost_val: float | None = round(float(row.total_cost), 2)
             profit_val: float | None = round(float(row.gross_profit), 2)
-            margin_val = _round_optional(_safe_divide(float(row.gross_profit) * 100.0, net_rev), 2)
+            margin_val = _round_optional(safe_divide(float(row.gross_profit) * 100.0, net_rev), 2)
         else:
             cost_val = None
             profit_val = None
@@ -506,7 +502,7 @@ def calculate_category_kpis(
         if cost_available:
             cost_val: float | None = round(float(row.total_cost), 2)
             profit_val: float | None = round(float(row.gross_profit), 2)
-            margin_val = _round_optional(_safe_divide(float(row.gross_profit) * 100.0, net_rev), 2)
+            margin_val = _round_optional(safe_divide(float(row.gross_profit) * 100.0, net_rev), 2)
         else:
             cost_val = None
             profit_val = None
@@ -563,11 +559,11 @@ def calculate_monthly_kpis(
     for row in grouped.itertuples(index=False):
         net_rev = float(row.net_revenue)
         orders = int(row.orders)
-        aov = _safe_divide(net_rev, float(orders))
+        aov = safe_divide(net_rev, float(orders))
         if cost_available:
             cost_val: float | None = round(float(row.total_cost), 2)
             profit_val: float | None = round(float(row.gross_profit), 2)
-            margin_val = _round_optional(_safe_divide(float(row.gross_profit) * 100.0, net_rev), 2)
+            margin_val = _round_optional(safe_divide(float(row.gross_profit) * 100.0, net_rev), 2)
         else:
             cost_val = None
             profit_val = None
@@ -637,7 +633,7 @@ def calculate_channel_kpis(
         total_orders = int(grp["order_id"].nunique())
         deliv_orders = int(deliv["order_id"].nunique())
         returned_orders = int(returned["order_id"].nunique())
-        return_rate = _round_optional(_safe_divide(float(returned_orders) * 100.0, float(total_orders)), 2)
+        return_rate = _round_optional(safe_divide(float(returned_orders) * 100.0, float(total_orders)), 2)
 
         net_rev = round(float(np.sum(deliv["net_revenue"].to_numpy(dtype=np.float64))), 2) if not deliv.empty else 0.0
         units_sold = int(np.sum(pd.to_numeric(deliv["quantity"]).to_numpy(dtype=np.int64))) if not deliv.empty else 0
@@ -645,7 +641,7 @@ def calculate_channel_kpis(
         if cost_available and not deliv.empty:
             cost_val: float | None = round(float(np.sum(deliv["line_cost"].to_numpy(dtype=np.float64))), 2)
             profit_val: float | None = round(net_rev - cost_val, 2)
-            margin_val = _round_optional(_safe_divide(profit_val * 100.0, net_rev), 2)
+            margin_val = _round_optional(safe_divide(profit_val * 100.0, net_rev), 2)
         elif cost_available:
             cost_val = 0.0
             profit_val = 0.0

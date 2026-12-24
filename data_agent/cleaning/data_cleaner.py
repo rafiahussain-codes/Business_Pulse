@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 from config import normalize_order_status
-from data_agent.cleaning.column_aliases import map_columns, normalize_column_name
+from data_agent.cleaning.column_aliases import map_columns
 from data_agent.cleaning.format_rules import (
     clean_numeric_column,
     detect_day_month_order,

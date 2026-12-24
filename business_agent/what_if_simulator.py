@@ -22,22 +22,15 @@ from business_agent.kpi_calculator import (
     filter_included_rows,
     validate_kpi_inputs,
 )
+from business_agent.safe_math import safe_divide, safe_pct_change
 
 logger = logging.getLogger(__name__)
 
 VALID_DISCOUNT_MODES: tuple[str, ...] = ("relative", "percentage_points")
 
 
-def _safe_divide(numerator: float, denominator: float) -> float | None:
-    if denominator == 0 or not np.isfinite(denominator) or not np.isfinite(numerator):
-        return None
-    return float(numerator / denominator)
 
 
-def _safe_pct_change(simulated: float, original: float) -> float | None:
-    if original == 0 or not np.isfinite(original) or not np.isfinite(simulated):
-        return None
-    return round(float(((simulated - original) / abs(original)) * 100.0), 2)
 
 
 def _round_opt(value: float | None, digits: int = 2) -> float | None:
@@ -79,7 +72,7 @@ def _summarize_financials(enriched_df: pd.DataFrame) -> dict[str, Any]:
     revenue = float(np.sum(enriched_df["net_revenue"].to_numpy(dtype=np.float64)))
     total_cost = float(np.sum(enriched_df["line_cost"].to_numpy(dtype=np.float64)))
     gross_profit = revenue - total_cost
-    margin = _safe_divide(gross_profit * 100.0, revenue)
+    margin = safe_divide(gross_profit * 100.0, revenue)
     total_units = float(np.sum(pd.to_numeric(enriched_df["quantity"]).to_numpy(dtype=np.float64)))
 
     return {
@@ -111,10 +104,10 @@ def _compute_differences(
 
     return {
         "revenue_difference": rev_diff,
-        "revenue_pct_change": _safe_pct_change(simulated["revenue"], original["revenue"]),
+        "revenue_pct_change": safe_pct_change(simulated["revenue"], original["revenue"]),
         "cost_difference": cost_diff,
         "gross_profit_difference": prof_diff,
-        "gross_profit_pct_change": _safe_pct_change(simulated["gross_profit"], original["gross_profit"]),
+        "gross_profit_pct_change": safe_pct_change(simulated["gross_profit"], original["gross_profit"]),
         "profit_margin_pts_change": margin_pts,
     }
 

@@ -266,6 +266,7 @@ def run_all_tests() -> int:
 
     # Additional Agent 1 checks: status normalization & missing order_status warning
     import tempfile
+
     import pandas as pd
 
     extra_tests = []

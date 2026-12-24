@@ -318,8 +318,6 @@ def test_integration_with_agent1_reports() -> tuple[str, bool]:
         ("noor_threads_sales_validation_report.json", "percentage"),
     ]:
         report_path = DEFAULT_REPORTS_DIR / report_name
-        if not report_path.exists():
-            continue
         df, meta = load_validated_inputs(report_path)
         res = calculate_kpis(df, meta)
         json.dumps(res)

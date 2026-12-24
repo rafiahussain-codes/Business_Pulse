@@ -27,8 +27,6 @@ from business_agent.kpi_calculator import (
     load_validated_inputs,
 )
 from business_agent.performance_detector import (
-    DEFAULT_DETECTION_THRESHOLDS,
-    DEFAULT_VISUALIZATIONS_DIR,
     detect_performance_issues,
     generate_performance_charts,
 )
@@ -58,8 +56,6 @@ __all__ = [
     "calculate_overall_kpis",
     "calculate_product_kpis",
     "load_validated_inputs",
-    "DEFAULT_DETECTION_THRESHOLDS",
-    "DEFAULT_VISUALIZATIONS_DIR",
     "detect_performance_issues",
     "generate_performance_charts",
     "generate_investigation_charts",

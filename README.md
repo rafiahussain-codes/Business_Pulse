@@ -1,77 +1,75 @@
 # BusinessPulse Analytics
 
-A modular, deterministic Python analytics system for e-commerce sales datasets. It separates **data ingestion, cleaning, alias mapping, validation, and readiness gating (Agent 1)** from **business analysis, problem detection, SQL root-cause investigation, and what-if simulation (Agent 2)**.
+An e-commerce owner uploads a sales CSV and gets clear insights: what happened in the business, why, and what to do next.
 
-All financial calculations, validation checks, detections, root-cause breakdowns, and simulations run in pure Python, Pandas, NumPy, and SQLite—never guessing missing values, never mutating uploaded files, and never delegating core math to an LLM.
+**Problem:** small online businesses see their sales, but often do not know their real profit, their weak products, or why performance changes. This is true when sales are good or average, not only when they fall.
 
----
+**Users:** e-commerce owners (Shopify, WooCommerce, Instagram shops, small online retailers).
 
-## Architecture Overview
+## The four questions the app answers
 
-### Agent 1 — Data Validation & Cleaning Agent (`data_agent/`)
-Processes uploaded CSV files through an 8-step workflow controlled by `data_agent/agent.py`:
-1. **Initial Cleaning & Universal Column Alias Mapping** (`data_agent/cleaning/`) — Normalizes headers to `snake_case`, maps recognized aliases for all 10 mandatory columns, preserves extra/unknown columns, detects mapping conflicts without choosing arbitrarily, flags semantically ambiguous columns (e.g., `payment_status`, `cost`, `total_amount`), preserves discount unit metadata (`percentage` vs. `fixed_amount`), trims whitespace, detects exact duplicate rows (while allowing multi-item orders with shared `order_id`), and safely normalizes unambiguous date formats to `YYYY-MM-DD`.
-2. **File Limits** — Enforces a maximum of `5,000` original rows (checked before deduplication).
-3. **Required Column Validation** — Verifies all 10 mandatory columns and reports missing, duplicate, conflicting, and extra columns.
-4. **Data Validation** — Validates data types, positive quantities, non-negative prices/costs, valid discount bounds, allowed order statuses, and empty values without assuming missing numbers are zero.
-5. **Date History Validation** — Requires `6` to `36` calendar months (`3` years) of valid `order_date` history; rejects invalid or ambiguous numeric dates.
-6. **IF/ELSE Readiness Engine** (`data_agent/validation/readiness_engine.py`) — Classifies datasets as `ready`, `partial` (e.g., missing `unit_cost` blocks profit analysis while revenue remains possible), or `blocked`, with actionable client correction instructions.
-7. **Final Cleaning** — Removes exact duplicate rows on a working copy, canonicalizes types, and records a complete `cleaning_log`.
-8. **Final Quality Check & Reporting** (`data_agent/reports/report_generator.py`) — Re-validates the cleaned DataFrame and writes JSON validation reports, client-facing text reports, and cleaned CSVs into `reports/`.
+| Question | How |
+| :--- | :--- |
+| What happened? | KPIs, monthly trends, problems and good news |
+| Why might it have happened? | Root-cause analysis of products, prices, discounts and costs |
+| What should I do? | Specific suggestions with an estimated monthly effect, and a what-if simulator |
+| Did it work? | Saved decisions are compared with results before and after |
 
-### Agent 2 — Business Analyst Agent (`business_agent/`)
-Operates strictly on validated, analysis-ready datasets and Agent 1 metadata:
-- **Module 1: KPI Calculator** (`business_agent/kpi_calculator.py`) — Calculates 10 overall business KPIs, product-level KPIs (including best/lowest performers), category-level KPIs, and chronological monthly KPIs. Respects Agent 1's `discount_metadata.unit` (percentage vs. fixed-amount per line), counts orders by unique `order_id`, includes `completed`/`delivered` orders in financial KPIs, excludes `pending`/`processing`/`cancelled`, and tracks `shipped`/`returned`/`refunded` separately.
-- **Module 2: Performance Detector** (`business_agent/performance_detector.py`) — Detects overall, product, category, and monthly issues (declining revenue/profit/margin/AOV, negative profit, low margins, high discounts with weak profitability, volume drops, and robust MAD z-score anomalies) using configurable thresholds (`DEFAULT_DETECTION_THRESHOLDS`). Assigns `Critical`, `Warning`, or `Informational` severity and generates 5 Matplotlib charts.
-- **Module 3: Root-Cause Investigator** (`business_agent/root_cause_investigator.py`) — Investigates only the problems detected by Module 2 using in-memory SQLite SQL queries and Pandas. Computes product/category contributions to period-over-period changes, tracks quantity/price/cost/discount shifts, flags incomplete months, avoids claiming correlation proves causation, explicitly returns `"Insufficient data to determine."` when evidence is lacking, and generates 5 investigation charts.
-- **Module 4: What-If Simulator** (`business_agent/what_if_simulator.py`) — Simulates percentage changes to selling price, discount (`relative` or `percentage_points`), sales quantity, and unit cost for a single product or the entire business. Reuses Module 1 formulas, enforces range validation, never mutates the input DataFrame, and clearly labels outputs as arithmetic scenarios rather than predictions.
+## How it works
 
----
+1. **Upload:** the owner uploads a CSV file.
+2. **Agent 1, data validation:** cleans the file, matches column names, and checks values and date range. If something is wrong, the owner gets instructions to fix it.
+3. **Agent 2, business analyst:** calculates results, finds problems and their causes, runs what-if scenarios and suggests actions.
+4. **Decision tracking:** the owner saves a decision and later sees if it worked.
 
-## Project Structure
+All figures are calculated in Python. The optional Gemini model only writes explanations and answers questions; its numbers are checked against the calculated results. Without an API key, the app uses built-in text.
+
+## Scope
+
+Not part of the application:
+
+- Customer retention analysis (a `customer_id` column is kept in the data but not analysed)
+- Business Health Score out of 100
+- Asking the owner to confirm business rules for shipping, taxes and other expenses
+- Approve / Reject / Change buttons on each suggestion (the owner saves a decision with a form instead)
+
+Profit means **gross profit**: sales after discounts minus product cost. Delivery, advertising, payment fees and taxes are not deducted.
+
+## Project structure
 
 ```text
 Business_Pulse_Analytic/
-├── config.py                              # Shared schema, row limits (5,000), date limits (6–36 months), paths
-├── main.py                                # CLI entry point for Agent 1
-├── requirements.txt                       # Python dependencies
-├── README.md
-├── data_agent/                            # Agent 1: Data Validation & Cleaning
-│   ├── __init__.py
-│   ├── agent.py                           # Central 8-step workflow coordinator
-│   ├── cleaning/
-│   │   ├── __init__.py
-│   │   ├── column_aliases.py              # Universal alias config, ambiguity & conflict detection
-│   │   └── data_cleaner.py                # Initial & final cleaning on working copies
-│   ├── validation/
-│   │   ├── __init__.py
-│   │   ├── csv_validator.py               # Standalone 10-column CSV schema validator
-│   │   ├── data_validator.py              # Limits, schema, value, and date-history validation
-│   │   └── readiness_engine.py            # IF/ELSE readiness & per-analysis gating
-│   └── reports/
-│       ├── __init__.py
-│       └── report_generator.py            # JSON & client-facing report generation
-├── business_agent/                        # Agent 2: Business Analyst Modules
-│   ├── __init__.py
-│   ├── kpi_calculator.py                  # Module 1: KPI calculations
-│   ├── performance_detector.py            # Module 2: Performance detection & charts
-│   ├── root_cause_investigator.py         # Module 3: SQL/Pandas root-cause investigation & charts
-│   └── what_if_simulator.py               # Module 4: Deterministic what-if simulation
-├── tests/                                 # Automated test suites
-│   ├── __init__.py
-│   ├── test_validator.py                  # Standalone CSV validator tests
-│   ├── test_agent.py                      # 13-scenario Agent 1 tests
-│   ├── test_column_aliases.py             # Universal column alias mapping tests
-│   ├── test_kpi_calculator.py             # Module 1 tests
-│   ├── test_performance_detector.py       # Module 2 tests
-│   ├── test_root_cause_investigator.py    # Module 3 tests
-│   └── test_what_if_simulator.py          # Module 4 tests
-├── test_datasets/                         # Sample & real-world test CSV datasets
-└── reports/                               # Generated JSON reports, client reports, cleaned CSVs
-    └── visualizations/                    # Generated Matplotlib PNG charts
+├── app.py                     # Streamlit app: page setup and navigation
+├── ui/                        # What the owner sees; no calculations
+│   ├── state.py               # Session state, runs both agents on an upload
+│   ├── components.py          # Shared colours, formats, tables and charts
+│   └── screens/               # One file per screen
+├── main.py                    # Command line entry point for Agent 1
+├── agent2.py                  # Command line entry point for Agent 2
+├── config.py                  # Columns, order statuses, limits, detection settings
+├── data_agent/                # Agent 1
+│   ├── agent.py               # Runs the validation workflow
+│   ├── cleaning/              # Column names, date/currency/discount formats, cleaning
+│   ├── validation/            # Checks and readiness: ready, partial or blocked
+│   └── reports/               # JSON and client reports
+├── business_agent/            # Agent 2
+│   ├── agent.py               # Runs all modules; analyze_dataset is shared with the app
+│   ├── kpi_calculator.py      # Revenue, cost, profit, margin, products, months
+│   ├── performance_detector.py  # Runs the detectors and ranks the result
+│   ├── detection/             # One detector per area: overall, products, categories, channels, months
+│   ├── recent_performance.py  # Last 3 months vs a fair baseline, margin breakdown
+│   ├── root_cause_investigator.py  # Runs the investigation
+│   ├── investigation/         # Its steps: scope, SQL totals, factors, issue, charts
+│   ├── what_if_simulator.py
+│   ├── recommendation_engine.py
+│   ├── decision_tracker.py
+│   ├── ai_explainer.py        # Plain-language summary and questions
+│   └── safe_math.py           # Division and percentage helpers
+├── integrations/              # Gemini connection
+├── tests/
+├── test_datasets/             # Sample CSV files
+└── reports/                   # Generated output, not in git
 ```
-
----
 
 ## Standard 10-Column CSV Schema
 
@@ -90,41 +88,39 @@ Business_Pulse_Analytic/
 
 Extra columns (such as `region`, `city`, `sales_channel`, `payment_method`) are preserved automatically. Semantically ambiguous headers (such as `payment_status`, `cost`, `total_amount`, `ship_date`) are never auto-mapped without confirmation.
 
----
+A file can have up to 5,000 rows and must cover 6 to 36 months. Without `unit_cost`, sales analysis still works and profit analysis is turned off. Only `completed` and `delivered` orders count as sales.
 
-## Setup & Installation
+## Setup
 
-Requires **Python 3.10+**.
+Requires Python 3.10 or newer.
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-
----
+For AI explanations (optional), create a `.env` file with `GEMINI_API_KEY`. `GEMINI_MODEL` is optional. Never commit `.env`.
 
 ## Usage
 
-### 1. Run Agent 1 (CLI)
+### Run the app
 
-Validate, clean, and generate reports for any CSV file:
+```powershell
+streamlit run app.py
+```
+
+### Run the agents from the command line
 
 ```powershell
 python main.py test_datasets\noor_threads_sales.csv
 ```
 
-Optionally specify a custom output directory:
-
 ```powershell
-python main.py path\to\sales.csv reports
+python agent2.py test_datasets\noor_threads_sales.csv
 ```
 
-Outputs saved in `reports/`:
-- `<name>_validation_report.json` — Structured validation, alias mapping, and readiness JSON report.
-- `<name>_client_report.txt` — Human-readable client summary and correction instructions.
-- `<name>_cleaned.csv` — Cleaned dataset (generated only when `analysis_readiness == "ready"` and Step 8 quality verification passes).
+`main.py` writes a validation report, a client report and, for ready or partial files, a cleaned CSV to `reports/`. `agent2.py` checks the file first, then prints the main results and writes a full JSON report there. Set `BUSINESSPULSE_REPORTS_DIR` to use another folder.
 
-### 2. Run Agent 2 Modules (Python)
+### Use Agent 2 from Python
 
 ```python
 from data_agent.agent import run_data_agent
@@ -158,23 +154,14 @@ sim = simulate_scenario(
 )
 ```
 
----
-
-## Running the App
+## Tests
 
 ```powershell
-streamlit run app.py
+pip install pytest
 ```
-
-## Running Tests
 
 ```powershell
-python -m pytest tests -q
+python -m pytest tests -q --ignore=tests/test_gemini_connection.py --ignore=tests/test_gemini_agent2_integration.py
 ```
 
-The tests in `test_gemini_connection.py` and `test_gemini_agent2_integration.py` call the live Gemini API and need `GEMINI_API_KEY` in `.env`.
-
-Useful places to look:
-- `tests/test_customer_files.py`: file formats real stores export (dates, currency labels, encodings, faulty rows)
-- `tests/test_insights.py`: advice is current, for the right reason, and the right amount
-- `business_agent/recent_performance.py`: recent months compared with a fair baseline, and the margin breakdown
+The two ignored files call the live Gemini API and need `GEMINI_API_KEY`.

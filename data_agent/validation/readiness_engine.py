@@ -10,7 +10,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
-from config import MAX_HISTORY_MONTHS, MAX_ORIGINAL_ROWS, MIN_HISTORY_MONTHS
+from config import MAX_HISTORY_MONTHS, MAX_ORIGINAL_ROWS
 from data_agent.validation.data_validator import ValidationResult
 
 logger = logging.getLogger(__name__)
