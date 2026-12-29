@@ -6,7 +6,8 @@ import re
 from typing import Any
 
 from backend.action_text import SAME_QUANTITY, default_steps, describe_action
-from backend.analysis import Analysis
+from backend import what_if
+from backend.analysis import Analysis, focus_months
 from backend.plain_text import money
 from backend.problem_text import place, title_and_summary
 from backend.reasons import NOT_KNOWN, plain_reason
@@ -45,7 +46,21 @@ def _try_it(issue: dict[str, Any], changes: dict[str, float] | None) -> dict[str
     """What if works for the whole store or one product, so other places have no button."""
     if not changes or issue["business_area"] in ("category", "channel"):
         return None
-    return {"productId": _product_id(issue), "changes": changes}
+    # Kept inside the sliders' range, so What if shows exactly this change.
+    within = {key: min(max(value, what_if.LIMITS[key][0]), what_if.LIMITS[key][1]) for key, value in changes.items()}
+    return {"productId": _product_id(issue), "changes": within}
+
+
+def _gain(try_it: dict[str, Any], analysis: Analysis) -> float | None:
+    """The monthly gain What if shows for this change. None when it cannot be calculated."""
+    try:
+        result = what_if.try_change(
+            analysis.rows, analysis.check, focus_months(analysis), try_it["changes"],
+            currency=analysis.currency, product_id=try_it["productId"],
+        )
+    except ValueError:
+        return None
+    return result["difference"]
 
 
 def _problem(
@@ -57,6 +72,10 @@ def _problem(
         name if issue["business_area"] in ("product", "category", "channel") else ""
     )
     worth = rec["estimated_profit_impact"] if rec else None
+    try_it = _try_it(issue, action.get("changes")) if analysis.has_cost else None
+    if worth is not None and try_it:
+        shown = _gain(try_it, analysis)
+        worth = worth if shown is None else shown
     if worth is not None and worth <= 0:
         worth = None
     sure = SURE_WORDS.get(investigation["confidence_level"]) if investigation else None
@@ -72,7 +91,7 @@ def _problem(
         "sure": sure,
         "assumes": action.get("assumes", SAME_QUANTITY) if worth is not None else None,
         "decision": {"title": action["decision"], "goal": action["goal"]},
-        "tryIt": _try_it(issue, action.get("changes")) if analysis.has_cost else None,
+        "tryIt": try_it,
     }
 
 

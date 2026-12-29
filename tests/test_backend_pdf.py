@@ -92,3 +92,15 @@ def test_headings_stay_with_their_text_and_long_tables_continue() -> None:
 
 def test_pdf_needs_a_file_first() -> None:
     assert client.get("/api/report/pdf", headers={"X-Workspace-Id": str(uuid.uuid4())}).status_code == 404
+
+
+def test_report_carries_the_product_name() -> None:
+    headers = {"X-Workspace-Id": str(uuid.uuid4())}
+    sales = (TEST_DATASETS_DIR / "noor_threads_sales.csv").read_bytes()
+    client.post("/api/files", headers=headers, files={"file": ("sales.csv", sales)})
+    response = client.get("/api/report/pdf", headers=headers)
+    assert "Selnum report.pdf" in response.headers["content-disposition"]
+    pdf = PdfReader(BytesIO(response.content))
+    text = " ".join(page.extract_text() for page in pdf.pages)
+    assert pdf.metadata.author == "Selnum"
+    assert "Selnum" in text and "BusinessPulse" not in text

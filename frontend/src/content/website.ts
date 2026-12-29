@@ -1,9 +1,20 @@
 /** Text of the public website. Figures come from the two sample stores. */
 
-export const QUESTIONS = ["What happened?", "Why did it happen?", "What should I do?", "Did it work?"] as const;
+export const QUESTIONS = ["Why?", "What to do?", "Did it work?"] as const;
 
 type Answer = { headline: string; detail: string };
-export type SampleStore = { label: string; answers: Answer[] };
+export type SampleStore = {
+  label: string;
+  headline: string;
+  /** Change in percent, against the period named in `comparedWith`. */
+  salesChange: number;
+  profitChange: number;
+  /** Profit kept from every 100 rupees sold, now and before. */
+  kept: number;
+  keptBefore: number;
+  comparedWith: string;
+  answers: Answer[];
+};
 
 const CHECK_LATER: Answer = {
   headline: "You check after a month",
@@ -13,12 +24,13 @@ const CHECK_LATER: Answer = {
 export const SAMPLE_STORES: SampleStore[] = [
   {
     label: "Sales are growing",
+    headline: "Sales up 25%, profit up only 16%",
+    salesChange: 25,
+    profitChange: 16,
+    kept: 39.9,
+    keptBefore: 42.9,
+    comparedWith: "the three months before",
     answers: [
-      {
-        headline: "Sales up 25%, profit up only 16%",
-        detail:
-          "More is coming in, but from every 100 rupees sold this store keeps 39.9. It was 42.9 in the three months before.",
-      },
       {
         headline: "Discounts grew, most of all on one channel",
         detail:
@@ -33,18 +45,20 @@ export const SAMPLE_STORES: SampleStore[] = [
   },
   {
     label: "Sales are falling",
+    headline: "Sales down 10%, profit down 33%",
+    salesChange: -10,
+    profitChange: -33,
+    kept: 30.2,
+    keptBefore: 40.8,
+    comparedWith: "the same months last year",
     answers: [
-      {
-        headline: "Sales down 10%, profit down 33%",
-        detail: "From every 100 rupees sold this store keeps 30.2. It was 40.8 in the same months last year.",
-      },
       {
         headline: "Discounts doubled and products cost more",
         detail: "Discounts went from 7.2% to 15.6% of sales. The same products cost 11.1% more to buy.",
       },
       {
         headline: "Bring discounts back down first",
-        detail: "That is worth about PKR 31,165 a month, if sales hold.",
+        detail: "That is worth about PKR 31,532 a month, if sales hold.",
       },
       CHECK_LATER,
     ],

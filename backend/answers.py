@@ -85,6 +85,72 @@ def _months(report: Report) -> str:
     return " ".join(report["overview"]["months"]["notes"]) or "Your file has only one month."
 
 
+_NAMED_MONTH = re.compile(
+    r"\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|june?|july?|aug(?:ust)?|sep(?:t|tember)?|"
+    r"oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|(?<=\bin )may|(?<=\bof )may|may(?= 20\d\d| k[ai]\b| mein\b))\b"
+    r"(?: (20\d\d))?"
+)
+_MONTH_WORD = r"(?:months?|mahin\w*|maheen\w*)"
+_LATEST = rf"\b(?:last|latest|previous|this|current|pichh?l\w*|a+khri|guzishta|iss?) {_MONTH_WORD}"
+_FIRST = rf"\b(?:first|p[ae]hl\w*) {_MONTH_WORD}"
+_SEVERAL = rf"\b(?:last|latest|pichh?l\w*) (\d+|two|three|six|twelve) {_MONTH_WORD}"
+_NUMBERS = {"two": 2, "three": 3, "six": 6, "twelve": 12}
+_MOST = r"\b(?:most|highest|best|strongest|maximum|zy?ada|ziy?ada)\b"
+_LEAST = r"\b(?:least|lowest|worst|weakest|minimum|kam)\b"
+_WANTS_ADVICE_OR_REASON = r"why|kyun|kyu|should|chahiye|improve|fix|advice|suggest|kya karu"
+_PROFIT_WORDS = r"profit|margin|earn|munafa|kamai"
+
+
+def _month_line(item: dict[str, Any], currency: str) -> str:
+    text = f"{item['name']}: sales {money(item['sales'], currency)}"
+    if item["profit"] is not None:
+        text += f", profit {money(item['profit'], currency)}"
+    return f"{text}." if item["complete"] else f"{text} so far (this month is not complete)."
+
+
+def _asked_months(text: str, report: Report) -> str | None:
+    """Figures for the month or months a question points at, or None if it points at none."""
+    if re.search(_WANTS_ADVICE_OR_REASON, text):
+        return None
+    items = report["overview"]["months"]["items"]
+    complete = [item for item in items if item["complete"]]
+    currency = report["currency"]
+    named = _NAMED_MONTH.search(text)
+    several = re.search(_SEVERAL, text)
+    most, least = re.search(_MOST, text), re.search(_LEAST, text)
+
+    if named:
+        wanted, year = named[1][:3].title(), named[2]
+        chosen = [i for i in items if i["name"].startswith(wanted) and (not year or i["name"].endswith(year))]
+        if not chosen:
+            return f"Your file has no orders for {wanted}{f' {year}' if year else ''}."
+    elif several:
+        count = _NUMBERS.get(several[1]) or int(several[1])
+        chosen = complete[-count:] if count else []
+    elif re.search(_LATEST, text):
+        chosen = complete[-1:] + [item for item in items if not item["complete"]]
+    elif re.search(_FIRST, text):
+        chosen = items[:1]
+    elif re.search(_MONTH_WORD, text) and bool(most) != bool(least) and complete:
+        key = "profit" if re.search(_PROFIT_WORDS, text) else "sales"
+        if key == "profit" and complete[0]["profit"] is None:
+            return NO_COST
+        found = (max if most else min)(complete, key=lambda item: item[key])
+        start = f"Month with the {'most' if most else 'least'} {key}: "
+        return start + _with_profit_note(_month_line(found, currency), [found])
+    else:
+        return None
+    if not chosen:
+        return None
+    return _with_profit_note(" ".join(_month_line(item, currency) for item in chosen), chosen)
+
+
+def _with_profit_note(text: str, items: list[dict[str, Any]]) -> str:
+    if all(item["profit"] is None for item in items):
+        return text
+    return f"{text} Profit here is sales minus product cost, before other expenses."
+
+
 def _table(report: Report, title: str) -> list[dict[str, Any]]:
     return next((t["rows"] for t in report["overview"]["tables"] if t["title"] == title), [])
 
@@ -123,9 +189,27 @@ def _topic_problem(word: str, otherwise: str) -> Callable[[Report], str]:
     return answer
 
 
+def _losses(report: Report) -> str:
+    """Only the products that lost money, or the one that earns least when none did."""
+    products = [row for row in _table(report, "Products") if row["profit"] is not None]
+    if not products:
+        return NO_COST
+    lost = [row for row in products if row["profit"] < 0]
+    if lost:
+        return "Products that lost money: " + ", ".join(
+            f"{row['name']} ({money(-row['profit'], report['currency'])})" for row in lost
+        ) + "."
+    low = min(products, key=lambda row: row["profit"])
+    return (
+        f"No product made a loss. The lowest profit is from {low['name']}, "
+        f"{money(low['profit'], report['currency'])}."
+    )
+
+
+_UNKNOWABLE = r"customer|visitor|advert|competitor|repeat|loyal|tomorrow|next (?:year|month)|forecast|predict"
 _FALLING = r"why|fall|fell|drop|down|less|decreas|lower|kam|kyun|kyu"
 _TOPICS: list[tuple[str, Callable[[Report], str]]] = [
-    (r"customer|visitor|advert|competitor|repeat|loyal|tomorrow|next year|forecast|predict", lambda r: NOT_KNOWN),
+    (_UNKNOWABLE, lambda r: NOT_KNOWN),
     (rf"(?=.*({_FALLING}))(?=.*(profit|margin|earn|keep))", _why_profit),
     (rf"(?=.*({_FALLING}))(?=.*(sale|sell|revenue|order))", _why_sales),
     (r"\bfirst\b|should i|what.*\bdo\b|improve|fix|problem|advice|suggest", _first_step),
@@ -135,6 +219,7 @@ _TOPICS: list[tuple[str, Callable[[Report], str]]] = [
     (r"channel|website|instagram|marketplace|where.*sell",
      _group("Channels", "Your file does not say where orders were sold.")),
     (r"categor", _group("Categories", "Your file has no product categories.")),
+    (r"(?=.*(product|item))(?=.*(loss|lose|losing|lost|nuqsan|nuksan|ghata))", _losses),
     (r"month|season|\bwhen\b", _months),
     (r"product|item|best|worst|\bmost\b|\bleast\b", _products),
     (r"profit|margin|earn|made|make", _amount("Profit")),
@@ -146,6 +231,12 @@ _TOPICS: list[tuple[str, Callable[[Report], str]]] = [
 def answer(question: str, report: Report) -> str:
     text = " ".join(question.lower().split())
     rows = _table(report, "Products") + _table(report, "Categories")
+    by_month = None if re.search(_UNKNOWABLE, text) else _asked_months(text, report)
+    if by_month:
+        parts = [row["name"].lower() for row in rows + _table(report, "Channels")]
+        if any(re.search(rf"\b{re.escape(name)}\b", text) for name in parts):
+            return f"Month figures are for the whole store, not one part of it. {by_month}"
+        return by_month
     for row in sorted(rows, key=lambda r: -len(r["name"])):
         if re.search(rf"\b{re.escape(row['name'].lower())}\b", text):
             return _about(row, report)

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DashboardNav } from "@/components/dashboard/dashboard-nav";
 import { ReportProvider } from "@/components/dashboard/report-provider";
 
-export const metadata: Metadata = { title: { default: "Overview | BusinessPulse", template: "%s | BusinessPulse" } };
+export const metadata: Metadata = { title: { default: "Overview | Selnum", template: "%s | Selnum" } };
 
 export default function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
   return (

@@ -225,7 +225,7 @@ def _footer(canvas: Any, document: Any) -> None:
     canvas.saveState()
     canvas.setFont(FONT, 8)
     canvas.setFillColor(MUTED)
-    canvas.drawString(EDGE, 10 * mm, "BusinessPulse")
+    canvas.drawString(EDGE, 10 * mm, "Selnum")
     canvas.drawRightString(A4[0] - EDGE, 10 * mm, f"Page {document.page}")
     canvas.restoreState()
 
@@ -248,7 +248,7 @@ def build_pdf(record: dict[str, Any], decisions: list[dict[str, Any]], made_on: 
 
     buffer = BytesIO()
     SimpleDocTemplate(
-        buffer, pagesize=A4, title="BusinessPulse sales report", author="BusinessPulse",
+        buffer, pagesize=A4, title="Selnum sales report", author="Selnum",
         leftMargin=MARGIN, rightMargin=MARGIN, topMargin=MARGIN, bottomMargin=MARGIN,
     ).build(parts, onFirstPage=_footer, onLaterPages=_footer)
     return buffer.getvalue()

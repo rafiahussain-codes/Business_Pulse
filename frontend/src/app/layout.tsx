@@ -5,7 +5,7 @@ import "./globals.css";
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "BusinessPulse: see what is happening in your business, and why",
+  title: "Selnum: see what is happening in your business, and why",
   description:
     "Upload your sales file. We find what changed, what caused it and what to do next.",
 };

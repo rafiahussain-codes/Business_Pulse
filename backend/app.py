@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 import shutil
 import threading
+import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Annotated, Any, Literal
@@ -16,7 +17,7 @@ from typing import Annotated, Any, Literal
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Response, UploadFile
 from pydantic import BaseModel, Field
 
-from backend import answers, decisions, what_if
+from backend import ai_agent, answers, decisions, what_if
 from backend.analysis import analyse_file, load_rows
 from backend.file_check import describe_file
 from backend.pdf_report import build_pdf
@@ -25,11 +26,14 @@ from backend.storage import InvalidWorkspace, Workspace
 from business_agent import calculate_kpis
 
 logger = logging.getLogger(__name__)
-app = FastAPI(title="BusinessPulse API")
+app = FastAPI(title="Selnum API")
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 Currency = Literal["PKR", "USD", "EUR", "GBP"]
 _decision_lock = threading.Lock()
+AI_QUESTIONS_PER_HOUR = 30
+_ai_lock = threading.Lock()
+_ai_asked: dict[str, list[float]] = {}
 
 
 def get_workspace(x_workspace_id: Annotated[str, Header()]) -> Workspace:
@@ -224,14 +228,40 @@ def download_report(workspace: WorkspaceDep, record: CurrentDep) -> Response:
     return Response(
         build_pdf(record, list_decisions(workspace, record), date.today()),
         media_type="application/pdf",
-        headers={"Content-Disposition": 'attachment; filename="BusinessPulse report.pdf"'},
+        headers={"Content-Disposition": 'attachment; filename="Selnum report.pdf"'},
     )
+
+
+class Exchange(BaseModel):
+    question: str = Field(max_length=300)
+    answer: str = Field(max_length=2000)
 
 
 class Question(BaseModel):
     question: str = Field(min_length=1, max_length=300)
+    history: list[Exchange] = Field(default=[], max_length=4)
+
+
+def _may_use_ai(workspace_id: str) -> bool:
+    """At most AI_QUESTIONS_PER_HOUR for one browser, so one visitor cannot use up the quota."""
+    now = time.monotonic()
+    with _ai_lock:
+        asked = [at for at in _ai_asked.get(workspace_id, []) if now - at < 3600]
+        allowed = len(asked) < AI_QUESTIONS_PER_HOUR
+        _ai_asked[workspace_id] = [*asked, now] if allowed else asked
+    return allowed
+
+
+@app.get("/api/ask")
+def ask_info() -> dict[str, bool]:
+    return {"ai": ai_agent.is_on()}
 
 
 @app.post("/api/ask")
-def ask(body: Question, record: CurrentDep) -> dict[str, str]:
-    return {"answer": answers.answer(body.question, record["report"])}
+def ask(body: Question, workspace: WorkspaceDep, record: CurrentDep) -> dict[str, str]:
+    if ai_agent.is_on() and _may_use_ai(workspace.path.name):
+        history = [turn.model_dump() for turn in body.history]
+        text = ai_agent.answer(body.question, history, record)
+        if text:
+            return {"answer": text, "source": "ai"}
+    return {"answer": answers.answer(body.question, record["report"]), "source": "built-in"}

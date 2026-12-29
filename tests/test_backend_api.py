@@ -87,8 +87,8 @@ def test_problems_are_joined_to_their_worth(noor: Browser) -> None:
     problems = noor.report()["problems"]
     assert problems["heading"] == "Four problems need your attention. Two are urgent."
     assert [(p["title"], p["worth"]) for p in problems["items"]] == [
-        ("Discounts have doubled", "PKR 31,165"),
-        ("Products cost you 11.1% more", "PKR 22,057"),
+        ("Discounts have doubled", "PKR 31,532"),
+        ("Products cost you 11.1% more", "PKR 22,008"),
         ("You earn too little on Winter Jacket", "PKR 2,503"),
         ("You earn too little on Denim Jeans", "PKR 1,806"),
     ]
@@ -247,3 +247,57 @@ def test_decision_through_the_api(noor: Browser) -> None:
     assert (decision["title"], decision["before"]) == ("Fewer discounts", "PKR 95,341")
     assert decision["goal"] == "profit of PKR 104,875 a month"
     assert noor.post("decisions", {"title": "  ", "goal": "profit", "changePct": 10}).status_code == 422
+
+
+def test_blocked_file_always_says_what_to_do(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A file that passes the check but cannot be calculated must not show an empty list."""
+    monkeypatch.setattr("backend.analysis.calculate_kpis", lambda *_: {"status": "error", "errors": ["boom"]})
+    check = Browser().upload("noor_threads_sales.csv")["check"]
+    assert check["status"] == "blocked"
+    assert check["fixes"] and "boom" not in " ".join(check["fixes"])
+
+
+@pytest.mark.parametrize("store", ["noor", "sitara"])
+def test_try_it_shows_the_same_gain_as_the_problem(store: str, request: pytest.FixtureRequest) -> None:
+    browser: Browser = request.getfixturevalue(store)
+    problems = [p for p in browser.report()["problems"]["items"] if p["tryIt"] and p["worth"]]
+    assert problems
+    for problem in problems:
+        body = {**problem["tryIt"]["changes"], "productId": problem["tryIt"]["productId"]}
+        result = browser.post("what-if", body).json()
+        assert problem["worth"].split()[-1] == f"{result['difference']:,}", problem["title"]
+
+
+def test_ask_answers_the_month_that_was_asked(noor: Browser) -> None:
+    """Month questions used to get the monthly average, the strongest month, or advice."""
+    report = noor.report()
+    months = report["overview"]["months"]["items"]
+    complete = [month for month in months if month["complete"]]
+
+    def ask(question: str) -> str:
+        return noor.post("ask", {"question": question}).json()["answer"]
+
+    def sales(month: dict[str, Any]) -> str:
+        return f"{month['name']}: sales {report['currency']} {month['sales']:,}"
+
+    for question in ("last month sales kitni hoi hn?", "what is the sales of last months"):
+        assert ask(question).startswith(sales(complete[-1]))
+    assert ask("first month ki sales kaya hn").startswith(sales(months[0]))
+    best = max(complete, key=lambda month: month["profit"])
+    assert ask("sab sy zada profit kis month mein hoa").startswith(f"Month with the most profit: {sales(best)}")
+    marches = [month for month in months if month["name"].startswith("Mar ")]
+    answer = ask("How much did I sell in March?")
+    assert marches and all(sales(month) in answer for month in marches)
+    assert "no orders for Mar 2019" in ask("sales in March 2019")
+    assert ask("Winter Jacket sales last month").startswith("Month figures are for the whole store")
+
+
+def test_ask_month_words_do_not_take_over_other_questions(noor: Browser) -> None:
+    def ask(question: str) -> str:
+        return noor.post("ask", {"question": question}).json()["answer"]
+
+    assert ask("Which months are strong or weak?").startswith("Strongest month:")
+    assert ask("What should I do first this month?") == ask("What should I do first?")
+    assert "33.2% lower" in ask("Why did my profit fall last month?")
+    assert "does not answer that" in ask("What will I sell next month?")
+    assert "Month" not in ask("How may I improve sales?")

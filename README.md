@@ -22,7 +22,7 @@ An e-commerce owner uploads a sales CSV and gets clear insights: what happened i
 3. **Agent 2, business analyst:** calculates results, finds problems and their causes, runs what-if scenarios and suggests actions.
 4. **Decision tracking:** the owner saves a decision and later sees if it worked.
 
-All figures are calculated in Python. The optional Gemini model only writes explanations and answers questions; its numbers are checked against the calculated results. Without an API key, the app uses built-in text.
+All figures are calculated in Python. The app works without an API key. With a Gemini key, the **Ask** page becomes an AI agent: Gemini chooses which Python function to call and words the result, and an answer with a number that is not in the results is rejected. Questions, earlier answers and calculated results, including product names, are then sent to Google. See `AI_AGENT_PLAN.md`.
 
 ## Scope
 
@@ -39,11 +39,6 @@ Profit means **gross profit**: sales after discounts minus product cost. Deliver
 
 ```text
 Business_Pulse_Analytic/
-├── app.py                     # Streamlit app: page setup and navigation
-├── ui/                        # What the owner sees; no calculations
-│   ├── state.py               # Session state, runs both agents on an upload
-│   ├── components.py          # Shared colours, formats, tables and charts
-│   └── screens/               # One file per screen
 ├── main.py                    # Command line entry point for Agent 1
 ├── agent2.py                  # Command line entry point for Agent 2
 ├── config.py                  # Columns, order statuses, limits, detection settings
@@ -53,7 +48,7 @@ Business_Pulse_Analytic/
 │   ├── validation/            # Checks and readiness: ready, partial or blocked
 │   └── reports/               # JSON and client reports
 ├── business_agent/            # Agent 2
-│   ├── agent.py               # Runs all modules; analyze_dataset is shared with the app
+│   ├── agent.py               # Runs all modules; analyze_dataset is shared with the backend
 │   ├── kpi_calculator.py      # Revenue, cost, profit, margin, products, months
 │   ├── performance_detector.py  # Runs the detectors and ranks the result
 │   ├── detection/             # One detector per area: overall, products, categories, channels, months
@@ -70,7 +65,9 @@ Business_Pulse_Analytic/
 │   ├── analysis.py            # Runs both agents on one file
 │   ├── report.py              # Joins the parts below into one report
 │   ├── overview.py, breakdown.py, problems.py, good_news.py, file_check.py
-│   ├── what_if.py, decisions.py, answers.py
+│   ├── what_if.py, decisions.py
+│   ├── ai_agent.py, ai_tools.py  # The Ask page's AI agent and the functions it may call
+│   ├── answers.py             # Built-in Ask answers, used without a key or when the AI fails
 │   ├── pdf_report.py          # The report as a PDF to download
 │   ├── problem_text.py, action_text.py, reasons.py, plain_text.py  # Wording for owners
 │   └── storage.py             # One folder per browser until login exists
@@ -109,15 +106,9 @@ Requires Python 3.10 or newer.
 pip install -r requirements.txt
 ```
 
-For AI explanations (optional), create a `.env` file with `GEMINI_API_KEY`. `GEMINI_MODEL` is optional. Never commit `.env`.
+For the AI agent on the Ask page, create a `.env` file with `GEMINI_API_KEY`. `GEMINI_MODEL` is optional, and `BUSINESSPULSE_ASK_AI=off` turns the agent off. Each browser gets 30 AI questions an hour. Never commit `.env`.
 
 ## Usage
-
-### Run the app
-
-```powershell
-streamlit run app.py
-```
 
 ### Run the website and dashboard
 
@@ -142,6 +133,8 @@ npm run dev --prefix frontend
 Open http://localhost:3000, choose a CSV file and press **See my results**. The dashboard is at http://localhost:3000/dashboard. **Download report** on the Overview page saves the results as a PDF.
 
 There is no login yet. Each browser gets its own random workspace id, and its files, results and decisions are kept in `reports/workspaces/<id>/`. Clearing the browser's data gives it a new, empty workspace.
+
+An earlier Streamlit version of the app is kept on the `streamlit-frontend` branch.
 
 ### Run the agents from the command line
 

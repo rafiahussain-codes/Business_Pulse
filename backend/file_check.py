@@ -21,6 +21,7 @@ COLUMN_HELP = {
     "order_status": "delivered, cancelled or returned",
 }
 MAX_ROW_FIXES = 8
+NO_KNOWN_FIX = "Export the file again as CSV and choose the new file. Your store data has not been changed."
 
 
 def _day(value: str) -> str:
@@ -104,9 +105,11 @@ def describe_file(analysis: Analysis) -> dict[str, Any]:
             "fixes": ["Use the word Delivered or Completed for finished orders, then choose the file again."],
         }
     if analysis.kpis is None:
+        fixes = _fixes(check)
         return result | {
             "status": "blocked", "label": "Needs a fix", "heading": "This file cannot be used yet",
-            "text": "Fix these points and choose the file again.", "notes": [], "fixes": _fixes(check),
+            "text": "Fix these points and choose the file again." if fixes else "The results could not be worked out.",
+            "notes": [], "fixes": fixes or [NO_KNOWN_FIX],
         }
 
     left_out, repeated = check["excluded_row_count"], check["duplicate_rows_removed"]

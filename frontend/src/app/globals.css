@@ -18,7 +18,30 @@
   --shadow-window: 0 1px 2px rgb(23 18 46 / 0.08), 0 30px 70px -20px rgb(23 18 46 / 0.35);
 }
 
+@theme {
+  --animate-pop: pop 0.4s ease both;
+  --animate-grow: grow 0.8s ease both;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
 @layer base {
+  /* Keeps headings clear of the website's sticky header. */
+  html:has(header[data-sticky]) {
+    scroll-padding-top: 80px;
+  }
+
   body {
     @apply bg-white text-ink text-[17px] leading-[1.55] antialiased;
   }

@@ -125,3 +125,20 @@ def test_plain_discount_column_uses_revenue_as_evidence(clean: pd.DataFrame, tmp
     assert report["discount_metadata"]["unit"] == "fixed_amount"
     delivered = d["order_status"].str.lower() == "delivered"
     assert kpi["overall_kpis"]["net_revenue"] == pytest.approx((q * p - 50)[delivered].sum())
+
+
+@pytest.mark.parametrize("word", ["NA", "None", "null", "N/A", "nan"])
+def test_names_that_look_like_empty_values_are_kept(word: str, clean: pd.DataFrame, tmp_path: Path) -> None:
+    named = clean.assign(category=word, product_name=clean["product_name"].where(clean.index % 2 == 0, word))
+    _, kpi = analyse(to_csv(named), tmp_path)
+    assert kpi is not None and kpi["status"] == "success", kpi
+    assert [c["category"] for c in kpi["category_kpis"]] == [word]
+    assert kpi["overall_kpis"]["net_revenue"] == pytest.approx(expected(clean)[0], abs=0.05)
+
+
+def test_codes_keep_their_leading_zeros(clean: pd.DataFrame, tmp_path: Path) -> None:
+    coded = clean.assign(product_id="00" + clean["product_id"].str.extract(r"(\d+)")[0], order_id="000" + clean.index.astype(str))
+    report, kpi = analyse(to_csv(coded), tmp_path)
+    rows, _ = load_validated_inputs(report)
+    assert set(rows["order_id"]) <= set(coded["order_id"])
+    assert {p["product_id"] for p in kpi["product_kpis"]["by_product"]} <= set(coded["product_id"])

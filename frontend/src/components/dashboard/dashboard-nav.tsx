@@ -22,7 +22,7 @@ export function DashboardNav() {
   return (
     <aside className="flex flex-col gap-2.5 bg-tint px-4 pt-3.5 pb-2.5 lg:sticky lg:top-0 lg:h-dvh lg:w-[236px] lg:shrink-0 lg:gap-7 lg:overflow-y-auto lg:px-3.5 lg:py-6">
       <Link href="/" className="px-3.5 text-xl font-bold tracking-[-0.02em]">
-        BusinessPulse
+        Selnum
       </Link>
       <nav aria-label="Dashboard" className="flex flex-wrap gap-1 lg:flex-col">
         {PAGES.map(({ href, label }) => {

@@ -30,6 +30,10 @@ EXCLUDED_STATUSES: tuple[str, ...] = ("Pending", "Cancelled", "Unknown")
 SEPARATELY_TRACKED_STATUSES: tuple[str, ...] = ("shipped", "returned", "refunded")
 VALID_DISCOUNT_UNITS: tuple[str, ...] = ("percentage", "fixed_amount")
 CHANNEL_COLUMN_CANDIDATES: tuple[str, ...] = ("sales_channel", "channel", "platform")
+# Read as written: a code like 006 keeps its zeros.
+TEXT_COLUMNS: tuple[str, ...] = (
+    "order_id", "product_id", "product_name", "category", "order_status", *CHANNEL_COLUMN_CANDIDATES,
+)
 
 
 # Allowed difference between the revenue column and quantity x price - discount.
@@ -100,7 +104,10 @@ def load_validated_inputs(
     if not cleaned_path.exists():
         raise FileNotFoundError(f"Cleaned CSV file not found: {cleaned_path}")
 
-    df = pd.read_csv(cleaned_path)
+    # Only an empty cell is missing. Words such as NA or None can be real names.
+    df = pd.read_csv(
+        cleaned_path, dtype=dict.fromkeys(TEXT_COLUMNS, str), keep_default_na=False, na_values=[""]
+    )
     return df, metadata
 
 

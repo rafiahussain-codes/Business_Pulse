@@ -10,13 +10,13 @@ export const KEY_FIGURES = [
 export const PROBLEMS = [
   {
     title: "Discounts have doubled",
-    monthlyValue: 31165,
+    monthlyValue: 31532,
     why: "They went from 7.2% to 15.6% of sales in a year.",
     action: "End the offers that did not bring extra orders. Keep the rest for slow products.",
   },
   {
     title: "Products cost you 11.1% more",
-    monthlyValue: 22057,
+    monthlyValue: 22008,
     why: "All 13 products went up compared with last year.",
     action: "Get one more supplier quote. If costs stay high, raise prices in small steps.",
   },
@@ -59,7 +59,7 @@ export const SAMPLE_ANSWERS: SampleAnswer[] = [
     question: "What should I do first?",
     keywords: /first|should|\bdo\b|fix|discount/,
     answer:
-      "Bring discounts back to their earlier level. They went from 7.2% to 15.6% of sales. Undoing that is worth about PKR 31,165 a month.",
+      "Bring discounts back to their earlier level. They went from 7.2% to 15.6% of sales. Undoing that is worth about PKR 31,532 a month.",
   },
 ];
 

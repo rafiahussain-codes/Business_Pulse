@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,8 @@ import pandas as pd
 from business_agent import calculate_kpis, load_validated_inputs
 from business_agent.agent import analyze_dataset
 from data_agent.agent import run_data_agent
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -53,6 +56,7 @@ def analyse_file(
     rows, metadata = load_validated_inputs(check)
     kpis = calculate_kpis(rows, metadata)
     if kpis["status"] != "success":
+        logger.warning("Results could not be calculated: %s", kpis.get("errors"))
         return result
     if kpis["overall_kpis"]["total_orders"] == 0:
         result.no_delivered_orders = True

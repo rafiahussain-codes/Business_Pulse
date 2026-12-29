@@ -16,6 +16,8 @@ if str(PROJECT_ROOT) not in sys.path:
 # Keep test output out of the project. Must be set before config is imported.
 _REPORTS_DIR = tempfile.TemporaryDirectory(prefix="businesspulse_tests_", ignore_cleanup_errors=True)
 os.environ["BUSINESSPULSE_REPORTS_DIR"] = _REPORTS_DIR.name
+# Tests never call the live model, even when .env holds a key.
+os.environ["BUSINESSPULSE_ASK_AI"] = "off"
 
 
 @pytest.hookimpl(tryfirst=True)
