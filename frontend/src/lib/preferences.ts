@@ -30,6 +30,11 @@ export function usePreference(name: Preference): string {
   );
 }
 
+/** Forgets what the last user of this browser saved, when someone signs in or out. */
+export function clearPreferences() {
+  for (const name of Object.keys(DEFAULTS)) localStorage.removeItem(storageKey(name as Preference));
+}
+
 export function savePreference(name: Preference, value: string) {
   localStorage.setItem(storageKey(name), value);
   window.dispatchEvent(new Event(CHANGED));

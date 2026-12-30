@@ -7,7 +7,7 @@ import type { Report } from "@/lib/report";
 import { FIELD } from "./form-styles";
 import { PageHeader, WithReport } from "./page-parts";
 
-type Exchange = { question: string; answer: string; source: "ai" | "built-in" };
+type Exchange = { question: string; answer: string; source: "ai" | "built-in" | "direct" };
 
 /** How many earlier questions go along, so that "and why?" is understood. */
 const REMEMBERED = 4;
@@ -60,7 +60,9 @@ function AskContent({ report }: { report: Report }) {
       <PageHeader title="Ask about your business" text="Answers use only the results of your own file" />
       <p className="max-w-[760px] text-[15px] text-muted">
         Profit means sales minus product cost, before other expenses.
-        {usesAi && " Your questions and results, with product names, are sent to Google Gemini to write the answers."}
+        {usesAi &&
+          " Simple questions are answered here. For others, your question, earlier answers and results," +
+            " with product names, are sent to Google Gemini."}
       </p>
       <div aria-live="polite" className="flex max-w-[760px] flex-col gap-[26px] empty:hidden">
         {exchanges.map((item, index) => (

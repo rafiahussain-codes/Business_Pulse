@@ -70,10 +70,13 @@ def try_change(
             "Some items would have a discount above 100%. Try a smaller increase."
             if too_high else "This change cannot be calculated. Try a smaller one."
         )
-    difference = result["financial_differences"]["gross_profit_difference"] / len(months)
+    changed = any(changes.values())
+    difference = result["financial_differences"]["gross_profit_difference"] / len(months) if changed else 0
+    today = _view(result["original_results"], len(months))
     return {
-        "today": _view(result["original_results"], len(months)),
-        "after": _view(result["simulated_results"], len(months)),
+        "today": today,
+        # With nothing moved, recalculating each line must not shift today's figures by a few rupees.
+        "after": _view(result["simulated_results"], len(months)) if changed else dict(today),
         "difference": round(difference),
-        "sentence": _sentence(difference, currency, any(changes.values())),
+        "sentence": _sentence(difference, currency, changed),
     }

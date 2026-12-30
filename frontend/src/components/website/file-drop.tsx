@@ -3,8 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useState, type DragEvent } from "react";
 import { Button, buttonClass } from "@/components/ui/button";
+import { ApiError } from "@/lib/api";
 import { checkCsv, EXPECTED_COLUMNS, isCsvName, MAX_ROWS, type CsvCheck } from "@/lib/check-csv";
 import { formatNumber } from "@/lib/format";
+import { keepFile } from "@/lib/pending-file";
 import { uploadSalesFile } from "@/lib/upload";
 
 /** `file` is missing for the sample, which has nothing to send. */
@@ -181,6 +183,12 @@ function SendFile({ file, sending, onSending }: SendFileProps) {
       const { id, check } = await uploadSalesFile(file);
       router.push(check.status === "blocked" ? `/dashboard/files?show=${id}` : "/dashboard");
     } catch (problem) {
+      if (problem instanceof ApiError && problem.status === 401) {
+        // The file waits here and is sent as soon as the account is ready.
+        keepFile(file);
+        router.push("/signup");
+        return;
+      }
       setError(problem instanceof Error ? problem.message : "Please try again.");
       onSending(false);
     }

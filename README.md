@@ -22,7 +22,7 @@ An e-commerce owner uploads a sales CSV and gets clear insights: what happened i
 3. **Agent 2, business analyst:** calculates results, finds problems and their causes, runs what-if scenarios and suggests actions.
 4. **Decision tracking:** the owner saves a decision and later sees if it worked.
 
-All figures are calculated in Python. The app works without an API key. With a Gemini key, the **Ask** page becomes an AI agent: Gemini chooses which Python function to call and words the result, and an answer with a number that is not in the results is rejected. Questions, earlier answers and calculated results, including product names, are then sent to Google. See `AI_AGENT_PLAN.md`.
+All figures are calculated in Python. The app works without an API key. Simple questions on the **Ask** page are always answered by built-in rules, which use no tokens. With a Gemini key, other questions go to an AI agent: Gemini chooses which Python function to call and words the result, and an answer with a number that is not in the results is rejected. Questions, earlier answers and calculated results, including product names, are then sent to Google. See `AI_AGENT_PLAN.md`.
 
 ## Scope
 
@@ -70,7 +70,9 @@ Business_Pulse_Analytic/
 │   ├── answers.py             # Built-in Ask answers, used without a key or when the AI fails
 │   ├── pdf_report.py          # The report as a PDF to download
 │   ├── problem_text.py, action_text.py, reasons.py, plain_text.py  # Wording for owners
-│   └── storage.py             # One folder per browser until login exists
+│   ├── auth.py, db.py         # Sign-in, and database connections as the app user
+│   └── storage.py             # Each user's files and decisions in PostgreSQL
+├── database/                  # Tables, Row Level Security and the setup script
 ├── frontend/                  # Next.js website and dashboard, see frontend/README.md
 ├── scripts/                   # export_sample_data.py writes the website's sample figures
 ├── integrations/              # Gemini connection
@@ -132,7 +134,7 @@ npm run dev --prefix frontend
 
 Open http://localhost:3000, choose a CSV file and press **See my results**. The dashboard is at http://localhost:3000/dashboard. **Download report** on the Overview page saves the results as a PDF.
 
-There is no login yet. Each browser gets its own random workspace id, and its files, results and decisions are kept in `reports/workspaces/<id>/`. Clearing the browser's data gives it a new, empty workspace.
+Each user signs in, and their files, results and decisions are kept in PostgreSQL, where Row Level Security returns only their own rows. See `database/README.md` for the setup. The website has sign-up and sign-in pages; the dashboard needs an account, while the home page and demo stay public.
 
 An earlier Streamlit version of the app is kept on the `streamlit-frontend` branch.
 

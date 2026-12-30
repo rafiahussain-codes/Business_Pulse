@@ -14,7 +14,7 @@ from fastapi.testclient import TestClient
 from backend import decisions
 from backend.analysis import load_rows
 from backend.app import MAX_UPLOAD_BYTES, app
-from backend.storage import Workspace
+from tests.folder_store import Workspace
 from config import TEST_DATASETS_DIR
 
 client = TestClient(app)
@@ -58,12 +58,6 @@ def sitara() -> Browser:
     browser = Browser()
     browser.upload("sitara_wear_sales.csv")
     return browser
-
-
-def test_bad_workspace_id_is_refused() -> None:
-    for bad in ("../../etc", "", "abc"):
-        assert client.get("/api/files", headers={"X-Workspace-Id": bad}).status_code == 400
-    assert client.get("/api/files").status_code == 422
 
 
 def test_report_needs_a_file_first() -> None:
@@ -301,3 +295,9 @@ def test_ask_month_words_do_not_take_over_other_questions(noor: Browser) -> None
     assert "33.2% lower" in ask("Why did my profit fall last month?")
     assert "does not answer that" in ask("What will I sell next month?")
     assert "Month" not in ask("How may I improve sales?")
+
+
+def test_what_if_with_nothing_moved_is_exactly_today(noor: Browser) -> None:
+    """The file's own revenue differs from quantity x price by a few rupees."""
+    found = noor.post("what-if", {}).json()
+    assert found["after"] == found["today"] and found["difference"] == 0

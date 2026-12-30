@@ -81,6 +81,24 @@ def _products(report: Report) -> str:
     return " ".join(report["overview"]["productNotes"]) or "Your file has only one product."
 
 
+def _best_product(report: Report) -> str:
+    """Only the best product: the weakest was not asked for."""
+    notes = report["overview"]["productNotes"]
+    return notes[0] if notes else "Your file has only one product."
+
+
+def _by_sales(report: Report, weakest_too: bool) -> str:
+    """Products ranked by sales, for a question about selling rather than earning."""
+    rows = sorted(_table(report, "Products"), key=lambda r: r["sales"])
+    if len(rows) < 2:
+        return "Your file has only one product."
+    currency = report["currency"]
+    text = f"Top product by sales: {rows[-1]['name']}, {money(rows[-1]['sales'], currency)}."
+    if weakest_too:
+        text += f" Lowest: {rows[0]['name']}, {money(rows[0]['sales'], currency)}."
+    return text
+
+
 def _months(report: Report) -> str:
     return " ".join(report["overview"]["months"]["notes"]) or "Your file has only one month."
 
@@ -207,6 +225,8 @@ def _losses(report: Report) -> str:
 
 
 _UNKNOWABLE = r"customer|visitor|advert|competitor|repeat|loyal|tomorrow|next (?:year|month)|forecast|predict"
+# A question about products that asks what sells, not what earns.
+_BY_SALES = r"^(?!.*(profit|earn|margin|munafa|loss|lose|losing|lost))(?=.*(product|item))(?=.*(sale|sell|sold|revenue))"
 _FALLING = r"why|fall|fell|drop|down|less|decreas|lower|kam|kyun|kyu"
 _TOPICS: list[tuple[str, Callable[[Report], str]]] = [
     (_UNKNOWABLE, lambda r: NOT_KNOWN),
@@ -221,6 +241,10 @@ _TOPICS: list[tuple[str, Callable[[Report], str]]] = [
     (r"categor", _group("Categories", "Your file has no product categories.")),
     (r"(?=.*(product|item))(?=.*(loss|lose|losing|lost|nuqsan|nuksan|ghata))", _losses),
     (r"month|season|\bwhen\b", _months),
+    (_BY_SALES + r"(?!.*(worst|weak|least|lowest|\bkam\b))(?=.*(\bbest\b|\bmost\b|zy?ada))",
+     lambda r: _by_sales(r, weakest_too=False)),
+    (_BY_SALES, lambda r: _by_sales(r, weakest_too=True)),
+    (r"^(?!.*(worst|weak|least|lowest|\bkam\b))(?=.*(product|item))(?=.*(\bbest\b|\bmost\b))", _best_product),
     (r"product|item|best|worst|\bmost\b|\bleast\b", _products),
     (r"profit|margin|earn|made|make", _amount("Profit")),
     (r"sale|sold|revenue|how much", _amount("Sales")),
@@ -249,6 +273,36 @@ def answer(question: str, report: Report) -> str:
 def _about(row: dict[str, Any], report: Report) -> str:
     related = next((p for p in report["problems"]["items"] if row["name"] in p["title"]), None)
     return _row_text(row, report["currency"]) + (f" {' '.join(related['reasons'])}" if related else "")
+
+
+# A question made only of these words is simple enough for the built-in rules. Any other word
+# ("why", "and", "kam", a product name) may change the meaning, so the AI agent reads it.
+_PLAIN_WORDS = frozenset("""
+a the is are was were my me i of in for to do did does have had how much many what which show
+tell give total sale sales sell sold revenue profit made make earn order orders month months
+last latest previous this current first strong weak or best most strongest weakest product
+products item items loss lost lose losing return returns should
+jan january feb february mar march apr april may jun june jul july aug august sep sept
+september oct october nov november dec december
+kya kaya kitni kitna kitne hai hain hn ha tha thi the hoi hui hua hoa huwa ho ka ki ke mein
+mai me meiin meri mera mere batao bata mujhe mujy kn kon kaun kis sa si gaya gayi nuqsan nuksan
+pichla pichle pichli pehla pehle pehli mahina mahine sab sy se zada zyada ziada munafa
+""".split())
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def sure(question: str, report: Report) -> str | None:
+    """The built-in answer when the rules surely understand the question, else None."""
+    words = _words(question)
+    suggested = any(words == _words(text) for text in suggestions(report))
+    plain = bool(words) and all(word in _PLAIN_WORDS or re.fullmatch(r"20\d\d", word) for word in words)
+    if not (suggested or plain):
+        return None
+    text = answer(question, report)
+    return None if text == NOT_KNOWN else text
 
 
 def suggestions(report: Report) -> list[str]:

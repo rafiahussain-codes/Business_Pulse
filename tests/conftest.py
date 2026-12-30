@@ -18,6 +18,18 @@ _REPORTS_DIR = tempfile.TemporaryDirectory(prefix="businesspulse_tests_", ignore
 os.environ["BUSINESSPULSE_REPORTS_DIR"] = _REPORTS_DIR.name
 # Tests never call the live model, even when .env holds a key.
 os.environ["BUSINESSPULSE_ASK_AI"] = "off"
+# Nor do they send real email.
+os.environ["BUSINESSPULSE_EMAIL"] = ""
+os.environ["SMTP_HOST"] = ""
+# No test touches the real database. The database tests name the test one themselves.
+os.environ["DATABASE_URL"] = ""
+
+# Route tests keep files in that folder, not in PostgreSQL, and need no sign-in.
+# tests/test_database_storage.py takes this away to test the real thing.
+from backend.app import app, get_store  # noqa: E402
+from tests.folder_store import from_header  # noqa: E402
+
+app.dependency_overrides[get_store] = from_header
 
 
 @pytest.hookimpl(tryfirst=True)

@@ -60,8 +60,20 @@ def _generate(client: Any, **request: Any) -> types.GenerateContentResponse:
         return client.models.generate_content(**request)
 
 
+def _count(usage: dict[str, int] | None, reply: Any) -> None:
+    """Adds one call's tokens, as Google reports them. Thinking is billed as output."""
+    found = getattr(reply, "usage_metadata", None)
+    if usage is None or found is None:
+        return
+    usage["input"] = usage.get("input", 0) + (found.prompt_token_count or 0)
+    usage["output"] = (
+        usage.get("output", 0) + (found.candidates_token_count or 0) + (found.thoughts_token_count or 0)
+    )
+
+
 def answer(
-    question: str, history: list[dict[str, str]], record: dict[str, Any], client: Any = None
+    question: str, history: list[dict[str, str]], record: dict[str, Any], client: Any = None,
+    usage: dict[str, int] | None = None,
 ) -> str | None:
     key, model = _key_and_model()
     if client is None:
@@ -81,6 +93,7 @@ def answer(
     try:
         for _ in range(MAX_ROUNDS):
             reply = _generate(client, model=model, contents=contents, config=config)
+            _count(usage, reply)
             content = reply.candidates[0].content
             calls = [part.function_call for part in content.parts if part.function_call]
             if not calls:

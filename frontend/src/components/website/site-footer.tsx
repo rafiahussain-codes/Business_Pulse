@@ -16,6 +16,7 @@ export function SiteFooter() {
       <Container className="flex flex-wrap justify-between gap-x-8 gap-y-2.5 pt-7 pb-9 text-[15px] text-muted">
         <b className="text-ink">Selnum</b>
         <span>Sample data: two test stores, amounts in PKR.</span>
+        <a href="/privacy">Privacy</a>
       </Container>
     </footer>
   );

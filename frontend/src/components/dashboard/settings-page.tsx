@@ -3,7 +3,9 @@
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { sendJson } from "@/lib/api";
-import { CURRENCIES, savePreference, usePreference } from "@/lib/preferences";
+import { CURRENCIES, usePreference } from "@/lib/preferences";
+import { saveStore } from "@/lib/store";
+import { DeleteSection } from "./delete-section";
 import { FIELD } from "./form-styles";
 import { PageHeader } from "./page-parts";
 import { useReportState } from "./report-provider";
@@ -33,8 +35,7 @@ export function SettingsPage() {
         await sendJson("currency", { currency: shownCurrency }, { method: "PUT" });
         await reload();
       }
-      savePreference("storeName", newName);
-      savePreference("currency", shownCurrency);
+      await saveStore(newName, shownCurrency);
       setMessage({ text: "Saved", ok: true });
     } catch (error) {
       setMessage({ text: error instanceof Error ? error.message : "Please try again.", ok: false });
@@ -86,6 +87,7 @@ export function SettingsPage() {
           </span>
         </div>
       </form>
+      <DeleteSection />
     </>
   );
 }

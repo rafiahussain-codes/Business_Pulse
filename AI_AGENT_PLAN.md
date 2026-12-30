@@ -8,6 +8,9 @@ figure.
 
 ## Features
 
+Simple questions (the suggested buttons, months, totals) are answered by built-in rules first,
+so they use no tokens. The agent handles the rest.
+
 1. Understands free wording and replies in the language of the question.
 2. Answers only what was asked, in one to three sentences.
 3. Looks up results with tools: overview, months, products / channels / categories, problems.

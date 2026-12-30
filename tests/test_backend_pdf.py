@@ -13,7 +13,7 @@ from pypdf import PdfReader
 
 from backend.app import app
 from backend.pdf_report import MISSING_LETTERS, build_pdf
-from backend.storage import Workspace
+from tests.folder_store import Workspace
 from config import TEST_DATASETS_DIR
 
 client = TestClient(app)

@@ -7,26 +7,30 @@ Usage (from the project folder):
 from __future__ import annotations
 
 import logging
-import shutil
 import threading
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Response, UploadFile
+from fastapi import BackgroundTasks, Cookie, Depends, FastAPI, File, Form, HTTPException, Request, Response, UploadFile
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from backend import ai_agent, answers, decisions, what_if
+from backend import account, admin, ai_agent, answers, auth, decisions, events, what_if
 from backend.analysis import analyse_file, load_rows
+from backend.db import DatabaseUnavailable
 from backend.file_check import describe_file
 from backend.pdf_report import build_pdf
 from backend.report import build_report
-from backend.storage import InvalidWorkspace, Workspace
+from backend.storage import DatabaseStore
 from business_agent import calculate_kpis
 
 logger = logging.getLogger(__name__)
 app = FastAPI(title="Selnum API")
+app.include_router(auth.router)
+app.include_router(account.router)
+app.include_router(admin.router)
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 Currency = Literal["PKR", "USD", "EUR", "GBP"]
@@ -36,18 +40,33 @@ _ai_lock = threading.Lock()
 _ai_asked: dict[str, list[float]] = {}
 
 
-def get_workspace(x_workspace_id: Annotated[str, Header()]) -> Workspace:
-    try:
-        return Workspace(x_workspace_id)
-    except InvalidWorkspace as exc:
-        raise HTTPException(400, str(exc)) from exc
+@app.exception_handler(DatabaseUnavailable)
+def database_unavailable(request: Request, exc: DatabaseUnavailable) -> JSONResponse:
+    logger.error("%s", exc)
+    return JSONResponse({"detail": "Sign-in is not available right now."}, status_code=503)
 
 
-WorkspaceDep = Annotated[Workspace, Depends(get_workspace)]
+SessionToken = Annotated[str | None, Cookie(alias=auth.COOKIE)]
 
 
-def current_record(workspace: WorkspaceDep) -> dict[str, Any]:
-    record = workspace.current()
+@app.exception_handler(Exception)
+def unexpected_error(request: Request, exc: Exception) -> JSONResponse:
+    """Notes where something broke, without the data involved."""
+    logger.error("Unexpected %s at %s", type(exc).__name__, request.url.path)
+    events.record(None, None, "error", f"{request.method} {request.url.path}: {type(exc).__name__}")
+    return JSONResponse({"detail": "Something went wrong. Please try again."}, status_code=500)
+
+
+def get_store(user_id: auth.UserDep) -> DatabaseStore:
+    """The signed-in user's files. Without a session the request stops here with 401."""
+    return DatabaseStore(user_id)
+
+
+StoreDep = Annotated[DatabaseStore, Depends(get_store)]
+
+
+def current_record(store: StoreDep) -> dict[str, Any]:
+    record = store.current()
     if record is None:
         raise HTTPException(404, "Add a sales file first.")
     return record
@@ -87,9 +106,11 @@ def health() -> dict[str, str]:
 
 @app.post("/api/files")
 def upload_file(
-    workspace: WorkspaceDep,
+    store: StoreDep,
     file: Annotated[UploadFile, File()],
+    background: BackgroundTasks,
     currency: Annotated[Currency, Form()] = "PKR",
+    token: SessionToken = None,
 ) -> dict[str, Any]:
     name = Path((file.filename or "").replace("\\", "/")).name
     if not name.lower().endswith(".csv"):
@@ -98,51 +119,51 @@ def upload_file(
     if len(content) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, f"The file is larger than {MAX_UPLOAD_BYTES // 1024 // 1024} MB.")
 
-    folder = workspace.new_file_dir()
-    # A fixed name on disk: the owner's file name may hold characters a path cannot.
-    (folder / "sales.csv").write_bytes(content)
-    try:
-        record = _analyse(folder, name, datetime.now(timezone.utc).isoformat(), currency)
-    except Exception as exc:
-        logger.exception("The uploaded file could not be analysed")
-        shutil.rmtree(folder, ignore_errors=True)
-        raise HTTPException(422, "This file could not be read. Export it again as CSV and retry.") from exc
+    with store.folder() as folder:
+        # A fixed name on disk: the owner's file name may hold characters a path cannot.
+        (folder / "sales.csv").write_bytes(content)
+        try:
+            record = _analyse(folder, name, datetime.now(timezone.utc).isoformat(), currency)
+        except Exception as exc:
+            logger.exception("The uploaded file could not be analysed")
+            raise HTTPException(422, "This file could not be read. Export it again as CSV and retry.") from exc
+        store.save(folder, record)
+    background.add_task(events.record, store.key, token, "upload")
 
-    workspace.save_record(folder, record)
     if record["report"]:
-        workspace.choose(record["id"])
-    current = workspace.current()
+        store.choose(record["id"])
+    current = store.current()
     return _public(record, current["id"] if current else None)
 
 
 @app.get("/api/files")
-def list_files(workspace: WorkspaceDep) -> list[dict[str, Any]]:
-    current = workspace.current()
-    return [_public(r, current["id"] if current else None) for r in workspace.records()]
+def list_files(store: StoreDep) -> list[dict[str, Any]]:
+    current = store.current()
+    return [_public(r, current["id"] if current else None) for r in store.records()]
 
 
 @app.post("/api/files/{file_id}/use")
-def use_file(file_id: str, workspace: WorkspaceDep) -> dict[str, Any]:
-    record = workspace.record(file_id)
+def use_file(file_id: str, store: StoreDep) -> dict[str, Any]:
+    record = store.record(file_id)
     if record is None or not record["report"]:
         raise HTTPException(404, "There are no results for this file.")
-    workspace.choose(file_id)
+    store.choose(file_id)
     return _public(record, file_id)
 
 
 @app.post("/api/files/{file_id}/skip-rows")
-def skip_faulty_rows(file_id: str, workspace: WorkspaceDep) -> dict[str, Any]:
+def skip_faulty_rows(file_id: str, store: StoreDep) -> dict[str, Any]:
     """Calculate the results without the rows that cannot be read. The uploaded file is not changed."""
-    record = workspace.record(file_id)
+    record = store.record(file_id)
     if record is None or not record["check"]["skippable"]:
         raise HTTPException(404, "There are no rows to leave out of this file.")
-    folder = workspace.file_dir(file_id)
-    updated = _analyse(
-        folder, record["name"], record["uploadedAt"], record["currency"], exclude_faulty_rows=True
-    )
-    workspace.save_record(folder, updated)
+    with store.folder(file_id) as folder:
+        updated = _analyse(
+            folder, record["name"], record["uploadedAt"], record["currency"], exclude_faulty_rows=True
+        )
+        store.save(folder, updated)
     if updated["report"]:
-        workspace.choose(file_id)
+        store.choose(file_id)
     return _public(updated, file_id if updated["report"] else None)
 
 
@@ -154,19 +175,38 @@ def get_report(record: CurrentDep) -> dict[str, Any]:
     }
 
 
+class Store(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    currency: Currency
+
+
+@app.get("/api/store")
+def get_settings(store: StoreDep) -> dict[str, str]:
+    return store.settings()
+
+
+@app.put("/api/store")
+def save_settings(body: Store, store: StoreDep) -> dict[str, str]:
+    name = body.name.strip()
+    if not name:
+        raise HTTPException(422, "Enter a store name.")
+    store.save_settings(name, body.currency)
+    return store.settings()
+
+
 class CurrencyChoice(BaseModel):
     currency: Currency
 
 
 @app.put("/api/currency")
-def change_currency(choice: CurrencyChoice, workspace: WorkspaceDep, record: CurrentDep) -> dict[str, str]:
+def change_currency(choice: CurrencyChoice, store: StoreDep, record: CurrentDep) -> dict[str, str]:
     """Write the current file's results again with another currency label. Amounts are not converted."""
-    folder = workspace.file_dir(record["id"])
-    updated = _analyse(
-        folder, record["name"], record["uploadedAt"], choice.currency,
-        exclude_faulty_rows=record["excludeFaultyRows"],
-    )
-    workspace.save_record(folder, updated)
+    with store.folder(record["id"]) as folder:
+        updated = _analyse(
+            folder, record["name"], record["uploadedAt"], choice.currency,
+            exclude_faulty_rows=record["excludeFaultyRows"],
+        )
+        store.save(folder, updated)
     return {"currency": choice.currency}
 
 
@@ -200,33 +240,34 @@ class NewDecision(BaseModel):
 
 
 @app.get("/api/decisions")
-def list_decisions(workspace: WorkspaceDep, record: CurrentDep) -> list[dict[str, Any]]:
+def list_decisions(store: StoreDep, record: CurrentDep) -> list[dict[str, Any]]:
     rows, metadata = load_rows(record)
-    return decisions.show_all(
-        calculate_kpis(rows, metadata), rows, metadata, workspace.decisions_path, record["report"]["currency"]
-    )
+    with store.decisions() as ledger:
+        return decisions.show_all(
+            calculate_kpis(rows, metadata), rows, metadata, ledger, record["report"]["currency"]
+        )
 
 
 @app.post("/api/decisions", status_code=201)
-def save_decision(new: NewDecision, workspace: WorkspaceDep, record: CurrentDep) -> list[dict[str, Any]]:
+def save_decision(new: NewDecision, store: StoreDep, record: CurrentDep) -> list[dict[str, Any]]:
     if not new.title.strip():
         raise HTTPException(422, "Write what you will change.")
     rows, metadata = load_rows(record)
     try:
-        with _decision_lock:
+        with _decision_lock, store.decisions() as ledger:
             decisions.save(
-                rows, metadata, record["report"]["focusMonths"], workspace.decisions_path,
+                rows, metadata, record["report"]["focusMonths"], ledger,
                 title=new.title, goal=new.goal, change_pct=new.change_pct,
             )
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
-    return list_decisions(workspace, record)
+    return list_decisions(store, record)
 
 
 @app.get("/api/report/pdf")
-def download_report(workspace: WorkspaceDep, record: CurrentDep) -> Response:
+def download_report(store: StoreDep, record: CurrentDep) -> Response:
     return Response(
-        build_pdf(record, list_decisions(workspace, record), date.today()),
+        build_pdf(record, list_decisions(store, record), date.today()),
         media_type="application/pdf",
         headers={"Content-Disposition": 'attachment; filename="Selnum report.pdf"'},
     )
@@ -242,13 +283,13 @@ class Question(BaseModel):
     history: list[Exchange] = Field(default=[], max_length=4)
 
 
-def _may_use_ai(workspace_id: str) -> bool:
-    """At most AI_QUESTIONS_PER_HOUR for one browser, so one visitor cannot use up the quota."""
+def _may_use_ai(user_id: str) -> bool:
+    """At most AI_QUESTIONS_PER_HOUR for one user, so one user cannot use up the quota."""
     now = time.monotonic()
     with _ai_lock:
-        asked = [at for at in _ai_asked.get(workspace_id, []) if now - at < 3600]
+        asked = [at for at in _ai_asked.get(user_id, []) if now - at < 3600]
         allowed = len(asked) < AI_QUESTIONS_PER_HOUR
-        _ai_asked[workspace_id] = [*asked, now] if allowed else asked
+        _ai_asked[user_id] = [*asked, now] if allowed else asked
     return allowed
 
 
@@ -258,10 +299,29 @@ def ask_info() -> dict[str, bool]:
 
 
 @app.post("/api/ask")
-def ask(body: Question, workspace: WorkspaceDep, record: CurrentDep) -> dict[str, str]:
-    if ai_agent.is_on() and _may_use_ai(workspace.path.name):
-        history = [turn.model_dump() for turn in body.history]
-        text = ai_agent.answer(body.question, history, record)
-        if text:
-            return {"answer": text, "source": "ai"}
-    return {"answer": answers.answer(body.question, record["report"]), "source": "built-in"}
+def ask(
+    body: Question, store: StoreDep, record: CurrentDep, background: BackgroundTasks, token: SessionToken = None
+) -> dict[str, str]:
+    used: dict[str, int] = {}
+
+    def reply(text: str, source: str, how: str) -> dict[str, str]:
+        background.add_task(
+            events.record, store.key, token, "ask", how, used.get("input", 0), used.get("output", 0)
+        )
+        return {"answer": text, "source": source}
+
+    # Simple questions have a reliable built-in answer, so they use no tokens.
+    direct = answers.sure(body.question, record["report"])
+    if direct:
+        return reply(direct, "direct", "built-in")
+    how = "built-in, AI off"
+    if ai_agent.is_on():
+        if _may_use_ai(store.key):
+            history = [turn.model_dump() for turn in body.history]
+            text = ai_agent.answer(body.question, history, record, usage=used)
+            if text:
+                return reply(text, "ai", "AI")
+            how = "built-in, AI failed"
+        else:
+            how = "built-in, hourly limit"
+    return reply(answers.answer(body.question, record["report"]), "built-in", how)

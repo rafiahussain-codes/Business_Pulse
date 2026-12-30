@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import uuid
 from types import SimpleNamespace
 from typing import Any
@@ -10,9 +11,9 @@ import pytest
 from fastapi.testclient import TestClient
 from google.genai import errors, types
 
-from backend import ai_agent, app as backend_app
+from backend import ai_agent, answers, app as backend_app
 from backend.ai_tools import run_tool
-from backend.storage import Workspace
+from tests.folder_store import Workspace
 from config import TEST_DATASETS_DIR
 
 client = TestClient(backend_app.app)
@@ -97,14 +98,69 @@ def test_tools_use_the_report_and_keep_limits(noor: tuple) -> None:
 def test_route_uses_ai_then_falls_back_and_has_a_limit(noor: tuple, monkeypatch: pytest.MonkeyPatch) -> None:
     headers = noor[0]
     monkeypatch.setattr(ai_agent, "is_on", lambda: True)
-    monkeypatch.setattr(ai_agent, "answer", lambda *args: "From the AI.")
+    monkeypatch.setattr(ai_agent, "answer", lambda *args, **kwargs: "From the AI.")
     monkeypatch.setattr(backend_app, "AI_QUESTIONS_PER_HOUR", 1)
-    ask = lambda: client.post("/api/ask", headers=headers, json={"question": "What should I do first?"}).json()
+    ask = lambda: client.post("/api/ask", headers=headers, json={"question": "Why is my store struggling?"}).json()
     assert ask() == {"answer": "From the AI.", "source": "ai"}
     assert ask()["source"] == "built-in"
 
 
 def test_loss_question_answers_only_that(noor: tuple) -> None:
     reply = client.post("/api/ask", headers=noor[0], json={"question": "kn sa product loss meiin gaya"}).json()
-    assert reply["source"] == "built-in"
+    assert reply["source"] == "direct"
     assert reply["answer"].startswith("No product made a loss.") and "Best product" not in reply["answer"]
+
+
+def test_simple_questions_use_no_tokens(noor: tuple, monkeypatch: pytest.MonkeyPatch) -> None:
+    headers, record = noor
+    monkeypatch.setattr(ai_agent, "is_on", lambda: True)
+    monkeypatch.setattr(ai_agent, "answer", lambda *args, **kwargs: "From the AI.")
+    monkeypatch.setattr(backend_app, "_ai_asked", {})
+
+    def source(question: str) -> str:
+        return client.post("/api/ask", headers=headers, json={"question": question}).json()["source"]
+
+    simple = ["last month sales", "last month sales kitni hoi hn?", "first month ki sales kaya hn",
+              "How much profit did I make?", "Which product earns the most?"]
+    for question in simple + answers.suggestions(record["report"]):
+        assert source(question) == "direct", question
+    others = ["and why?", "mera paisa kahan ja raha hai?", "sab sy kam profit kis product sy hoa",
+              "last month Instagram sales", "Winter Jacket sales", "What will I sell next year?"]
+    for question in others:
+        assert source(question) == "ai", question
+
+
+def test_best_product_question_names_only_the_best(noor: tuple) -> None:
+    text = answers.answer("Which product earns the most?", noor[1]["report"])
+    assert text.startswith("Best product:") and "Weakest" not in text
+
+
+def test_sales_question_is_ranked_by_sales_not_profit(noor: tuple) -> None:
+    report = noor[1]["report"]
+    rows = next(t["rows"] for t in report["overview"]["tables"] if t["title"] == "Products")
+    # Make the best seller differ from the best earner.
+    low = min(rows, key=lambda r: r["profit"])
+    changed = json.loads(json.dumps(report))
+    for row in next(t["rows"] for t in changed["overview"]["tables"] if t["title"] == "Products"):
+        if row["name"] == low["name"]:
+            row["sales"] = 99_000_000
+    for question in ("which product sales most?", "kis product ki sales sab sy zada hn"):
+        assert answers.sure(question, changed).startswith(f"Top product by sales: {low['name']}, PKR 99,000,000.")
+    assert answers.sure("which product earns the most?", changed).startswith("Best product:")
+
+
+def test_tokens_of_every_call_are_added_up(noor: tuple) -> None:
+    model = FakeGemini(call("get_months"), say("Done."))
+    plain = model._generate
+
+    def with_usage(**request: Any) -> types.GenerateContentResponse:
+        reply = plain(**request)
+        reply.usage_metadata = types.GenerateContentResponseUsageMetadata(
+            prompt_token_count=100, candidates_token_count=20, thoughts_token_count=5
+        )
+        return reply
+
+    model.models.generate_content = with_usage
+    used: dict[str, int] = {}
+    assert ai_agent.answer("hi", [], noor[1], client=model, usage=used) == "Done."
+    assert used == {"input": 200, "output": 50}

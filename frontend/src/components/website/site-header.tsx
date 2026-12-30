@@ -17,6 +17,7 @@ export function SiteHeader() {
           <a href="#how">How it works</a>
           <a href="#faq">Questions</a>
           <Link href="/dashboard">My results</Link>
+          <Link href="/signin">Sign in</Link>
         </nav>
         {/* Hidden while the upload card is on screen, so there is one upload button at a time. */}
         <a href="#try" className={buttonClass("primary", pastUpload ? "" : "invisible")}>

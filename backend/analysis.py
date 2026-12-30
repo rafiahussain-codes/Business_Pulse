@@ -83,6 +83,8 @@ def focus_months(analysis: Analysis) -> list[str]:
 
 def load_rows(record: dict[str, Any]) -> tuple[pd.DataFrame, dict[str, Any]]:
     """The cleaned rows of an earlier upload, for new calculations."""
+    if "loadRows" in record:
+        return record["loadRows"]()
     return load_validated_inputs(record["checkPath"])
 
 
