@@ -1,144 +1,161 @@
-# BusinessPulse Analytics
+# Selnum
 
-An e-commerce owner uploads a sales CSV and gets clear insights: what happened in the business, why, and what to do next.
+**Upload a sales CSV. See what happened, why, and what to do next.**
 
-**Problem:** small online businesses see their sales, but often do not know their real profit, their weak products, or why performance changes. This is true when sales are good or average, not only when they fall.
+[**Open the live app**](https://selnum.vercel.app) · [File format guide](https://selnum.vercel.app/guide) · [Deploy](DEPLOY.md) · [Database setup](database/README.md)
 
-**Users:** e-commerce owners (Shopify, WooCommerce, Instagram shops, small online retailers).
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Row%20Level%20Security-4169E1?logo=postgresql&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-optional%20AI%20agent-8E75B2?logo=googlegemini&logoColor=white)
 
-## The four questions the app answers
+Small online stores see their sales, but often do not know their real profit, their weak products, or why results change. This is true when sales are good or average, not only when they fall.
 
-| Question | How |
+| Question | What the app gives |
 | :--- | :--- |
-| What happened? | KPIs, monthly trends, problems and good news |
-| Why might it have happened? | Root-cause analysis of products, prices, discounts and costs |
-| What should I do? | Specific suggestions with an estimated monthly effect, and a what-if simulator |
-| Did it work? | Saved decisions are compared with results before and after |
+| 📊 What happened? | Key figures, monthly trends, problems and good news |
+| 🔍 Why might it have happened? | Causes across products, prices, discounts and costs |
+| ✅ What should I do? | Suggestions with an estimated monthly effect, and a what-if simulator |
+| 🔁 Did it work? | Saved decisions compared before and after |
 
 ## How it works
 
-1. **Upload:** the owner uploads a CSV file.
-2. **Agent 1, data validation:** cleans the file, matches column names, and checks values and date range. If something is wrong, the owner gets instructions to fix it.
-3. **Agent 2, business analyst:** calculates results, finds problems and their causes, runs what-if scenarios and suggests actions.
-4. **Decision tracking:** the owner saves a decision and later sees if it worked.
-
-All figures are calculated in Python. The app works without an API key. Simple questions on the **Ask** page are always answered by built-in rules, which use no tokens. With a Gemini key, other questions go to an AI agent: Gemini chooses which Python function to call and words the result, and an answer with a number that is not in the results is rejected. Questions, earlier answers and calculated results, including product names, are then sent to Google. See `AI_AGENT_PLAN.md`.
-
-## Scope
-
-Not part of the application:
-
-- Customer retention analysis (a `customer_id` column is kept in the data but not analysed)
-- Business Health Score out of 100
-- Asking the owner to confirm business rules for shipping, taxes and other expenses
-- Approve / Reject / Change buttons on each suggestion (the owner saves a decision with a form instead)
-
-Profit means **gross profit**: sales after discounts minus product cost. Delivery, advertising, payment fees and taxes are not deducted.
-
-## Project structure
-
-```text
-Business_Pulse_Analytic/
-├── main.py                    # Command line entry point for Agent 1
-├── agent2.py                  # Command line entry point for Agent 2
-├── config.py                  # Columns, order statuses, limits, detection settings
-├── data_agent/                # Agent 1
-│   ├── agent.py               # Runs the validation workflow
-│   ├── cleaning/              # Column names, date/currency/discount formats, cleaning
-│   ├── validation/            # Checks and readiness: ready, partial or blocked
-│   └── reports/               # JSON and client reports
-├── business_agent/            # Agent 2
-│   ├── agent.py               # Runs all modules; analyze_dataset is shared with the backend
-│   ├── kpi_calculator.py      # Revenue, cost, profit, margin, products, months
-│   ├── performance_detector.py  # Runs the detectors and ranks the result
-│   ├── detection/             # One detector per area: overall, products, categories, channels, months
-│   ├── recent_performance.py  # Last 3 months vs a fair baseline, margin breakdown
-│   ├── root_cause_investigator.py  # Runs the investigation
-│   ├── investigation/         # Its steps: scope, SQL totals, factors, issue, charts
-│   ├── what_if_simulator.py
-│   ├── recommendation_engine.py
-│   ├── decision_tracker.py
-│   ├── ai_explainer.py        # Plain-language summary and questions
-│   └── safe_math.py           # Division and percentage helpers
-├── backend/                   # FastAPI: the agents' results in plain words for the dashboard
-│   ├── app.py                 # The API routes
-│   ├── analysis.py            # Runs both agents on one file
-│   ├── report.py              # Joins the parts below into one report
-│   ├── overview.py, breakdown.py, problems.py, good_news.py, file_check.py
-│   ├── what_if.py, decisions.py
-│   ├── ai_agent.py, ai_tools.py  # The Ask page's AI agent and the functions it may call
-│   ├── answers.py             # Built-in Ask answers, used without a key or when the AI fails
-│   ├── pdf_report.py          # The report as a PDF to download
-│   ├── problem_text.py, action_text.py, reasons.py, plain_text.py  # Wording for owners
-│   ├── auth.py, db.py         # Sign-in, and database connections as the app user
-│   └── storage.py             # Each user's files and decisions in PostgreSQL
-├── database/                  # Tables, Row Level Security and the setup script
-├── frontend/                  # Next.js website and dashboard, see frontend/README.md
-├── scripts/                   # export_sample_data.py writes the website's sample figures
-├── integrations/              # Gemini connection
-├── tests/
-├── test_datasets/             # Sample CSV files
-└── reports/                   # Generated output, not in git
+```mermaid
+flowchart LR
+    A([Sign up]) --> B[Upload CSV]
+    B --> C{"Agent 1<br/>file usable?"}
+    C -- No --> D[Show what to fix] --> B
+    C -- Yes --> E["Agent 2<br/>analyse the business"]
+    E --> F[Dashboard and PDF]
+    F --> G[Save a decision]
+    G --> H[Add a newer file]
+    H --> I([Did it work?])
 ```
 
-## Standard 10-Column CSV Schema
+All figures are calculated in Python. The two agents are rule-based: the same file always gives the same results.
 
-| Column | Type | Rule | Example Recognized Aliases |
-| :--- | :--- | :--- | :--- |
-| `order_id` | string | Non-empty (may repeat across items in the same order) | `order_no`, `invoice_id`, `transaction_id`, `txn_id` |
-| `order_date` | date | Valid date (`YYYY-MM-DD`; 6–36 months history) | `sale_date`, `purchase_date`, `invoice_date`, `date` |
-| `product_id` | string | Non-empty identifier | `sku`, `prod_id`, `item_id`, `product_code` |
-| `product_name` | string | Non-empty string | `item_name`, `product_title`, `prod_name` |
-| `category` | string | Non-empty string | `product_category`, `department`, `cat` |
-| `quantity` | integer | Positive integer (`> 0`) | `qty`, `units_sold`, `order_qty`, `units` |
-| `unit_price` | float | Non-negative finite number (`>= 0`) | `price`, `selling_price`, `sale_price`, `rate` |
-| `unit_cost` | float | Non-negative finite number (`>= 0`) | `cost_price`, `cost_per_unit`, `cogs_per_unit` |
-| `discount` | float | Percentage `[0, 100]` or fixed currency amount `>= 0` | `discount_pct` (%), `discount_amount` (fixed) |
-| `order_status` | string | `completed`, `delivered`, `shipped`, `pending`, `processing`, `cancelled`, `returned`, `refunded` | `status`, `fulfillment_status`, `delivery_status` |
+## Architecture
 
-Extra columns (such as `region`, `city`, `sales_channel`, `payment_method`) are preserved automatically. Semantically ambiguous headers (such as `payment_status`, `cost`, `total_amount`, `ship_date`) are never auto-mapped without confirmation.
+```mermaid
+flowchart TB
+    U([Store owner]) --> W["Website and dashboard<br/>Next.js on Vercel"]
+    W -- "/api" --> B["Backend<br/>FastAPI on Vercel, Singapore"]
+    B --> A1["Agent 1: validation"]
+    A1 --> A2["Agent 2: analysis"]
+    B <--> DB[("PostgreSQL on Neon<br/>Row Level Security")]
+    B -. "harder questions" .-> G["Google Gemini"]
+```
 
-A file can have up to 5,000 rows and must cover 6 to 36 months. Without `unit_cost`, sales analysis still works and profit analysis is turned off. Only `completed` and `delivered` orders count as sales.
+## The Ask page: an AI agent
 
-## Setup
+Simple questions are answered by built-in rules and use no AI tokens. For other questions, Gemini chooses which Python function to call.
 
-Requires Python 3.10 or newer.
+```mermaid
+flowchart TD
+    Q([Question]) --> S{Simple?}
+    S -- Yes --> R[Built-in answer]
+    S -- No --> K{"AI available?<br/>key set, under 30 an hour"}
+    K -- No --> R
+    K -- Yes --> T["Gemini picks a function<br/>overview, months, products, problems, what-if"]
+    T --> P[Python returns the figures]
+    P --> W[Gemini writes a short answer]
+    W --> N{"Every number<br/>in the results?"}
+    N -- Yes --> OK([Show the answer])
+    N -- No --> R
+```
+
+Questions, earlier answers and calculated results, including product names, are sent to Google when the AI is used. See [AI_AGENT_PLAN.md](AI_AGENT_PLAN.md).
+
+## Data model
+
+```mermaid
+erDiagram
+    users ||--o{ sessions : has
+    users ||--o| stores : owns
+    users ||--o{ files : uploads
+    users ||--o{ decisions : saves
+    users ||--o{ events : "is logged in"
+    users ||--o{ ai_asks : "is counted in"
+    users ||--o{ email_tokens : receives
+```
+
+A separate `login_failures` table counts wrong passwords by email.
+
+## Features
+
+| Area | What is included |
+| :--- | :--- |
+| Dashboard | Overview, Problems, What if, Decisions, Ask, Files, Settings, PDF report |
+| Accounts | Sign up and sign in, delete my data or account, privacy page |
+| Email | Confirmation and password reset, off until SMTP is set |
+| Admin | `/admin`: users, sign-ins, AI tokens and activity log, without passwords or file contents |
+| Sellers | [Guide](https://selnum.vercel.app/guide), empty file format and example store |
+
+**Security:** passwords are stored as Argon2 hashes, the session cookie cannot be read by page scripts, the database returns each user only their own rows, and five wrong passwords block an email for 15 minutes.
+
+## Sales file
+
+A CSV of up to 5,000 rows and 4 MB, covering 6 to 36 months. Only `completed` and `delivered` orders count as sales.
+
+| Column | Rule | Also recognised |
+| :--- | :--- | :--- |
+| `order_id` | Repeats for each product in an order | `order_no`, `invoice_id`, `txn_id` |
+| `order_date` | `YYYY-MM-DD` | `sale_date`, `purchase_date`, `date` |
+| `product_id` | Your own code | `sku`, `item_id`, `product_code` |
+| `product_name` | Text | `item_name`, `product_title` |
+| `category` | Text | `product_category`, `department` |
+| `quantity` | Whole number above 0 | `qty`, `units_sold` |
+| `unit_price` | 0 or more | `price`, `selling_price`, `rate` |
+| `unit_cost` | 0 or more; without it profit is not shown | `cost_price`, `cost_per_unit` |
+| `discount` | Percent 0-100, or a fixed amount | `discount_pct`, `discount_amount` |
+| `order_status` | `completed`, `delivered`, `shipped`, `pending`, `processing`, `cancelled`, `returned`, `refunded` | `status`, `delivery_status` |
+
+Extra columns such as `sales_channel` or `city` are kept. Unclear names such as `cost` or `total_amount` are never matched without confirmation.
+
+**Profit means gross profit:** sales after discounts minus product cost. Delivery, advertising, payment fees and taxes are not deducted.
+
+**Not included:** customer retention analysis, a business health score, shipping and tax rules, and approve or reject buttons on suggestions.
+
+## Run it on your computer
+
+Needs Python 3.10 or newer, Node.js, and a PostgreSQL 15+ database.
+
+**1. Install**
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-For the AI agent on the Ask page, create a `.env` file with `GEMINI_API_KEY`. `GEMINI_MODEL` is optional, and `BUSINESSPULSE_ASK_AI=off` turns the agent off. Each browser gets 30 AI questions an hour. Never commit `.env`.
-
-## Usage
-
-### Run the website and dashboard
-
-Requires Node.js. Install once:
-
 ```powershell
 npm install --prefix frontend
 ```
 
-Start the results service in one terminal, and keep it open:
+**2. Settings.** Put these in a `.env` file, which is never committed:
+
+| Variable | Needed for |
+| :--- | :--- |
+| `DATABASE_URL`, `DATABASE_ADMIN_URL` | Accounts and storage, see [database/README.md](database/README.md) |
+| `GEMINI_API_KEY` | Optional: the AI agent. `BUSINESSPULSE_ASK_AI=off` turns it off |
+
+**3. Create the tables**
+
+```powershell
+python database/setup.py
+```
+
+**4. Start**, each in its own terminal
 
 ```powershell
 python -m uvicorn backend.app:app --port 8000
 ```
 
-Start the website in a second terminal:
-
 ```powershell
 npm run dev --prefix frontend
 ```
 
-Open http://localhost:3000, choose a CSV file and press **See my results**. The dashboard is at http://localhost:3000/dashboard. **Download report** on the Overview page saves the results as a PDF.
+Open http://localhost:3000.
 
-Each user signs in, and their files, results and decisions are kept in PostgreSQL, where Row Level Security returns only their own rows. See `database/README.md` for the setup. The website has sign-up and sign-in pages; the dashboard needs an account, while the home page and demo stay public.
-
-An earlier Streamlit version of the app is kept on the `streamlit-frontend` branch.
-
-### Run the agents from the command line
+The agents also run from the command line:
 
 ```powershell
 python main.py test_datasets\noor_threads_sales.csv
@@ -148,40 +165,19 @@ python main.py test_datasets\noor_threads_sales.csv
 python agent2.py test_datasets\noor_threads_sales.csv
 ```
 
-`main.py` writes a validation report, a client report and, for ready or partial files, a cleaned CSV to `reports/`. `agent2.py` checks the file first, then prints the main results and writes a full JSON report there. Set `BUSINESSPULSE_REPORTS_DIR` to use another folder.
+## Project structure
 
-### Use Agent 2 from Python
-
-```python
-from data_agent.agent import run_data_agent
-from business_agent import (
-    load_validated_inputs,
-    calculate_kpis,
-    detect_performance_issues,
-    investigate_root_causes,
-    simulate_scenario,
-)
-
-# Step 1: Validate & clean with Agent 1
-a1_report = run_data_agent("test_datasets/noor_threads_sales.csv")
-df, metadata = load_validated_inputs(a1_report)
-
-# Module 1: Calculate KPIs
-kpis = calculate_kpis(df, metadata)
-
-# Module 2: Detect performance issues & generate charts
-detection = detect_performance_issues(kpis, validated_df=df, generate_charts=True)
-
-# Module 3: Investigate detected problems with SQL + Pandas & generate charts
-root_causes = investigate_root_causes(df, kpis, detection, generate_charts=True)
-
-# Module 4: Run a deterministic what-if simulation
-sim = simulate_scenario(
-    df,
-    metadata,
-    scenario_name="Increase Price by 5%",
-    price_change_pct=5.0,
-)
+```text
+├── data_agent/        Agent 1: column names, cleaning, validation, reports
+├── business_agent/    Agent 2: KPIs, detection, root cause, what-if, recommendations, decisions
+├── backend/           FastAPI: routes, sign-in, storage, plain wording, PDF, AI agent, admin
+├── database/          Tables, Row Level Security and setup script
+├── frontend/          Next.js website, dashboard and admin panel
+├── integrations/      Gemini connection
+├── tests/             Python tests
+├── test_datasets/     Sample CSV files
+├── app.py             Where Vercel starts the backend
+└── config.py          Shared columns, statuses and limits
 ```
 
 ## Tests
@@ -194,4 +190,4 @@ pip install pytest
 python -m pytest tests -q --ignore=tests/test_gemini_connection.py --ignore=tests/test_gemini_agent2_integration.py
 ```
 
-The two ignored files call the live Gemini API and need `GEMINI_API_KEY`.
+The two ignored files call the live Gemini API. Database tests are skipped unless the `TEST_DATABASE_URL` settings are present. Website checks: `npm test`, `npm run lint` and `npm run typecheck` in `frontend/`.
