@@ -105,3 +105,15 @@ def test_store_name_and_currency_stay_with_the_account(people: tuple) -> None:
     assert first.get("/api/store").json() == {"name": "Noor Threads", "currency": "USD"}
     assert second.get("/api/store").json() == {"name": "My store", "currency": "PKR"}
     assert first.put("/api/store", json={"name": "  ", "currency": "USD"}).status_code == 422
+
+
+@needs_database
+def test_ai_questions_are_counted_per_user_in_the_database(people: tuple) -> None:
+    from backend.storage import DatabaseStore
+
+    ids = [client.get("/api/auth/me").json()["id"] for client in people]
+    first, second = DatabaseStore(ids[0]), DatabaseStore(ids[1])
+    assert [first.use_ai_question(2) for _ in range(3)] == [True, True, False]
+    # A new copy of the server sees the same count, and another user has their own.
+    assert DatabaseStore(ids[0]).use_ai_question(2) is False
+    assert second.use_ai_question(2) is True

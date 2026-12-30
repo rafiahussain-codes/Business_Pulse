@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import logging
 import threading
-import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Annotated, Any, Literal
@@ -32,12 +31,11 @@ app.include_router(auth.router)
 app.include_router(account.router)
 app.include_router(admin.router)
 
-MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+# Vercel refuses requests over 4.5 MB, and the form around the file needs some of that.
+MAX_UPLOAD_BYTES = 4 * 1024 * 1024
 Currency = Literal["PKR", "USD", "EUR", "GBP"]
 _decision_lock = threading.Lock()
 AI_QUESTIONS_PER_HOUR = 30
-_ai_lock = threading.Lock()
-_ai_asked: dict[str, list[float]] = {}
 
 
 @app.exception_handler(DatabaseUnavailable)
@@ -283,16 +281,6 @@ class Question(BaseModel):
     history: list[Exchange] = Field(default=[], max_length=4)
 
 
-def _may_use_ai(user_id: str) -> bool:
-    """At most AI_QUESTIONS_PER_HOUR for one user, so one user cannot use up the quota."""
-    now = time.monotonic()
-    with _ai_lock:
-        asked = [at for at in _ai_asked.get(user_id, []) if now - at < 3600]
-        allowed = len(asked) < AI_QUESTIONS_PER_HOUR
-        _ai_asked[user_id] = [*asked, now] if allowed else asked
-    return allowed
-
-
 @app.get("/api/ask")
 def ask_info() -> dict[str, bool]:
     return {"ai": ai_agent.is_on()}
@@ -316,7 +304,7 @@ def ask(
         return reply(direct, "direct", "built-in")
     how = "built-in, AI off"
     if ai_agent.is_on():
-        if _may_use_ai(store.key):
+        if store.use_ai_question(AI_QUESTIONS_PER_HOUR):
             history = [turn.model_dump() for turn in body.history]
             text = ai_agent.answer(body.question, history, record, usage=used)
             if text:

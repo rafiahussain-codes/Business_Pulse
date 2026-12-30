@@ -276,6 +276,17 @@ LANGUAGE sql SECURITY DEFINER SET search_path = public, pg_temp
 AS $$ SELECT count(*) FROM events
       WHERE is_admin() AND kind = 'sign_in_failed' AND at > now() - make_interval(days => days) $$;
 
+-- AI questions of the last hour, so that one user cannot use up the quota.
+CREATE TABLE IF NOT EXISTS ai_asks (
+    user_id uuid NOT NULL DEFAULT app_user_id() REFERENCES users ON DELETE CASCADE,
+    asked_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS ai_asks_of_user ON ai_asks (user_id, asked_at);
+ALTER TABLE ai_asks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ai_asks FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS own_rows ON ai_asks;
+CREATE POLICY own_rows ON ai_asks USING (user_id = app_user_id()) WITH CHECK (user_id = app_user_id());
+
 -- Only the app may call them.
 REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC, selnum_app;
 REVOKE ALL ON FUNCTION register_user(text, text), find_login(text), start_session(uuid, bytea, timestamptz),
@@ -296,3 +307,4 @@ REVOKE ALL ON FUNCTION log_event(uuid, bytea, text, text, integer, integer), adm
     admin_usage(), admin_failed_sign_ins(integer) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION log_event(uuid, bytea, text, text, integer, integer), admin_events(text[], integer),
     admin_usage(), admin_failed_sign_ins(integer) TO selnum_app;
+GRANT SELECT, INSERT, DELETE ON ai_asks TO selnum_app;

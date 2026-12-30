@@ -25,6 +25,18 @@ class DatabaseUnavailable(RuntimeError):
     """The database is not set up or cannot be reached."""
 
 
+def _alive(connection: psycopg.Connection) -> bool:
+    """On Vercel a paused copy can wake with a connection the database has closed."""
+    if not os.environ.get("VERCEL"):
+        return True
+    try:
+        connection.execute("SELECT 1")
+        connection.rollback()
+        return True
+    except psycopg.OperationalError:
+        return False
+
+
 def _take(url: str) -> psycopg.Connection:
     while True:
         with _lock:
@@ -32,7 +44,7 @@ def _take(url: str) -> psycopg.Connection:
             if not waiting:
                 break
             since, connection = waiting.pop()
-        if time.monotonic() - since < _IDLE_SECONDS and not connection.closed:
+        if time.monotonic() - since < _IDLE_SECONDS and not connection.closed and _alive(connection):
             return connection
         connection.close()
     return psycopg.connect(url, connect_timeout=15)

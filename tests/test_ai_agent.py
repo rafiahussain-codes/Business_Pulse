@@ -115,7 +115,6 @@ def test_simple_questions_use_no_tokens(noor: tuple, monkeypatch: pytest.MonkeyP
     headers, record = noor
     monkeypatch.setattr(ai_agent, "is_on", lambda: True)
     monkeypatch.setattr(ai_agent, "answer", lambda *args, **kwargs: "From the AI.")
-    monkeypatch.setattr(backend_app, "_ai_asked", {})
 
     def source(question: str) -> str:
         return client.post("/api/ask", headers=headers, json={"question": question}).json()["source"]

@@ -55,6 +55,15 @@ class Workspace:
         self.path.mkdir(parents=True, exist_ok=True)
         (self.path / "store.json").write_text(json.dumps({"name": name, "currency": currency}), encoding="utf-8")
 
+    def use_ai_question(self, limit: int) -> bool:
+        used = self.path / "ai-asks.txt"
+        count = int(used.read_text()) if used.exists() else 0
+        if count >= limit:
+            return False
+        self.path.mkdir(parents=True, exist_ok=True)
+        used.write_text(str(count + 1))
+        return True
+
     def records(self) -> list[dict[str, Any]]:
         found = [json.loads(p.read_text(encoding="utf-8")) for p in self.path.glob("files/*/record.json")]
         return sorted(found, key=lambda record: record["uploadedAt"], reverse=True)

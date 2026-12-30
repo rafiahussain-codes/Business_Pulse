@@ -60,6 +60,18 @@ class DatabaseStore:
         with connect(self.key) as db:
             db.execute("UPDATE stores SET name = %s, currency = %s", (name, currency))
 
+    def use_ai_question(self, limit: int) -> bool:
+        """Counts one AI question, unless the user has had `limit` in the last hour.
+
+        Kept in the database: a server may restart, or run as several copies.
+        """
+        with connect(self.key) as db:
+            db.execute("DELETE FROM ai_asks WHERE asked_at < now() - interval '1 hour'")
+            if db.execute("SELECT count(*) FROM ai_asks").fetchone()[0] >= limit:
+                return False
+            db.execute("INSERT INTO ai_asks DEFAULT VALUES")
+        return True
+
     def records(self) -> list[dict[str, Any]]:
         """All uploaded files, newest first."""
         with connect(self.key) as db:
