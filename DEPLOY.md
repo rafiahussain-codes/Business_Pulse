@@ -50,5 +50,3 @@ In the backend project, add `BUSINESSPULSE_APP_URL` with the website's address a
 - Vercel's free plan is for non-commercial use.
 - Email stays off unless the `SMTP_` settings are added; this has not been tried on Vercel.
 - There is no limit on new sign-ups yet. Add one before sharing the link widely.
-
-`render.yaml` is kept in case the backend moves to Render.

@@ -1,6 +1,6 @@
 # Database (PostgreSQL 15 or newer)
 
-The plan is in `POSTGRES_PLAN.md`. Steps 1 to 4 are built: the tables, sign-up, sign-in and
+Built: the tables, sign-up, sign-in and
 sign-out at `/api/auth/`, and files, results and decisions kept per user. The website has sign-up,
 sign-in and sign-out.
 

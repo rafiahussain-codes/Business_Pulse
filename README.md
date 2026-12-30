@@ -64,7 +64,7 @@ flowchart TD
     N -- No --> R
 ```
 
-Questions, earlier answers and calculated results, including product names, are sent to Google when the AI is used. See [AI_AGENT_PLAN.md](AI_AGENT_PLAN.md).
+Questions, earlier answers and calculated results, including product names, are sent to Google when the AI is used.
 
 ## Data model
 
