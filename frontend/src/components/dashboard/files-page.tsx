@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -89,6 +90,12 @@ export function FilesPage() {
           {busy || error}
         </span>
       </label>
+      <p className="text-[15px]">
+        Not sure what the file needs?{" "}
+        <Link href="/guide" className="font-medium text-brand">
+          Get the file format and guide
+        </Link>
+      </p>
       {!files && !error && <p className="text-muted">Loading your files…</p>}
       {files && selected && (
         <div className="grid items-start gap-x-10 gap-y-6 lg:grid-cols-[1fr_2fr]">

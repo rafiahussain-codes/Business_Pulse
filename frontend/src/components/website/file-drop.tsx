@@ -94,6 +94,9 @@ export function FileDrop() {
           <button type="button" onClick={() => setResult(SAMPLE_RESULT)} className="self-start text-base font-medium text-brand">
             No file? Try the sample →
           </button>
+          <a href="/guide" className="self-start text-base font-medium text-brand">
+            Get the file format →
+          </a>
         </>
       )}
 

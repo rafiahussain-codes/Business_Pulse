@@ -142,3 +142,12 @@ def test_codes_keep_their_leading_zeros(clean: pd.DataFrame, tmp_path: Path) -> 
     rows, _ = load_validated_inputs(report)
     assert set(rows["order_id"]) <= set(coded["order_id"])
     assert {p["product_id"] for p in kpi["product_kpis"]["by_product"]} <= set(coded["product_id"])
+
+
+@pytest.mark.parametrize("name", ["selnum-template.csv", "selnum-sample-store.csv"])
+def test_the_files_offered_on_the_website_are_accepted(name: str, tmp_path: Path) -> None:
+    public = Path(__file__).resolve().parent.parent / "frontend" / "public"
+    report, kpi = analyse((public / name).read_bytes(), tmp_path)
+    assert report["analysis_readiness"] in ("ready", "partial"), report
+    assert kpi is not None and kpi["status"] == "success"
+    assert kpi["overall_kpis"]["gross_profit"] is not None

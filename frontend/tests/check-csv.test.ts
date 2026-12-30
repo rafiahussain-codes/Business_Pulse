@@ -42,3 +42,9 @@ test("accepts only CSV file names", () => {
   assert.equal(isCsvName("Sales.CSV"), true);
   assert.equal(isCsvName("sales.xlsx"), false);
 });
+
+test("the format offered for download has every column the quick check looks for", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const template = await readFile(new URL("../public/selnum-template.csv", import.meta.url), "utf8");
+  assert.deepEqual(checkCsv(template), { rowCount: 3, missingColumns: [] });
+});

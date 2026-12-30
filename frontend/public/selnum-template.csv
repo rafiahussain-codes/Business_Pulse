@@ -1,0 +1,4 @@
+order_id,order_date,product_id,product_name,category,quantity,unit_price,unit_cost,discount_pct,order_status
+1001,2026-11-03,KUR-01,Printed Kurti,Women,2,1800,1100,0,delivered
+1001,2026-11-03,DUP-01,Lawn Dupatta,Women,1,900,500,10,delivered
+1002,2026-11-05,SHT-01,Casual Shirt,Men,1,2200,1400,0,returned
